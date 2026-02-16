@@ -1,11 +1,8 @@
 import "./App.css";
+import Home from "./pages/Home";
 
 function App() {
-  return (
-    <div className="min-h-screen bg-blue-900 text-white flex items-center justify-center">
-      <h1 className="text-4xl font-bold">HawksRFit</h1>
-    </div>
-  );
+  return <Home />;
 }
 
 export default App;
