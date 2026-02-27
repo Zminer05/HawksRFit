@@ -1,15 +1,25 @@
+import { Link } from "react-router-dom";
+
 // TODO - Add real updates and notices from the facility
 // Mock data for now, but this page should be dynamic and pull from a database in the future
 
 function RecUpdates() {
   return (
     <main className="min-h-screen bg-gray-50 text-gray-800 px-6 py-12">
-      {/* Title */}
-      <div className="mb-12">
-        <h1 className="text-4xl font-bold mb-3">Updates & Notices</h1>
-        <p className="text-gray-500">
-          Important updates and information for the facility
-        </p>
+      {/* Title + action */}
+      <div className="mb-12 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+        <div>
+          <h1 className="text-4xl font-bold mb-3">Updates & Notices</h1>
+          <p className="text-gray-500">
+            Important updates and information for the facility
+          </p>
+        </div>
+        <Link
+          to="/report-machine"
+          className="inline-flex items-center justify-center rounded-lg bg-red-600 px-5 py-3 font-semibold text-white transition hover:bg-red-700"
+        >
+          Report Broken Machine
+        </Link>
       </div>
 
       {/* Cards */}
