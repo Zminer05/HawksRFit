@@ -2,24 +2,22 @@ import React from "react";
 
 const WorkoutCreatorSelectionScreen: React.FC = () => {
   const muscleGroups = [
-    { id: 1, image: "/images/img1.jpg", label: "Item 1" },
-    { id: 2, image: "/images/img2.jpg", label: "Item 2" },
-    { id: 3, image: "/images/img3.jpg", label: "Item 3" },
-    { id: 4, image: "/images/img4.jpg", label: "Item 4" },
-    { id: 5, image: "/images/img5.jpg", label: "Item 5" },
-    { id: 6, image: "/images/img6.jpg", label: "Item 6" },
-    { id: 7, image: "/images/img7.jpg", label: "Item 7" },
-    { id: 8, image: "/images/img8.jpg", label: "Item 8" },
-    { id: 9, image: "/images/img9.jpg", label: "Item 9" },
-    { id: 10, image: "/images/img10.jpg", label: "Item 10" },
-    { id: 11, image: "/images/img11.jpg", label: "Item 11" },
-    { id: 12, image: "/images/img12.jpg", label: "Item 12" },
+    { id: 1, image: "C:/Users/bpmar/OneDrive/Pictures/Screenshots 1/WorkoutAbs.png", label: "Abs" },
+    { id: 2, image: "C:/Users/bpmar/OneDrive/Pictures/Screenshots 1/WorkoutBack.png", label: "Back" },
+    { id: 3, image: "C:/Users/bpmar/OneDrive/Pictures/Screenshots 1/WorkoutChest.png", label: "Chest" },
+    { id: 4, image: "C:/Users/bpmar/OneDrive/Pictures/Screenshots 1/WorkoutBiceps.png", label: "Biceps" },
+    { id: 5, image: "C:/Users/bpmar/OneDrive/Pictures/Screenshots 1/WorkoutShoulders.png", label: "Shoulders" },
+    { id: 6, image: "C:/Users/bpmar/OneDrive/Pictures/Screenshots 1/WorkoutTriceps.png", label: "Triceps" },
+    { id: 7, image: "C:/Users/bpmar/OneDrive/Pictures/Screenshots 1/WorkoutCalves.png", label: "Calves" },
+    { id: 8, image: "C:/Users/bpmar/OneDrive/Pictures/Screenshots 1/WorkoutCalvesFront.png", label: "Calves Front" },
+    { id: 9, image: "C:/Users/bpmar/OneDrive/Pictures/Screenshots 1/WorkoutForearms.png", label: "Forearms" },
+    { id: 10, image: "C:/Users/bpmar/OneDrive/Pictures/Screenshots 1/WorkoutGlutes.png", label: "Glutes" },
+    { id: 11, image: "C:/Users/bpmar/OneDrive/Pictures/Screenshots 1/WorkoutHamstrings.png", label: "Hamstrings" },
+    { id: 12, image: "C:/Users/bpmar/OneDrive/Pictures/Screenshots 1/WorkoutQuads.png", label: "Quads" },
   ];
 
-  const handleClick = (id: number) => {
+  const clicked = (id: number) => {
     console.log(`Clicked item ${id}`);
-    // Later you can navigate here
-    // navigate(`/page/${id}`);
   };
 
   return (
@@ -28,7 +26,7 @@ const WorkoutCreatorSelectionScreen: React.FC = () => {
         {muscleGroups.map((item) => (
           <button
             key={item.id}
-            onClick={() => handleClick(item.id)}
+            onClick={() => clicked(item.id)}
             className="w-32 h-32 bg-white rounded-2xl shadow-md overflow-hidden 
                        hover:scale-105 hover:shadow-xl 
                        transition-all duration-200 flex flex-col"
