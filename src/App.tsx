@@ -5,6 +5,7 @@ import Equipment from "./pages/Equipment";
 import RecUpdates from "./pages/RecUpdates";
 import WorkoutSplit from "./pages/WorkoutSplit";
 import Home from "./pages/Home";
+import Registration from "./pages/Registration";
 
 function App() {
   return (
@@ -16,9 +17,11 @@ function App() {
         <Route path="/equipment" element={<Equipment />} />
         <Route path="/rec-updates" element={<RecUpdates />} />
         <Route path="/workout-split" element={<WorkoutSplit />} />
+        <Route path="/registration" element={<Registration />} />
       </Routes>
     </Router>
   );
 }
+
 
 export default App;
