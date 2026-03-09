@@ -1,13 +1,8 @@
-import { useState, type FormEvent } from "react";
+import { useState } from "react";
 import { Link } from "react-router-dom";
 
 function ReportMachine() {
   const [isSubmitted, setIsSubmitted] = useState(false);
-
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    setIsSubmitted(true);
-  };
 
   return (
     <main className="min-h-screen bg-gray-50 px-6 py-12 text-gray-800">
@@ -17,9 +12,18 @@ function ReportMachine() {
           Let us know what equipment is broken so we can fix it quickly.
         </p>
 
-        <form className="space-y-5" onSubmit={handleSubmit}>
+        <form
+          className="space-y-5"
+          onSubmit={(event) => {
+            event.preventDefault();
+            setIsSubmitted(true);
+          }}
+        >
           <div>
-            <label className="mb-2 block text-sm font-semibold" htmlFor="machineName">
+            <label
+              className="mb-2 block text-sm font-semibold"
+              htmlFor="machineName"
+            >
               Machine Name
             </label>
             <input
@@ -33,7 +37,10 @@ function ReportMachine() {
           </div>
 
           <div>
-            <label className="mb-2 block text-sm font-semibold" htmlFor="location">
+            <label
+              className="mb-2 block text-sm font-semibold"
+              htmlFor="location"
+            >
               Location
             </label>
             <input
