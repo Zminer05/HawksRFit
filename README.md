@@ -5,6 +5,7 @@ Created by the HawksRFit Development Team at the University of North Carolina Wi
 - **Lead Developer:** Patrick Hachicho
 
 ## Project Setup
+
 Install dependencies: npm install
 
 Start the development server: npm run dev
