@@ -34,21 +34,25 @@ const WorkoutCreatorSelectionScreen: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-white flex items-center justify-center">
-      <div className="grid grid-cols-3 grid-rows-4 gap-6 p-8">
+      <div className="grid grid-cols-3 gap-10">
         {muscleGroups.map((item) => (
           <button
             key={item.id}
             onClick={() => clicked(item.id)}
-            className="w-32 h-32 bg-teal-500 rounded-2xl shadow-md overflow-hidden 
+            className="w-44 h-44 bg-teal-500 rounded-2xl shadow-lg 
                        hover:scale-105 hover:shadow-xl 
-                       transition-all duration-200 flex flex-col"
-          >
+                       transition-all duration-200
+                       flex flex-col items-center justify-between p-4"
+
+          ><div className="flex flex-1 items-center justify-center">
             <img
               src={item.image}
               alt={item.label}
-              className="w-16 h-16 object-contain mx-auto mt-3"
+              className="w-20 h-20 object-contain"
             />
-            <div className="flex-1 flex items-center justify-center text-sm font-semibold">
+          </div>
+          
+            <div className="text-white font-semibold text-lg">
               {item.label}
             </div>
           </button>
