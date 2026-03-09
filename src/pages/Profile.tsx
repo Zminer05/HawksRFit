@@ -17,15 +17,13 @@ function PRSection({ exercises }: PRSectionProps) {
   //State to track exercise selected in dropdown menu
   const [selectedExercise, setSelectedExercise] =
     useState<string>(exercises[0] ?? "");
-  
-  //State for input value of PR
+
+  // State for input value of PR
   const [prInput, setPrInput] = useState<string>("");
-  
-  //State storing current PRs for each exercise
-  const [prValues, setPrValues] = useState<Record<string, number>>(() => {
-  const saved = localStorage.getItem("prValues");
-  return saved ? JSON.parse(saved) : {};
-});
+
+  // State storing current PRs for each exercise
+  const [prValues, setPrValues] = useState<Record<string, number>>({});
+
 
   //Function to handle saving a PR to the database
   const handleSetPR = async () => {
