@@ -43,18 +43,16 @@ const WorkoutCreatorSelectionScreen: React.FC = () => {
                        hover:scale-105 hover:shadow-xl 
                        transition-all duration-200
                        flex flex-col items-center justify-between p-4"
-
-          ><div className="flex flex-1 items-center justify-center">
-            <img
-              src={item.image}
-              alt={item.label}
-              className="w-20 h-20 object-contain"
-            />
-          </div>
-          
-            <div className="text-white font-semibold text-lg">
-              {item.label}
+          >
+            <div className="flex flex-1 items-center justify-center">
+              <img
+                src={item.image}
+                alt={item.label}
+                className="w-20 h-20 object-contain"
+              />
             </div>
+
+            <div className="text-white font-semibold text-lg">{item.label}</div>
           </button>
         ))}
       </div>
