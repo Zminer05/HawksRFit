@@ -52,7 +52,9 @@ function Registration() {
     }
 
     setErrors([]);
-    setSuccessMessage("Registration information looks valid! (Ready to send to backend.)");
+    setSuccessMessage(
+      "Registration information looks valid! (Ready to send to backend.)",
+    );
 
     // Later this will send data to the backend instead of just logging.
     console.log("Registration Data:", formData);
@@ -104,10 +106,7 @@ function Registration() {
           </div>
         )}
 
-        <button
-          type="submit"
-          className="bg-blue-500 text-white p-2 w-full"
-        >
+        <button type="submit" className="bg-blue-500 text-white p-2 w-full">
           Register
         </button>
       </form>

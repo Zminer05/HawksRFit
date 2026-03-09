@@ -8,7 +8,10 @@ function Login() {
 
       <div className="mt-6 text-sm text-slate-600">
         <span>Don&apos;t have an account yet? </span>
-        <Link to="/registration" className="font-semibold text-sky-600 hover:text-sky-800">
+        <Link
+          to="/registration"
+          className="font-semibold text-sky-600 hover:text-sky-800"
+        >
           Create one here.
         </Link>
       </div>
