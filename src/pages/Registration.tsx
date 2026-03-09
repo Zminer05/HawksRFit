@@ -1,6 +1,5 @@
 import { useState } from "react";
-import type { ChangeEvent } from "react";
-import type React from "react";
+import type { ChangeEvent, FormEvent } from "react";
 
 // useState stores the values typed into the form
 function Registration() {
@@ -22,7 +21,7 @@ function Registration() {
   };
 
   // This function runs when the form is submitted
-  const handleSubmit = (e: React.SyntheticEvent<HTMLFormElement>) => {
+  const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
 
     const newErrors: string[] = [];
@@ -42,7 +41,7 @@ function Registration() {
       if (formData.password.length < 12) {
         newErrors.push("Password must be at least 12 characters long.");
       }
-      if (!/[!@#$%^&*(),.?\":{}|<>]/.test(formData.password)) {
+      if (!/[!@#$%^&*(),.?":{}|<>]/.test(formData.password)) {
         newErrors.push("Password must contain at least one special character.");
       }
     }
