@@ -1,5 +1,6 @@
 import { useState } from "react";
-import type { ChangeEvent, FormEvent } from "react";
+import type { ChangeEvent } from "react";
+import type React from "react";
 
 // useState stores the values typed into the form
 function Registration() {
@@ -21,7 +22,7 @@ function Registration() {
   };
 
   // This function runs when the form is submitted
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = (e: React.SyntheticEvent<HTMLFormElement>) => {
     e.preventDefault();
 
     const newErrors: string[] = [];
