@@ -33,7 +33,7 @@ const WorkoutCreatorSelectionScreen: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-100 flex items-center justify-center">
+    <div className="min-h-screen bg-teal-500 flex items-center justify-center">
       <div className="grid grid-cols-6 grid-rows-2 gap-6 p-8">
         {muscleGroups.map((item) => (
           <button
