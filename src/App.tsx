@@ -23,7 +23,10 @@ function App() {
         <Route path="/workout-split" element={<WorkoutSplit />} />
         <Route path="/report-machine" element={<ReportMachine />} />
         <Route path="/registration" element={<Registration />} />
-        <Route path="/workout-creation" element={<WorkoutCreatorSelectionScreen />} />
+        <Route
+          path="/workout-creation"
+          element={<WorkoutCreatorSelectionScreen />}
+        />
       </Routes>
     </Router>
   );
