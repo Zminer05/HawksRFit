@@ -1,12 +1,7 @@
 import PRSection from "../components/PRSection";
 
 export default function ProfilePage() {
-  const exercises = [
-    "Bench Press",
-    "Squat",
-    "Deadlift",
-    "Overhead Press",
-  ];
+  const exercises = ["Bench Press", "Squat", "Deadlift", "Overhead Press"];
 
   return (
     <div>

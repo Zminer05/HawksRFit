@@ -8,8 +8,9 @@ interface PRFormProps {
 }
 
 export default function PRForm({ exercises, onPRSaved }: PRFormProps) {
-  const [selectedExercise, setSelectedExercise] =
-    useState<string>(exercises[0] ?? "");
+  const [selectedExercise, setSelectedExercise] = useState<string>(
+    exercises[0] ?? "",
+  );
 
   const [prInput, setPrInput] = useState<string>("");
 
@@ -60,9 +61,7 @@ export default function PRForm({ exercises, onPRSaved }: PRFormProps) {
         placeholder="Enter PR"
       />
 
-      <button onClick={handleSetPR}>
-        Save PR
-      </button>
+      <button onClick={handleSetPR}>Save PR</button>
     </div>
   );
 }
