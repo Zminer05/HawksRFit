@@ -3,6 +3,7 @@
 The services folder contains the business logic for HawksRFit.
 
 This is where we handle:
+
 - Leaderboard ranking (by streak, consistency, total workouts)
 - Workout streak calculations
 - Workout split recommendations
@@ -17,12 +18,14 @@ This is where we handle:
 - Pages/Components → Display the data
 
 This keeps our code:
+
 - Clean
 - Organized
 - Easier to scale
 - Easier to test
 
 ## What Does NOT Go Here
+
 - React components
 - JSX or styling
 - Page layout code

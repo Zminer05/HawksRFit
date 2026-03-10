@@ -12,38 +12,38 @@
  * --------------------------------------------
  */
 
-import {Equipment, equipmentList } from "./Equipment";
+import { Equipment, equipmentList } from "./Equipment";
 
 class Exercise {
-    exerciseName: string;
-    associatedEquipment: Equipment;
-    weight: number;
-    reps: number;
-    sets: number;
-    muscleGroup: string;
+  exerciseName: string;
+  associatedEquipment: Equipment;
+  weight: number;
+  reps: number;
+  sets: number;
+  muscleGroup: string;
 
-    constructor(
-        exerciseName: string,
-        associatedEquipment: Equipment,
-        weight: number,
-        reps: number,
-        sets: number,
-        muscleGroup: string
-    ) {
-        this.exerciseName = exerciseName;
-        this.associatedEquipment = associatedEquipment;
-        this.weight = weight;
-        this.reps = reps;
-        this.sets = sets;
-        this.muscleGroup = muscleGroup;
-    }
+  constructor(
+    exerciseName: string,
+    associatedEquipment: Equipment,
+    weight: number,
+    reps: number,
+    sets: number,
+    muscleGroup: string,
+  ) {
+    this.exerciseName = exerciseName;
+    this.associatedEquipment = associatedEquipment;
+    this.weight = weight;
+    this.reps = reps;
+    this.sets = sets;
+    this.muscleGroup = muscleGroup;
+  }
 }
 
 // Sample Data
 const exerciseList: Exercise[] = [
-    new Exercise("Bench Press", equipmentList[2], 135, 10, 3, "Chest"),
-    new Exercise("Dumbbell Curl", equipmentList[1], 25, 12, 4, "Biceps"),
-    new Exercise("Treadmill Run", equipmentList[0], 0, 1, 1, "Cardio")
+  new Exercise("Bench Press", equipmentList[2], 135, 10, 3, "Chest"),
+  new Exercise("Dumbbell Curl", equipmentList[1], 25, 12, 4, "Biceps"),
+  new Exercise("Treadmill Run", equipmentList[0], 0, 1, 1, "Cardio"),
 ];
 
 export { Exercise, exerciseList };

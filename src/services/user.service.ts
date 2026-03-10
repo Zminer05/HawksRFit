@@ -33,5 +33,5 @@ export const sampleUsers: UserEntry[] = [
     joinDate: new Date("2024-11-20"),
     height: 165,
     userWeight: 65,
-  }
+  },
 ];
