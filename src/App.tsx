@@ -8,6 +8,7 @@ import WorkoutSplit from "./pages/WorkoutSplit";
 import Home from "./pages/Home";
 import ReportMachine from "./pages/ReportMachine";
 import Registration from "./pages/Registration";
+import WorkoutCreatorSelectionScreen from "./components/WorkoutCreatorSelectionScreen";
 
 function App() {
   return (
@@ -22,6 +23,10 @@ function App() {
         <Route path="/workout-split" element={<WorkoutSplit />} />
         <Route path="/report-machine" element={<ReportMachine />} />
         <Route path="/registration" element={<Registration />} />
+        <Route
+          path="/workout-creation"
+          element={<WorkoutCreatorSelectionScreen />}
+        />
       </Routes>
     </Router>
   );
