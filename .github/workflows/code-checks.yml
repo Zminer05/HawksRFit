@@ -31,3 +31,7 @@ jobs:
       # Prettier formatting check
       - name: Prettier Format Check
         run: npx prettier --check .
+        
+      # Build the project to ensure there are no build errors
+      - name: Build Project
+        run: npm run build
