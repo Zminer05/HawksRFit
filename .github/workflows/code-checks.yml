@@ -28,9 +28,15 @@ jobs:
       - name: ESLint
         run: npx eslint .
 
+      - name: Manual Trivy Setup
+        uses: aquasecurity/setup-trivy@v0.2.0
+        with:
+          cache: true
+          version: v0.69.3
+
       # We will not be concerned with Medium and Low vulnerabilities
       - name: Run Trivy vulnerability scanner
-        uses: aquasecurity/trivy-action@v0.35.0
+        uses: aquasecurity/trivy-action@vmaster
         with:
           scan-type: "fs"
           scan-ref: "."
