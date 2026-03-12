@@ -36,7 +36,7 @@ jobs:
 
       # We will not be concerned with Medium and Low vulnerabilities
       - name: Run Trivy vulnerability scanner
-        uses: aquasecurity/trivy-action@vmaster
+        uses: aquasecurity/trivy-action@master
         with:
           scan-type: "fs"
           scan-ref: "."
