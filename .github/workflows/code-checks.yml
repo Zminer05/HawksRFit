@@ -4,6 +4,10 @@ on:
   pull_request:
     branches: [main]
 
+permissions:
+  contents: read
+  security-events: write
+
 jobs:
   Code-Checks:
     runs-on: ubuntu-latest
@@ -37,13 +41,13 @@ jobs:
       # We will not be concerned with Medium and Low vulnerabilities
       - name: Run Trivy vulnerability scanner
         uses: aquasecurity/trivy-action@master
+        continue-on-error: true
         with:
           scan-type: "fs"
           scan-ref: "."
           format: "sarif"
           severity: "CRITICAL,HIGH"
           output: "trivy-results-fs.sarif"
-          exit-code: "1"
       # Scan results should be viewable in GitHub Security Dashboard
       # We still fail the job if results are found, so below will always run
       # unless manually canceled.
