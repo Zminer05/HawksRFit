@@ -1,8 +1,17 @@
 name: Code Checks
 
 on:
-  pull_request:
-    branches: [main]
+  push:
+    branches:
+      - "**"
+  # pull_request:
+  #   branches:
+  #     - main
+
+permissions:
+  contents: read
+  security-events: write
+  actions: read
 
 jobs:
   Code-Checks:
@@ -28,6 +37,35 @@ jobs:
       - name: ESLint
         run: npx eslint .
 
+      # - name: Manual Trivy Setup
+      #   uses: aquasecurity/setup-trivy@v0.2.0
+      #   with:
+      #     cache: true
+      #     version: v0.69.3
+
+      # # We will not be concerned with Medium and Low vulnerabilities
+      # - name: Run Trivy vulnerability scanner
+      #   uses: aquasecurity/trivy-action@master
+      #   continue-on-error: true
+      #   with:
+      #     scan-type: "fs"
+      #     scan-ref: "."
+      #     format: "sarif"
+      #     severity: "CRITICAL,HIGH"
+      #     output: "trivy-results-fs.sarif"
+      # # Scan results should be viewable in GitHub Security Dashboard
+      # # We still fail the job if results are found, so below will always run
+      # # unless manually canceled.
+      # - name: Upload Trivy scan results to GitHub Security tab
+      #   if: github.event_name == 'push'
+      #   uses: github/codeql-action/upload-sarif@v4
+      #   with:
+      #     sarif_file: "trivy-results-fs.sarif"
+
       # Prettier formatting check
       - name: Prettier Format Check
         run: npx prettier --check .
+
+      # Build the project to ensure there are no build errors
+      - name: Build Project
+        run: npm run build
