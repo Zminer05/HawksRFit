@@ -11,6 +11,7 @@ on:
 permissions:
   contents: read
   security-events: write
+  actions: read
 
 jobs:
   Code-Checks:
@@ -56,8 +57,8 @@ jobs:
       # We still fail the job if results are found, so below will always run
       # unless manually canceled.
       - name: Upload Trivy scan results to GitHub Security tab
+        if: github.event_name == 'push'
         uses: github/codeql-action/upload-sarif@v4
-        if: "!cancelled()"
         with:
           sarif_file: "trivy-results-fs.sarif"
 
