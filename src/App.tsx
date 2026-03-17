@@ -10,6 +10,8 @@ import ProfilePage from "./pages/Profile";
 import ReportMachine from "./pages/ReportMachine";
 import Registration from "./pages/Registration";
 import WorkoutCreatorSelectionScreen from "./components/WorkoutCreatorSelectionScreen";
+import AbsWorkoutPage from "./pages/AbsWorkoutPage";
+
 
 function App() {
   return (
@@ -25,10 +27,8 @@ function App() {
         <Route path="/profile" element={<ProfilePage />} />
         <Route path="/report-machine" element={<ReportMachine />} />
         <Route path="/registration" element={<Registration />} />
-        <Route
-          path="/workout-creation"
-          element={<WorkoutCreatorSelectionScreen />}
-        />
+        <Route path="/workout-creation" element={<WorkoutCreatorSelectionScreen />} />
+        <Route path="/abs" element={<AbsWorkoutPage />} />
       </Routes>
     </Router>
   );

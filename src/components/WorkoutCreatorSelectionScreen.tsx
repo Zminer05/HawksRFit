@@ -1,4 +1,5 @@
 import React from "react";
+import { useNavigate } from "react-router-dom";
 import workoutAbs from "../assets/WorkoutCreationImages/WorkoutAbs.png";
 import workoutBack from "../assets/WorkoutCreationImages/WorkoutBack.png";
 import workoutChest from "../assets/WorkoutCreationImages/WorkoutChest.png";
@@ -13,6 +14,8 @@ import workoutHamstrings from "../assets/WorkoutCreationImages/WorkoutHamstrings
 import workoutQuads from "../assets/WorkoutCreationImages/WorkoutQuads.png";
 
 const WorkoutCreatorSelectionScreen: React.FC = () => {
+  const navigate = useNavigate();
+
   const muscleGroups = [
     { id: 1, image: workoutAbs, label: "Abs" },
     { id: 2, image: workoutBack, label: "Back" },
@@ -29,7 +32,46 @@ const WorkoutCreatorSelectionScreen: React.FC = () => {
   ];
 
   const clicked = (id: number) => {
-    console.log(`Clicked item ${id}`);
+    switch (id) {
+      case 1:
+        navigate("/abs");
+        break;
+      case 2:
+        navigate("/back");
+        break;
+      case 3:
+        navigate("/chest");
+        break;
+      case 4:
+        navigate("/biceps");
+        break;
+      case 5:
+        navigate("/shoulders");
+        break;
+      case 6:
+        navigate("/triceps");
+        break;
+      case 7:
+        navigate("/calves");
+        break;
+      case 8:
+        navigate("/calvesfront");
+        break;
+      case 9:
+        navigate("/forearms");
+        break;
+      case 10:
+        navigate("/glutes");
+        break;
+      case 11:
+        navigate("/hamstrings");
+        break;
+      case 12:
+        navigate("/quads");
+        break;
+      default:
+        console.log("No route yet");
+    }
   };
 
   return (
@@ -52,7 +94,9 @@ const WorkoutCreatorSelectionScreen: React.FC = () => {
               />
             </div>
 
-            <div className="text-white font-semibold text-lg">{item.label}</div>
+            <div className="text-white font-semibold text-lg">
+              {item.label}
+            </div>
           </button>
         ))}
       </div>
