@@ -1,7 +1,6 @@
 import { useState } from "react";
 import type { ChangeEvent, FormEvent } from "react";
 
-// useState stores the values typed into the form
 function Registration() {
   const [formData, setFormData] = useState({
     username: "",
@@ -11,8 +10,6 @@ function Registration() {
   const [errors, setErrors] = useState<string[]>([]);
   const [successMessage, setSuccessMessage] = useState("");
 
-  // This function runs whenever a user types in an input field
-  // It updates the corresponding value in formData
   const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
     setFormData({
       ...formData,
@@ -20,7 +17,6 @@ function Registration() {
     });
   };
 
-  // This function runs when the form is submitted
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
 
@@ -56,61 +52,121 @@ function Registration() {
       "Registration information looks valid! (Ready to send to backend.)",
     );
 
-    // Later this will send data to the backend instead of just logging.
     console.log("Registration Data:", formData);
   };
 
   return (
-    <div className="flex justify-center items-center h-screen">
-      <form onSubmit={handleSubmit} className="p-6 border rounded w-80">
-        <h2 className="text-xl mb-4">Register</h2>
+    <main className="relative overflow-hidden">
+      <div
+        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-sky-50 via-white to-white"
+        aria-hidden="true"
+      />
 
-        <input
-          type="text"
-          name="username"
-          placeholder="Username"
-          className="border p-2 w-full mb-3"
-          onChange={handleChange}
-        />
+      <div className="relative mx-auto flex min-h-[calc(100vh-64px)] max-w-6xl items-center justify-center px-4 py-12">
+        <div className="w-full max-w-md">
+          <form
+            onSubmit={handleSubmit}
+            className="rounded-2xl border border-slate-200/70 bg-white/80 p-6 shadow-sm backdrop-blur"
+          >
+            <div className="text-center">
+              <h2 className="text-2xl font-bold tracking-tight text-slate-900">
+                Create your account
+              </h2>
+              <p className="mt-2 text-sm text-slate-600">
+                Use your UNCW email to register for HawksRFit.
+              </p>
+            </div>
 
-        <input
-          type="email"
-          name="email"
-          placeholder="UNCW Email (e.g., student@uncw.edu)"
-          className="border p-2 w-full mb-3"
-          onChange={handleChange}
-        />
+            <div className="mt-6 space-y-4">
+              <div>
+                <label
+                  htmlFor="username"
+                  className="block text-sm font-medium text-slate-700"
+                >
+                  Username
+                </label>
+                <input
+                  id="username"
+                  type="text"
+                  name="username"
+                  placeholder="Your name"
+                  className="mt-1 w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-sky-400 focus:ring-4 focus:ring-sky-100"
+                  value={formData.username}
+                  onChange={handleChange}
+                  autoComplete="username"
+                />
+              </div>
 
-        <input
-          type="password"
-          name="password"
-          placeholder="Password (≥ 12 chars, special char)"
-          className="border p-2 w-full mb-3"
-          onChange={handleChange}
-        />
+              <div>
+                <label
+                  htmlFor="email"
+                  className="block text-sm font-medium text-slate-700"
+                >
+                  UNCW email
+                </label>
+                <input
+                  id="email"
+                  type="email"
+                  name="email"
+                  placeholder="student@uncw.edu"
+                  className="mt-1 w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-sky-400 focus:ring-4 focus:ring-sky-100"
+                  value={formData.email}
+                  onChange={handleChange}
+                  autoComplete="email"
+                  inputMode="email"
+                />
+              </div>
 
-        {errors.length > 0 && (
-          <div className="mb-3 rounded border border-red-200 bg-red-50 p-3 text-sm text-red-700">
-            <p className="font-semibold">Please fix the following:</p>
-            <ul className="mt-1 list-disc pl-5">
-              {errors.map((error) => (
-                <li key={error}>{error}</li>
-              ))}
-            </ul>
-          </div>
-        )}
+              <div>
+                <label
+                  htmlFor="password"
+                  className="block text-sm font-medium text-slate-700"
+                >
+                  Password
+                </label>
+                <input
+                  id="password"
+                  type="password"
+                  name="password"
+                  placeholder="At least 12 chars + 1 special character"
+                  className="mt-1 w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-sky-400 focus:ring-4 focus:ring-sky-100"
+                  value={formData.password}
+                  onChange={handleChange}
+                  autoComplete="new-password"
+                />
+                <p className="mt-2 text-xs text-slate-500">
+                  Must be 12+ characters and include a special character.
+                </p>
+              </div>
+            </div>
 
-        {successMessage && (
-          <div className="mb-3 rounded border border-green-200 bg-green-50 p-3 text-sm text-green-700">
-            {successMessage}
-          </div>
-        )}
+            {errors.length > 0 && (
+              <div className="mt-5 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
+                <p className="font-semibold">Please fix the following:</p>
+                <ul className="mt-2 list-disc pl-5">
+                  {errors.map((error) => (
+                    <li key={error}>{error}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
 
-        <button type="submit" className="bg-blue-500 text-white p-2 w-full">
-          Register
-        </button>
-      </form>
-    </div>
+            {successMessage && (
+              <div className="mt-5 rounded-xl border border-green-200 bg-green-50 p-4 text-sm text-green-700">
+                {successMessage}
+              </div>
+            )}
+
+            <button
+              type="submit"
+              className="mt-6 w-full rounded-xl bg-sky-600 px-4 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-sky-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-2"
+            >
+              Create account
+            </button>
+          </form>
+        </div>
+      </div>
+    </main>
   );
 }
 
