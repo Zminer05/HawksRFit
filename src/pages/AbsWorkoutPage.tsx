@@ -20,11 +20,7 @@ const AbsWorkoutPage: React.FC = () => {
     Record<number, { sets: string; reps: string }>
   >({});
 
-  const handleChange = (
-    id: number,
-    field: "sets" | "reps",
-    value: string
-  ) => {
+  const handleChange = (id: number, field: "sets" | "reps", value: string) => {
     setFormData((prev) => ({
       ...prev,
       [id]: {

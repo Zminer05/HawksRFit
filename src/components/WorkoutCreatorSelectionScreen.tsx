@@ -94,9 +94,7 @@ const WorkoutCreatorSelectionScreen: React.FC = () => {
               />
             </div>
 
-            <div className="text-white font-semibold text-lg">
-              {item.label}
-            </div>
+            <div className="text-white font-semibold text-lg">{item.label}</div>
           </button>
         ))}
       </div>
