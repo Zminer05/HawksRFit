@@ -54,16 +54,19 @@ const WorkoutCreatorSelectionScreen: React.FC = () => {
       case 7:
         navigate("/calves");
         break;
-      case 8:
-        navigate("/forearms");
+      case 8:        
+        navigate("/calves-front");
         break;
       case 9:
-        navigate("/glutes");
+        navigate("/forearms");
         break;
       case 10:
-        navigate("/hamstrings");
+        navigate("/glutes");
         break;
       case 11:
+        navigate("/hamstrings");
+        break;
+      case 12:
         navigate("/quads");
         break;
       default:
