@@ -14,6 +14,7 @@ import AbsWorkoutPage from "./pages/AbsWorkoutPage";
 import BackWorkoutPage from "./pages/BackWorkoutPage";
 import BicepWorkoutPage from "./pages/BicepWorkoutPage";
 import TricepsWorkoutPage from "./pages/TricepsWorkoutPage";
+import ForearmsWorkoutPage from "./pages/ForearmsWorkoutPage";
 
 function App() {
   return (
@@ -37,6 +38,7 @@ function App() {
         <Route path="/back" element={<BackWorkoutPage />} />
         <Route path="/biceps" element={<BicepWorkoutPage />} />
         <Route path="/triceps" element={<TricepsWorkoutPage />} />
+        <Route path="/forearms" element={<ForearmsWorkoutPage />} />
       </Routes>
     </Router>
   );

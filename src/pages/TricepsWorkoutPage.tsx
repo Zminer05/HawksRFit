@@ -44,7 +44,7 @@ const TricepsWorkoutPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-white px-10 py-10">
       <h1 className="text-3xl font-bold text-teal-600 text-center mb-2">
-        Back Workout
+        Triceps Workout
       </h1>
 
       <p className="text-gray-600 text-center mb-10">
