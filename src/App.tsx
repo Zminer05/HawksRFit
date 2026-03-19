@@ -13,6 +13,7 @@ import WorkoutCreatorSelectionScreen from "./components/WorkoutCreatorSelectionS
 import AbsWorkoutPage from "./pages/AbsWorkoutPage";
 import BackWorkoutPage from "./pages/BackWorkoutPage";
 import BicepWorkoutPage from "./pages/BicepWorkoutPage";
+import TricepsWorkoutPage from "./pages/TricepsWorkoutPage";
 
 function App() {
   return (
@@ -35,6 +36,7 @@ function App() {
         <Route path="/abs" element={<AbsWorkoutPage />} />
         <Route path="/back" element={<BackWorkoutPage />} />
         <Route path="/biceps" element={<BicepWorkoutPage />} />
+        <Route path="/triceps" element={<TricepsWorkoutPage />} />
       </Routes>
     </Router>
   );
