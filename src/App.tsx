@@ -10,6 +10,7 @@ import ProfilePage from "./pages/Profile";
 import ReportMachine from "./pages/ReportMachine";
 import Registration from "./pages/Registration";
 import WorkoutCreatorSelectionScreen from "./components/WorkoutCreatorSelectionScreen";
+import AbsWorkoutPage from "./pages/AbsWorkoutPage";
 import BackWorkoutPage from "./pages/BackWorkoutPage";
 
 function App() {
@@ -30,6 +31,7 @@ function App() {
           path="/workout-creation"
           element={<WorkoutCreatorSelectionScreen />}
         />
+        <Route path="/abs" element={<AbsWorkoutPage />} />
         <Route path="/back-workout" element={<BackWorkoutPage />} />
       </Routes>
     </Router>
