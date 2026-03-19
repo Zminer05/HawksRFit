@@ -32,7 +32,7 @@ function App() {
           element={<WorkoutCreatorSelectionScreen />}
         />
         <Route path="/abs" element={<AbsWorkoutPage />} />
-        <Route path="/back-workout" element={<BackWorkoutPage />} />
+        <Route path="/back" element={<BackWorkoutPage />} />
       </Routes>
     </Router>
   );
