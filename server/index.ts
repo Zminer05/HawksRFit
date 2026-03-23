@@ -5,26 +5,40 @@ import { prisma } from "./lib/prisma";
 
 const app = express();
 
-app.use(cors());
-app.use(express.json());
+app.use(cors()); // allows requests from frontend
+app.use(express.json()); // parses incoming JSON requests
 
-// GET
+// GET all users from database
 app.get("/users", async (req, res) => {
-  const users = await prisma.user.findMany();
-  res.json(users);
+  const users = await prisma.user.findMany(); // fetch all users
+  res.json(users); // return users as JSON
 });
 
-// POST
+// POST create a new user
 app.post("/users", async (req, res) => {
-  const { email, name } = req.body;
+  const { email, name } = req.body; // get data from request body
 
   const user = await prisma.user.create({
-    data: { email, name },
+    data: { email, name }, // insert into database
   });
 
-  res.json(user);
+  res.json(user); // return created user
 });
 
 app.listen(3000, () => {
-  console.log("Server running on http://localhost:3000");
+  console.log("Server running on http://localhost:3000"); // server start message
+});
+
+// POST PR
+app.post("/api/pr", async (req, res) => {
+  const { exercise, value } = req.body;
+
+  const pr = await prisma.pR.create({
+    data: {
+      exercise,
+      value,
+    },
+  });
+
+  res.json(pr);
 });

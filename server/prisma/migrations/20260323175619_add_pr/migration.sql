@@ -1,0 +1,6 @@
+-- CreateTable
+CREATE TABLE "PR" (
+    "id" INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+    "exercise" TEXT NOT NULL,
+    "value" REAL NOT NULL
+);
