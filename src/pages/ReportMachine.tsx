@@ -8,88 +8,85 @@ function ReportMachine() {
     <main className="app-shell">
       <div className="app-container">
         <div className="mx-auto w-full max-w-2xl uncw-card p-8">
-        <h1 className="app-title">Report a Broken Machine</h1>
-        <p className="mb-8 text-sm text-slate-600">
-          Let us know what equipment is broken so we can fix it quickly.
-        </p>
-
-        <form
-          className="space-y-5"
-          onSubmit={(event) => {
-            event.preventDefault();
-            setIsSubmitted(true);
-          }}
-        >
-          <div>
-            <label
-              className="mb-2 block text-sm font-semibold"
-              htmlFor="machineName"
-            >
-              Machine Name
-            </label>
-            <input
-              id="machineName"
-              name="machineName"
-              type="text"
-              required
-              className="uncw-input"
-              placeholder="e.g., Treadmill #4"
-            />
-          </div>
-
-          <div>
-            <label
-              className="mb-2 block text-sm font-semibold"
-              htmlFor="location"
-            >
-              Location
-            </label>
-            <input
-              id="location"
-              name="location"
-              type="text"
-              required
-              className="uncw-input"
-              placeholder="e.g., Cardio Area"
-            />
-          </div>
-
-          <div>
-            <label className="mb-2 block text-sm font-semibold" htmlFor="issue">
-              Issue Description
-            </label>
-            <textarea
-              id="issue"
-              name="issue"
-              required
-              rows={4}
-              className="uncw-input"
-              placeholder="Describe what is broken..."
-            />
-          </div>
-
-          <div className="flex flex-wrap gap-3">
-            <button
-              type="submit"
-              className="uncw-btn-primary"
-            >
-              Submit Report
-            </button>
-            <Link
-              to="/rec-updates"
-              className="uncw-btn-accent"
-            >
-              Back to Updates
-            </Link>
-          </div>
-        </form>
-
-        {isSubmitted && (
-          <p className="mt-6 rounded-lg bg-[#E7F6F8] px-4 py-3 text-[#0A4A6B]">
-            Thanks. Your report has been submitted.
+          <h1 className="app-title">Report a Broken Machine</h1>
+          <p className="mb-8 text-sm text-slate-600">
+            Let us know what equipment is broken so we can fix it quickly.
           </p>
-        )}
-      </div>
+
+          <form
+            className="space-y-5"
+            onSubmit={(event) => {
+              event.preventDefault();
+              setIsSubmitted(true);
+            }}
+          >
+            <div>
+              <label
+                className="mb-2 block text-sm font-semibold"
+                htmlFor="machineName"
+              >
+                Machine Name
+              </label>
+              <input
+                id="machineName"
+                name="machineName"
+                type="text"
+                required
+                className="uncw-input"
+                placeholder="e.g., Treadmill #4"
+              />
+            </div>
+
+            <div>
+              <label
+                className="mb-2 block text-sm font-semibold"
+                htmlFor="location"
+              >
+                Location
+              </label>
+              <input
+                id="location"
+                name="location"
+                type="text"
+                required
+                className="uncw-input"
+                placeholder="e.g., Cardio Area"
+              />
+            </div>
+
+            <div>
+              <label
+                className="mb-2 block text-sm font-semibold"
+                htmlFor="issue"
+              >
+                Issue Description
+              </label>
+              <textarea
+                id="issue"
+                name="issue"
+                required
+                rows={4}
+                className="uncw-input"
+                placeholder="Describe what is broken..."
+              />
+            </div>
+
+            <div className="flex flex-wrap gap-3">
+              <button type="submit" className="uncw-btn-primary">
+                Submit Report
+              </button>
+              <Link to="/rec-updates" className="uncw-btn-accent">
+                Back to Updates
+              </Link>
+            </div>
+          </form>
+
+          {isSubmitted && (
+            <p className="mt-6 rounded-lg bg-[#E7F6F8] px-4 py-3 text-[#0A4A6B]">
+              Thanks. Your report has been submitted.
+            </p>
+          )}
+        </div>
       </div>
     </main>
   );

@@ -1,7 +1,8 @@
 import { Link } from "react-router-dom";
 
 function Login() {
-  const oauthBaseUrl = (import.meta.env.VITE_API_BASE_URL as string | undefined) ?? "";
+  const oauthBaseUrl =
+    (import.meta.env.VITE_API_BASE_URL as string | undefined) ?? "";
 
   const startOAuth = (provider: "google" | "microsoft") => {
     // UI-first: redirect to backend when it exists; otherwise keep user unblocked.
@@ -95,10 +96,7 @@ function Login() {
 
             <div className="mt-4 text-center text-sm text-slate-600">
               <span>Don&apos;t have an account yet? </span>
-              <Link
-                to="/registration"
-                className="uncw-link"
-              >
+              <Link to="/registration" className="uncw-link">
                 Create one here.
               </Link>
             </div>

@@ -100,10 +100,7 @@ function Registration() {
 
             <div className="mt-4 text-center text-sm text-slate-600">
               <span>Already have an account? </span>
-              <Link
-                to="/login"
-                className="uncw-link"
-              >
+              <Link to="/login" className="uncw-link">
                 Back to login
               </Link>
             </div>

@@ -7,7 +7,9 @@ export default function ProfilePage() {
     <main className="app-shell">
       <div className="app-container uncw-card p-8">
         <h2 className="app-title">Profile</h2>
-        <p className="app-subtitle">Track your personal records and progress.</p>
+        <p className="app-subtitle">
+          Track your personal records and progress.
+        </p>
         <div className="mt-6">
           <PRSection exercises={exercises} />
         </div>
