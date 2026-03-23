@@ -11,21 +11,21 @@ function Login() {
   };
 
   return (
-    <main className="relative overflow-hidden">
+    <main className="relative overflow-hidden app-shell">
       <div
-        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-sky-50 via-white to-white"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#E7F6F8] via-white to-white"
         aria-hidden="true"
       />
 
-      <div className="relative mx-auto flex min-h-[calc(100vh-64px)] max-w-6xl items-center justify-center px-4 py-12">
+      <div className="relative mx-auto flex max-w-6xl items-center justify-center px-4 py-2">
         <div className="w-full max-w-md">
-          <div className="rounded-2xl border border-slate-200/70 bg-white/80 p-6 shadow-sm backdrop-blur">
+          <div className="uncw-card p-6">
             <div className="text-center">
-              <h2 className="text-2xl font-bold tracking-tight text-slate-900">
+              <h2 className="text-2xl font-bold tracking-tight text-[#003057]">
                 Welcome back
               </h2>
-              <p className="mt-2 text-sm text-slate-600">
-                Sign in to continue to HawksRFit.
+              <p className="mt-2 text-sm text-slate-700">
+                Sign in with OAuth. No password is stored by HawksRFit.
               </p>
             </div>
 
@@ -33,7 +33,7 @@ function Login() {
               <button
                 type="button"
                 onClick={() => startOAuth("google")}
-                className="group flex w-full items-center justify-center gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-800 shadow-sm transition hover:border-slate-300 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-2"
+                className="group flex w-full items-center justify-center gap-3 rounded-xl border border-[#B9DDE0] bg-white px-4 py-3 text-sm font-semibold text-[#003057] shadow-sm transition hover:border-[#008F9C] hover:bg-[#F4F9FB] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#008F9C] focus-visible:ring-offset-2"
                 aria-label="Continue with Google"
               >
                 <svg
@@ -66,7 +66,7 @@ function Login() {
               <button
                 type="button"
                 onClick={() => startOAuth("microsoft")}
-                className="group flex w-full items-center justify-center gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-800 shadow-sm transition hover:border-slate-300 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-2"
+                className="group flex w-full items-center justify-center gap-3 rounded-xl border border-[#B9DDE0] bg-white px-4 py-3 text-sm font-semibold text-[#003057] shadow-sm transition hover:border-[#008F9C] hover:bg-[#F4F9FB] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#008F9C] focus-visible:ring-offset-2"
                 aria-label="Continue with Microsoft Outlook"
               >
                 <svg
@@ -97,7 +97,7 @@ function Login() {
               <span>Don&apos;t have an account yet? </span>
               <Link
                 to="/registration"
-                className="font-semibold text-sky-700 hover:text-sky-900"
+                className="uncw-link"
               >
                 Create one here.
               </Link>
@@ -105,7 +105,7 @@ function Login() {
 
             <p className="mt-5 text-center text-xs text-slate-500">
               By continuing, you&apos;ll be redirected to your provider to
-              authenticate.
+              authenticate securely.
             </p>
           </div>
         </div>

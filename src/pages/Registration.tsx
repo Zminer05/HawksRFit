@@ -1,6 +1,4 @@
-import { useState } from "react";
 import { Link } from "react-router-dom";
-import type { ChangeEvent, FormEvent } from "react";
 
 function Registration() {
   const oauthBaseUrl =
@@ -12,91 +10,22 @@ function Registration() {
     window.location.assign(target);
   };
 
-  const [formData, setFormData] = useState({
-    username: "",
-    email: "",
-    password: "",
-    confirmPassword: "",
-  });
-  const [errors, setErrors] = useState<string[]>([]);
-  const [successMessage, setSuccessMessage] = useState("");
-  const [showPasswords, setShowPasswords] = useState(false);
-
-  const flashPasswords = (durationMs = 900) => {
-    setShowPasswords(true);
-    window.setTimeout(() => setShowPasswords(false), durationMs);
-  };
-
-  const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value,
-    });
-  };
-
-  const handleSubmit = (e: FormEvent) => {
-    e.preventDefault();
-
-    const newErrors: string[] = [];
-    setSuccessMessage("");
-
-    // Email validation: required and must be UNCW email
-    if (!formData.email.trim()) {
-      newErrors.push("Email is required.");
-    } else if (!formData.email.toLowerCase().endsWith("@uncw.edu")) {
-      newErrors.push("Email must be a UNCW address ending with @uncw.edu.");
-    }
-
-    // Password validation: required, length, special character
-    if (!formData.password.trim()) {
-      newErrors.push("Password is required.");
-    } else {
-      if (formData.password.length < 12) {
-        newErrors.push("Password must be at least 12 characters long.");
-      }
-      if (!/[!@#$%^&*(),.?":{}|<>]/.test(formData.password)) {
-        newErrors.push("Password must contain at least one special character.");
-      }
-    }
-
-    if (!formData.confirmPassword.trim()) {
-      newErrors.push("Please confirm your password.");
-    } else if (formData.password !== formData.confirmPassword) {
-      newErrors.push("Passwords do not match.");
-    }
-
-    if (newErrors.length > 0) {
-      setErrors(newErrors);
-      return;
-    }
-
-    setErrors([]);
-    setSuccessMessage(
-      "Registration information looks valid! (Ready to send to backend.)",
-    );
-
-    console.log("Registration Data:", formData);
-  };
-
   return (
-    <main className="relative overflow-hidden">
+    <main className="relative overflow-hidden app-shell">
       <div
-        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-sky-50 via-white to-white"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#E7F6F8] via-white to-white"
         aria-hidden="true"
       />
 
-      <div className="relative mx-auto flex min-h-[calc(100vh-64px)] max-w-6xl items-center justify-center px-4 py-12">
+      <div className="relative mx-auto flex max-w-6xl items-center justify-center px-4 py-2">
         <div className="w-full max-w-md">
-          <form
-            onSubmit={handleSubmit}
-            className="rounded-2xl border border-slate-200/70 bg-white/80 p-6 shadow-sm backdrop-blur"
-          >
+          <div className="uncw-card p-6">
             <div className="text-center">
-              <h2 className="text-2xl font-bold tracking-tight text-slate-900">
+              <h2 className="text-2xl font-bold tracking-tight text-[#003057]">
                 Create your account
               </h2>
-              <p className="mt-2 text-sm text-slate-600">
-                Use your UNCW email to register for HawksRFit.
+              <p className="mt-2 text-sm text-slate-700">
+                Register with your trusted provider. We do not store passwords.
               </p>
             </div>
 
@@ -104,7 +33,7 @@ function Registration() {
               <button
                 type="button"
                 onClick={() => startOAuth("google")}
-                className="group flex w-full items-center justify-center gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-800 shadow-sm transition hover:border-slate-300 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-2"
+                className="group flex w-full items-center justify-center gap-3 rounded-xl border border-[#B9DDE0] bg-white px-4 py-3 text-sm font-semibold text-[#003057] shadow-sm transition hover:border-[#008F9C] hover:bg-[#F4F9FB] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#008F9C] focus-visible:ring-offset-2"
                 aria-label="Continue with Google"
               >
                 <svg
@@ -137,7 +66,7 @@ function Registration() {
               <button
                 type="button"
                 onClick={() => startOAuth("microsoft")}
-                className="group flex w-full items-center justify-center gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-800 shadow-sm transition hover:border-slate-300 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-2"
+                className="group flex w-full items-center justify-center gap-3 rounded-xl border border-[#B9DDE0] bg-white px-4 py-3 text-sm font-semibold text-[#003057] shadow-sm transition hover:border-[#008F9C] hover:bg-[#F4F9FB] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#008F9C] focus-visible:ring-offset-2"
                 aria-label="Continue with Microsoft Outlook"
               >
                 <svg
@@ -158,144 +87,27 @@ function Registration() {
               <div className="flex items-center gap-3 py-1">
                 <div className="h-px flex-1 bg-slate-200" />
                 <span className="text-xs font-medium text-slate-500">
-                  Or create an account with email
+                  OAuth-only registration
                 </span>
                 <div className="h-px flex-1 bg-slate-200" />
               </div>
             </div>
 
-            <div className="mt-4 space-y-4">
-              <div>
-                <label
-                  htmlFor="username"
-                  className="block text-sm font-medium text-slate-700"
-                >
-                  Username
-                </label>
-                <input
-                  id="username"
-                  type="text"
-                  name="username"
-                  placeholder="Your name"
-                  className="mt-1 w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-sky-400 focus:ring-4 focus:ring-sky-100"
-                  value={formData.username}
-                  onChange={handleChange}
-                  autoComplete="username"
-                />
-              </div>
-
-              <div>
-                <label
-                  htmlFor="email"
-                  className="block text-sm font-medium text-slate-700"
-                >
-                  UNCW email
-                </label>
-                <input
-                  id="email"
-                  type="email"
-                  name="email"
-                  placeholder="student@uncw.edu"
-                  className="mt-1 w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-sky-400 focus:ring-4 focus:ring-sky-100"
-                  value={formData.email}
-                  onChange={handleChange}
-                  autoComplete="email"
-                  inputMode="email"
-                />
-              </div>
-
-              <div>
-                <label
-                  htmlFor="password"
-                  className="block text-sm font-medium text-slate-700"
-                >
-                  Password
-                </label>
-                <input
-                  id="password"
-                  type={showPasswords ? "text" : "password"}
-                  name="password"
-                  placeholder="At least 12 chars + 1 special character"
-                  className="mt-1 w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-sky-400 focus:ring-4 focus:ring-sky-100"
-                  value={formData.password}
-                  onChange={handleChange}
-                  autoComplete="new-password"
-                />
-                <p className="mt-2 text-xs text-slate-500">
-                  Must be 12+ characters and include a special character.
-                </p>
-              </div>
-
-              <div>
-                <label
-                  htmlFor="confirmPassword"
-                  className="block text-sm font-medium text-slate-700"
-                >
-                  Confirm password
-                </label>
-                <input
-                  id="confirmPassword"
-                  type={showPasswords ? "text" : "password"}
-                  name="confirmPassword"
-                  placeholder="Re-enter your password"
-                  className="mt-1 w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-sky-400 focus:ring-4 focus:ring-sky-100"
-                  value={formData.confirmPassword}
-                  onChange={handleChange}
-                  autoComplete="new-password"
-                />
-              </div>
-
-              <button
-                type="button"
-                className="inline-flex w-fit items-center rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-sm font-semibold text-slate-700 shadow-sm transition hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-2"
-                onClick={() => flashPasswords()}
-                onMouseDown={() => setShowPasswords(true)}
-                onMouseUp={() => setShowPasswords(false)}
-                onMouseLeave={() => setShowPasswords(false)}
-                onTouchStart={() => setShowPasswords(true)}
-                onTouchEnd={() => setShowPasswords(false)}
-                aria-pressed={showPasswords}
-                aria-label="Temporarily show passwords"
-                title="Click to flash, press and hold to peek"
-              >
-                {showPasswords ? "Hide" : "Peek"}
-              </button>
-            </div>
-
-            {errors.length > 0 && (
-              <div className="mt-5 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
-                <p className="font-semibold">Please fix the following:</p>
-                <ul className="mt-2 list-disc pl-5">
-                  {errors.map((error) => (
-                    <li key={error}>{error}</li>
-                  ))}
-                </ul>
-              </div>
-            )}
-
-            {successMessage && (
-              <div className="mt-5 rounded-xl border border-green-200 bg-green-50 p-4 text-sm text-green-700">
-                {successMessage}
-              </div>
-            )}
-
-            <button
-              type="submit"
-              className="mt-6 w-full rounded-xl bg-sky-600 px-4 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-sky-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-2"
-            >
-              Create account
-            </button>
+            <p className="mt-5 rounded-xl border border-[#B9DDE0] bg-[#F4F9FB] px-4 py-3 text-sm text-[#0A4A6B]">
+              Choose a provider above to create your account and sign in
+              securely.
+            </p>
 
             <div className="mt-4 text-center text-sm text-slate-600">
               <span>Already have an account? </span>
               <Link
                 to="/login"
-                className="font-semibold text-sky-700 hover:text-sky-900"
+                className="uncw-link"
               >
                 Back to login
               </Link>
             </div>
-          </form>
+          </div>
         </div>
       </div>
     </main>

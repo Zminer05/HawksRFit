@@ -11,29 +11,37 @@ function Leaderboards() {
   const rankedEntries = rankByStreak(SAMPLE_DATA);
 
   return (
-    <main className="p-6">
-      <h2 className="text-2xl font-bold">Leaderboards</h2>
+    <main className="app-shell">
+      <div className="app-container uncw-card p-8">
+        <h2 className="app-title">Leaderboards</h2>
+        <p className="app-subtitle">Top users ranked by workout streak.</p>
 
-      <table className="mt-4 min-w-full table-auto border-collapse">
-        <thead>
-          <tr className="text-left">
-            <th className="px-2 py-1">Pos</th>
-            <th className="px-2 py-1">User ID</th>
-            <th className="px-2 py-1">Streak</th>
-            <th className="px-2 py-1">Total Workouts</th>
-          </tr>
-        </thead>
-        <tbody>
-          {rankedEntries.map((entry) => (
-            <tr key={entry.userID} className="odd:bg-slate-50">
-              <td className="px-2 py-1">{entry.position}</td>
-              <td className="px-2 py-1">{entry.userID}</td>
-              <td className="px-2 py-1">{entry.streak}</td>
-              <td className="px-2 py-1">{entry.totalWorkouts}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+        <div className="mt-6 overflow-x-auto rounded-xl border border-[#B9DDE0]">
+          <table className="min-w-full table-auto border-collapse text-sm">
+            <thead className="bg-[#003057] text-white">
+              <tr className="text-left">
+                <th className="px-3 py-2">Pos</th>
+                <th className="px-3 py-2">User ID</th>
+                <th className="px-3 py-2">Streak</th>
+                <th className="px-3 py-2">Total Workouts</th>
+              </tr>
+            </thead>
+            <tbody>
+              {rankedEntries.map((entry) => (
+                <tr
+                  key={entry.userID}
+                  className="odd:bg-[#F4F9FB] even:bg-white hover:bg-[#FFF7DC]"
+                >
+                  <td className="px-3 py-2">{entry.position}</td>
+                  <td className="px-3 py-2">{entry.userID}</td>
+                  <td className="px-3 py-2">{entry.streak}</td>
+                  <td className="px-3 py-2">{entry.totalWorkouts}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
     </main>
   );
 }

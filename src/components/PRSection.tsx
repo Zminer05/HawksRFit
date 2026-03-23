@@ -16,18 +16,20 @@ export default function PRSection({ exercises }: PRSectionProps) {
   };
 
   return (
-    <div>
-      <h2>Personal Record</h2>
+    <div className="space-y-6">
+      <h2 className="text-xl font-semibold text-[#003057]">Personal Record</h2>
 
       <PRForm exercises={exercises} onPRSaved={handlePRSaved} />
 
-      <div>
-        <p>Current PR:</p>
+      <div className="rounded-xl border border-[#B9DDE0] bg-white p-4">
+        <p className="font-semibold text-[#003057]">Current PR:</p>
 
-        {Object.keys(prValues).length === 0 && <p>No record set</p>}
+        {Object.keys(prValues).length === 0 && (
+          <p className="mt-2 text-sm text-slate-600">No record set.</p>
+        )}
 
         {Object.entries(prValues).map(([exercise, value]) => (
-          <p key={exercise}>
+          <p key={exercise} className="mt-1 text-sm text-slate-700">
             {exercise}: {value}
           </p>
         ))}

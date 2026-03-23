@@ -1,11 +1,15 @@
 import WorkoutCreatorSelectionScreen from "../components/WorkoutCreatorSelectionScreen";
 function WorkoutSplit() {
   return (
-    <main className="p-6">
-      <h2 className="text-2xl font-bold">Workout Split</h2>
-      <p className="mt-2 text-slate-600">Plan your weekly routine.</p>
-      <h1 className="text-xl font-semibold mt-6">Select Muscle Groups</h1>
-      <WorkoutCreatorSelectionScreen />
+    <main className="app-shell">
+      <div className="app-container uncw-card p-8">
+        <h2 className="app-title">Workout Split</h2>
+        <p className="app-subtitle">Plan your weekly routine.</p>
+        <h1 className="mt-6 text-xl font-semibold text-[#003057]">
+          Select Muscle Groups
+        </h1>
+        <WorkoutCreatorSelectionScreen />
+      </div>
     </main>
   );
 }

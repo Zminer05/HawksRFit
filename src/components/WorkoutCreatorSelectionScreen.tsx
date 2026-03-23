@@ -33,14 +33,14 @@ const WorkoutCreatorSelectionScreen: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-white flex items-center justify-center">
-      <div className="grid grid-cols-3 gap-10">
+    <div className="mt-6 flex items-center justify-center">
+      <div className="grid grid-cols-2 gap-6 md:grid-cols-3">
         {muscleGroups.map((item) => (
           <button
             key={item.id}
             onClick={() => clicked(item.id)}
-            className="w-44 h-44 bg-teal-500 rounded-2xl shadow-lg 
-                       hover:scale-105 hover:shadow-xl 
+            className="h-40 w-40 rounded-2xl border border-[#0A4A6B] bg-[#008F9C] shadow-lg 
+                       hover:scale-105 hover:shadow-xl hover:bg-[#0A9EAC]
                        transition-all duration-200
                        flex flex-col items-center justify-between p-4"
           >
@@ -52,7 +52,7 @@ const WorkoutCreatorSelectionScreen: React.FC = () => {
               />
             </div>
 
-            <div className="text-white font-semibold text-lg">{item.label}</div>
+            <div className="font-semibold text-[#FFD166]">{item.label}</div>
           </button>
         ))}
       </div>

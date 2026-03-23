@@ -5,10 +5,11 @@ function ReportMachine() {
   const [isSubmitted, setIsSubmitted] = useState(false);
 
   return (
-    <main className="min-h-screen bg-gray-50 px-6 py-12 text-gray-800">
-      <div className="mx-auto w-full max-w-2xl rounded-2xl bg-white p-8 shadow-md">
-        <h1 className="mb-2 text-3xl font-bold">Report a Broken Machine</h1>
-        <p className="mb-8 text-gray-500">
+    <main className="app-shell">
+      <div className="app-container">
+        <div className="mx-auto w-full max-w-2xl uncw-card p-8">
+        <h1 className="app-title">Report a Broken Machine</h1>
+        <p className="mb-8 text-sm text-slate-600">
           Let us know what equipment is broken so we can fix it quickly.
         </p>
 
@@ -31,7 +32,7 @@ function ReportMachine() {
               name="machineName"
               type="text"
               required
-              className="w-full rounded-lg border border-gray-300 px-4 py-3 outline-none ring-red-200 transition focus:ring-2"
+              className="uncw-input"
               placeholder="e.g., Treadmill #4"
             />
           </div>
@@ -48,7 +49,7 @@ function ReportMachine() {
               name="location"
               type="text"
               required
-              className="w-full rounded-lg border border-gray-300 px-4 py-3 outline-none ring-red-200 transition focus:ring-2"
+              className="uncw-input"
               placeholder="e.g., Cardio Area"
             />
           </div>
@@ -62,7 +63,7 @@ function ReportMachine() {
               name="issue"
               required
               rows={4}
-              className="w-full rounded-lg border border-gray-300 px-4 py-3 outline-none ring-red-200 transition focus:ring-2"
+              className="uncw-input"
               placeholder="Describe what is broken..."
             />
           </div>
@@ -70,13 +71,13 @@ function ReportMachine() {
           <div className="flex flex-wrap gap-3">
             <button
               type="submit"
-              className="rounded-lg bg-red-600 px-5 py-3 font-semibold text-white transition hover:bg-red-700"
+              className="uncw-btn-primary"
             >
               Submit Report
             </button>
             <Link
               to="/rec-updates"
-              className="rounded-lg border border-gray-300 px-5 py-3 font-semibold text-gray-700 transition hover:bg-gray-100"
+              className="uncw-btn-accent"
             >
               Back to Updates
             </Link>
@@ -84,10 +85,11 @@ function ReportMachine() {
         </form>
 
         {isSubmitted && (
-          <p className="mt-6 rounded-lg bg-green-50 px-4 py-3 text-green-700">
+          <p className="mt-6 rounded-lg bg-[#E7F6F8] px-4 py-3 text-[#0A4A6B]">
             Thanks. Your report has been submitted.
           </p>
         )}
+      </div>
       </div>
     </main>
   );
