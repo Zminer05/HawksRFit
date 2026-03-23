@@ -54,7 +54,6 @@ export default function PRForm({ exercises, onPRSaved }: PRFormProps) {
           </option>
         ))}
       </select>
-
       <input
         type="number"
         step="any"
@@ -62,7 +61,6 @@ export default function PRForm({ exercises, onPRSaved }: PRFormProps) {
         onChange={(e) => setPrInput(e.target.value)} // update input state
         placeholder="Enter PR"
       />
-
       <button onClick={handleSetPR}>Save PR</button> {/* triggers save */}
     </div>
   );
