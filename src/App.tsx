@@ -9,7 +9,7 @@ import Home from "./pages/Home";
 import ProfilePage from "./pages/Profile";
 import ReportMachine from "./pages/ReportMachine";
 import Registration from "./pages/Registration";
-import WorkoutCreatorSelectionScreen from "./components/WorkoutCreatorSelectionScreen";
+import WorkoutCreatorSelectionScreen from "./pages/WorkoutCreatorSelectionScreen";
 import AbsWorkoutPage from "./pages/AbsWorkoutPage";
 import BackWorkoutPage from "./pages/BackWorkoutPage";
 import BicepWorkoutPage from "./pages/BicepWorkoutPage";
