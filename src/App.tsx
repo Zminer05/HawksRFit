@@ -1,5 +1,9 @@
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+
+//Shared UI component
 import Navbar from "./components/Navbar";
+
+//Page imports
 import Leaderboards from "./pages/Leaderboards";
 import Login from "./pages/Login";
 import Equipment from "./pages/Equipment";
@@ -9,6 +13,8 @@ import Home from "./pages/Home";
 import ProfilePage from "./pages/Profile";
 import ReportMachine from "./pages/ReportMachine";
 import Registration from "./pages/Registration";
+
+//Workout creation and muscle group pages
 import WorkoutCreatorSelectionScreen from "./pages/WorkoutCreatorSelectionScreen";
 import AbsWorkoutPage from "./pages/AbsWorkoutPage";
 import BackWorkoutPage from "./pages/BackWorkoutPage";
@@ -22,6 +28,7 @@ function App() {
     <Router>
       <Navbar />
       <Routes>
+        {/* Main navigation routes */}
         <Route path="/leaderboards" element={<Leaderboards />} />
         <Route path="/login" element={<Login />} />
         <Route path="/" element={<Home />} />
@@ -31,10 +38,13 @@ function App() {
         <Route path="/profile" element={<ProfilePage />} />
         <Route path="/report-machine" element={<ReportMachine />} />
         <Route path="/registration" element={<Registration />} />
+        {/*Workout creation route */}
         <Route
           path="/workout-creation"
           element={<WorkoutCreatorSelectionScreen />}
         />
+
+        {/* Muscle group workout subscreen routes*/}
         <Route path="/abs" element={<AbsWorkoutPage />} />
         <Route path="/back" element={<BackWorkoutPage />} />
         <Route path="/biceps" element={<BicepWorkoutPage />} />
