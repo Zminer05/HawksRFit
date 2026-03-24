@@ -1,5 +1,6 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
+/* Import images for each muscle group */
 import workoutAbs from "../assets/WorkoutCreationImages/WorkoutAbs.png";
 import workoutBack from "../assets/WorkoutCreationImages/WorkoutBack.png";
 import workoutChest from "../assets/WorkoutCreationImages/WorkoutChest.png";
@@ -12,9 +13,11 @@ import workoutGlutes from "../assets/WorkoutCreationImages/WorkoutGlutes.png";
 import workoutHamstrings from "../assets/WorkoutCreationImages/WorkoutHamstrings.png";
 import workoutQuads from "../assets/WorkoutCreationImages/WorkoutQuads.png";
 
+/* Functional component for selecting a muscle group */
 const WorkoutCreatorSelectionScreen: React.FC = () => {
   const navigate = useNavigate();
 
+  /*Array of muscle groups with id, image, and label */
   const muscleGroups = [
     { id: 1, image: workoutAbs, label: "Abs" },
     { id: 2, image: workoutBack, label: "Back" },
@@ -70,6 +73,7 @@ const WorkoutCreatorSelectionScreen: React.FC = () => {
     }
   };
 
+  /*JSX for rendering the grid of muscle group buttons */
   return (
     <div className="mt-6 flex items-center justify-center">
       <div className="grid grid-cols-2 gap-6 md:grid-cols-3">
@@ -82,6 +86,7 @@ const WorkoutCreatorSelectionScreen: React.FC = () => {
                        transition-all duration-200
                        flex flex-col items-center justify-between p-4"
           >
+            {/* Image container */}
             <div className="flex flex-1 items-center justify-center">
               <img
                 src={item.image}
@@ -90,6 +95,7 @@ const WorkoutCreatorSelectionScreen: React.FC = () => {
               />
             </div>
 
+            {/* Label text */}
             <div className="font-semibold text-[#FFD166]">{item.label}</div>
           </button>
         ))}
