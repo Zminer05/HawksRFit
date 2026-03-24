@@ -1,4 +1,4 @@
-import WorkoutCreatorSelectionScreen from "../components/WorkoutCreatorSelectionScreen";
+import WorkoutCreatorSelectionScreen from "./WorkoutCreatorSelectionScreen";
 function WorkoutSplit() {
   return (
     <main className="app-shell">

@@ -1,0 +1,39 @@
+// Prisma client generator (used to interact with DB in your app)
+generator client {
+  provider = "prisma-client-js"
+}
+
+// Database connection (SQLite using env variable)
+datasource db {
+  provider = "sqlite"
+  url = env("DATABASE_URL")
+}
+
+// User table
+model User {
+  id        Int      @id @default(autoincrement()) // primary key
+  email     String   @unique                       // unique email
+  name      String?                               // optional name
+  role      Role     @default(USER)                // enum with default USER
+  workouts  Workout[]                             // one-to-many relation (User -> Workouts)
+}
+
+// Workout table
+model Workout {
+  id        Int      @id @default(autoincrement()) // primary key
+  name      String                                // workout name
+  userId    Int                                   // foreign key
+  user      User     @relation(fields: [userId], references: [id]) // relation to User
+}
+
+// Role enum for user permissions
+enum Role {
+  USER
+  ADMIN
+}
+
+model PR {
+  id       Int    @id @default(autoincrement())
+  exercise String
+  value    Float
+}

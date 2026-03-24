@@ -6,12 +6,13 @@ interface PRSectionProps {
 }
 
 export default function PRSection({ exercises }: PRSectionProps) {
+  // stores PR values as { exercise: value }
   const [prValues, setPrValues] = useState<Record<string, number>>({});
 
   const handlePRSaved = (exercise: string, value: number) => {
     setPrValues((prev) => ({
       ...prev,
-      [exercise]: value,
+      [exercise]: value, // update specific exercise PR
     }));
   };
 
@@ -19,15 +20,18 @@ export default function PRSection({ exercises }: PRSectionProps) {
     <div className="space-y-6">
       <h2 className="text-xl font-semibold text-[#003057]">Personal Record</h2>
 
+      {/* form to input PR */}
       <PRForm exercises={exercises} onPRSaved={handlePRSaved} />
 
       <div className="rounded-xl border border-[#B9DDE0] bg-white p-4">
         <p className="font-semibold text-[#003057]">Current PR:</p>
 
+        {/* show message if no PRs yet */}
         {Object.keys(prValues).length === 0 && (
           <p className="mt-2 text-sm text-slate-600">No record set.</p>
         )}
 
+        {/* display all PRs */}
         {Object.entries(prValues).map(([exercise, value]) => (
           <p key={exercise} className="mt-1 text-sm text-slate-700">
             {exercise}: {value}

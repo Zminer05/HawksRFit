@@ -1,4 +1,5 @@
 import React from "react";
+import { useNavigate } from "react-router-dom";
 import workoutAbs from "../assets/WorkoutCreationImages/WorkoutAbs.png";
 import workoutBack from "../assets/WorkoutCreationImages/WorkoutBack.png";
 import workoutChest from "../assets/WorkoutCreationImages/WorkoutChest.png";
@@ -6,13 +7,14 @@ import workoutBiceps from "../assets/WorkoutCreationImages/WorkoutBiceps.png";
 import workoutShoulders from "../assets/WorkoutCreationImages/WorkoutShoulders.png";
 import workoutTriceps from "../assets/WorkoutCreationImages/WorkoutTriceps.png";
 import workoutCalves from "../assets/WorkoutCreationImages/WorkoutCalves.png";
-import workoutCalvesFront from "../assets/WorkoutCreationImages/WorkoutCalvesFront.png";
 import workoutForearms from "../assets/WorkoutCreationImages/WorkoutForearms.png";
 import workoutGlutes from "../assets/WorkoutCreationImages/WorkoutGlutes.png";
 import workoutHamstrings from "../assets/WorkoutCreationImages/WorkoutHamstrings.png";
 import workoutQuads from "../assets/WorkoutCreationImages/WorkoutQuads.png";
 
 const WorkoutCreatorSelectionScreen: React.FC = () => {
+  const navigate = useNavigate();
+
   const muscleGroups = [
     { id: 1, image: workoutAbs, label: "Abs" },
     { id: 2, image: workoutBack, label: "Back" },
@@ -21,15 +23,50 @@ const WorkoutCreatorSelectionScreen: React.FC = () => {
     { id: 5, image: workoutShoulders, label: "Shoulders" },
     { id: 6, image: workoutTriceps, label: "Triceps" },
     { id: 7, image: workoutCalves, label: "Calves" },
-    { id: 8, image: workoutCalvesFront, label: "Calves Front" },
-    { id: 9, image: workoutForearms, label: "Forearms" },
-    { id: 10, image: workoutGlutes, label: "Glutes" },
-    { id: 11, image: workoutHamstrings, label: "Hamstrings" },
-    { id: 12, image: workoutQuads, label: "Quads" },
+    { id: 8, image: workoutForearms, label: "Forearms" },
+    { id: 9, image: workoutGlutes, label: "Glutes" },
+    { id: 10, image: workoutHamstrings, label: "Hamstrings" },
+    { id: 11, image: workoutQuads, label: "Quads" },
   ];
 
   const clicked = (id: number) => {
-    console.log(`Clicked item ${id}`);
+    switch (id) {
+      case 1:
+        navigate("/abs");
+        break;
+      case 2:
+        navigate("/back");
+        break;
+      case 3:
+        navigate("/chest");
+        break;
+      case 4:
+        navigate("/biceps");
+        break;
+      case 5:
+        navigate("/shoulders");
+        break;
+      case 6:
+        navigate("/triceps");
+        break;
+      case 7:
+        navigate("/calves");
+        break;
+      case 8:
+        navigate("/forearms");
+        break;
+      case 9:
+        navigate("/glutes");
+        break;
+      case 10:
+        navigate("/hamstrings");
+        break;
+      case 11:
+        navigate("/quads");
+        break;
+      default:
+        console.log("No route yet");
+    }
   };
 
   return (

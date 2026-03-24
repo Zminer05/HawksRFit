@@ -9,7 +9,13 @@ import Home from "./pages/Home";
 import ProfilePage from "./pages/Profile";
 import ReportMachine from "./pages/ReportMachine";
 import Registration from "./pages/Registration";
-import WorkoutCreatorSelectionScreen from "./components/WorkoutCreatorSelectionScreen";
+import WorkoutCreatorSelectionScreen from "./pages/WorkoutCreatorSelectionScreen";
+import AbsWorkoutPage from "./pages/AbsWorkoutPage";
+import BackWorkoutPage from "./pages/BackWorkoutPage";
+import BicepWorkoutPage from "./pages/BicepWorkoutPage";
+import TricepsWorkoutPage from "./pages/TricepsWorkoutPage";
+import ForearmsWorkoutPage from "./pages/ForearmsWorkoutPage";
+import HamstringsWorkoutPage from "./pages/HamstringsWorkoutPage";
 
 function App() {
   return (
@@ -29,6 +35,12 @@ function App() {
           path="/workout-creation"
           element={<WorkoutCreatorSelectionScreen />}
         />
+        <Route path="/abs" element={<AbsWorkoutPage />} />
+        <Route path="/back" element={<BackWorkoutPage />} />
+        <Route path="/biceps" element={<BicepWorkoutPage />} />
+        <Route path="/triceps" element={<TricepsWorkoutPage />} />
+        <Route path="/forearms" element={<ForearmsWorkoutPage />} />
+        <Route path="/hamstrings" element={<HamstringsWorkoutPage />} />
       </Routes>
     </Router>
   );
