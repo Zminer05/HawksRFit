@@ -1,116 +1,113 @@
-import { useState } from "react";
-import type { ChangeEvent, FormEvent } from "react";
+import { Link } from "react-router-dom";
 
-// useState stores the values typed into the form
 function Registration() {
-  const [formData, setFormData] = useState({
-    username: "",
-    email: "",
-    password: "",
-  });
-  const [errors, setErrors] = useState<string[]>([]);
-  const [successMessage, setSuccessMessage] = useState("");
+  const oauthBaseUrl =
+    (import.meta.env.VITE_API_BASE_URL as string | undefined) ?? "";
 
-  // This function runs whenever a user types in an input field
-  // It updates the corresponding value in formData
-  const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value,
-    });
-  };
-
-  // This function runs when the form is submitted
-  const handleSubmit = (e: FormEvent) => {
-    e.preventDefault();
-
-    const newErrors: string[] = [];
-    setSuccessMessage("");
-
-    // Email validation: required and must be UNCW email
-    if (!formData.email.trim()) {
-      newErrors.push("Email is required.");
-    } else if (!formData.email.toLowerCase().endsWith("@uncw.edu")) {
-      newErrors.push("Email must be a UNCW address ending with @uncw.edu.");
-    }
-
-    // Password validation: required, length, special character
-    if (!formData.password.trim()) {
-      newErrors.push("Password is required.");
-    } else {
-      if (formData.password.length < 12) {
-        newErrors.push("Password must be at least 12 characters long.");
-      }
-      if (!/[!@#$%^&*(),.?":{}|<>]/.test(formData.password)) {
-        newErrors.push("Password must contain at least one special character.");
-      }
-    }
-
-    if (newErrors.length > 0) {
-      setErrors(newErrors);
-      return;
-    }
-
-    setErrors([]);
-    setSuccessMessage(
-      "Registration information looks valid! (Ready to send to backend.)",
-    );
-
-    // Later this will send data to the backend instead of just logging.
-    console.log("Registration Data:", formData);
+  const startOAuth = (provider: "google" | "microsoft") => {
+    const path = provider === "google" ? "/auth/google" : "/auth/microsoft";
+    const target = oauthBaseUrl ? `${oauthBaseUrl}${path}` : path;
+    window.location.assign(target);
   };
 
   return (
-    <div className="flex justify-center items-center h-screen">
-      <form onSubmit={handleSubmit} className="p-6 border rounded w-80">
-        <h2 className="text-xl mb-4">Register</h2>
+    <main className="relative overflow-hidden app-shell">
+      <div
+        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#E7F6F8] via-white to-white"
+        aria-hidden="true"
+      />
 
-        <input
-          type="text"
-          name="username"
-          placeholder="Username"
-          className="border p-2 w-full mb-3"
-          onChange={handleChange}
-        />
+      <div className="relative mx-auto flex max-w-6xl items-center justify-center px-4 py-2">
+        <div className="w-full max-w-md">
+          <div className="uncw-card p-6">
+            <div className="text-center">
+              <h2 className="text-2xl font-bold tracking-tight text-[#003057]">
+                Create your account
+              </h2>
+              <p className="mt-2 text-sm text-slate-700">
+                Register with your trusted provider. We do not store passwords.
+              </p>
+            </div>
 
-        <input
-          type="email"
-          name="email"
-          placeholder="UNCW Email (e.g., student@uncw.edu)"
-          className="border p-2 w-full mb-3"
-          onChange={handleChange}
-        />
+            <div className="mt-6 space-y-3">
+              <button
+                type="button"
+                onClick={() => startOAuth("google")}
+                className="group flex w-full items-center justify-center gap-3 rounded-xl border border-[#B9DDE0] bg-white px-4 py-3 text-sm font-semibold text-[#003057] shadow-sm transition hover:border-[#008F9C] hover:bg-[#F4F9FB] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#008F9C] focus-visible:ring-offset-2"
+                aria-label="Continue with Google"
+              >
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 48 48"
+                  aria-hidden="true"
+                  className="shrink-0"
+                >
+                  <path
+                    fill="#FFC107"
+                    d="M43.611 20.083H42V20H24v8h11.303C33.651 32.657 29.197 36 24 36c-6.627 0-12-5.373-12-12s5.373-12 12-12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 12.955 4 4 12.955 4 24s8.955 20 20 20 20-8.955 20-20c0-1.341-.138-2.65-.389-3.917Z"
+                  />
+                  <path
+                    fill="#FF3D00"
+                    d="M6.306 14.691l6.571 4.819C14.655 15.108 18.961 12 24 12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 16.318 4 9.656 8.323 6.306 14.691Z"
+                  />
+                  <path
+                    fill="#4CAF50"
+                    d="M24 44c5.166 0 9.86-1.977 13.409-5.192l-6.19-5.238C29.211 35.091 26.715 36 24 36c-5.176 0-9.617-3.318-11.281-7.946l-6.522 5.025C9.505 39.556 16.227 44 24 44Z"
+                  />
+                  <path
+                    fill="#1976D2"
+                    d="M43.611 20.083H42V20H24v8h11.303a12.03 12.03 0 0 1-4.084 5.57l.003-.002 6.19 5.238C36.975 39.205 44 34 44 24c0-1.341-.138-2.65-.389-3.917Z"
+                  />
+                </svg>
+                Continue with Google
+              </button>
 
-        <input
-          type="password"
-          name="password"
-          placeholder="Password (≥ 12 chars, special char)"
-          className="border p-2 w-full mb-3"
-          onChange={handleChange}
-        />
+              <button
+                type="button"
+                onClick={() => startOAuth("microsoft")}
+                className="group flex w-full items-center justify-center gap-3 rounded-xl border border-[#B9DDE0] bg-white px-4 py-3 text-sm font-semibold text-[#003057] shadow-sm transition hover:border-[#008F9C] hover:bg-[#F4F9FB] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#008F9C] focus-visible:ring-offset-2"
+                aria-label="Continue with Microsoft Outlook"
+              >
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                  className="shrink-0"
+                >
+                  <path fill="#F25022" d="M1 1h10v10H1z" />
+                  <path fill="#7FBA00" d="M13 1h10v10H13z" />
+                  <path fill="#00A4EF" d="M1 13h10v10H1z" />
+                  <path fill="#FFB900" d="M13 13h10v10H13z" />
+                </svg>
+                Continue with Outlook
+              </button>
 
-        {errors.length > 0 && (
-          <div className="mb-3 rounded border border-red-200 bg-red-50 p-3 text-sm text-red-700">
-            <p className="font-semibold">Please fix the following:</p>
-            <ul className="mt-1 list-disc pl-5">
-              {errors.map((error) => (
-                <li key={error}>{error}</li>
-              ))}
-            </ul>
+              <div className="flex items-center gap-3 py-1">
+                <div className="h-px flex-1 bg-slate-200" />
+                <span className="text-xs font-medium text-slate-500">
+                  OAuth-only registration
+                </span>
+                <div className="h-px flex-1 bg-slate-200" />
+              </div>
+            </div>
+
+            <p className="mt-5 rounded-xl border border-[#B9DDE0] bg-[#F4F9FB] px-4 py-3 text-sm text-[#0A4A6B]">
+              Choose a provider above to create your account and sign in
+              securely.
+            </p>
+
+            <div className="mt-4 text-center text-sm text-slate-600">
+              <span>Already have an account? </span>
+              <Link to="/login" className="uncw-link">
+                Back to login
+              </Link>
+            </div>
           </div>
-        )}
-
-        {successMessage && (
-          <div className="mb-3 rounded border border-green-200 bg-green-50 p-3 text-sm text-green-700">
-            {successMessage}
-          </div>
-        )}
-
-        <button type="submit" className="bg-blue-500 text-white p-2 w-full">
-          Register
-        </button>
-      </form>
-    </div>
+        </div>
+      </div>
+    </main>
   );
 }
 

@@ -5,17 +5,17 @@ function Navbar() {
 
   const isActive = (path: string) =>
     location.pathname === path
-      ? "text-slate-900 font-semibold"
-      : "text-slate-600";
+      ? "font-semibold text-[#FFD166]"
+      : "text-slate-100/90";
   return (
     <nav
-      className="w-full border-b border-slate-200 bg-white/90 backdrop-blur px-4 py-3"
+      className="w-full border-b border-[#0A4A6B] bg-[#003057] px-4 py-3 shadow-sm"
       aria-label="Main navigation"
     >
       <div className="mx-auto flex max-w-6xl items-center justify-between">
         <Link
           to="/"
-          className="text-lg font-semibold text-slate-900 hover:text-slate-700"
+          className="text-lg font-semibold text-[#FFD166] hover:text-[#FFE08C]"
           title="Go to HawksRFit home"
         >
           HawksRFit
@@ -24,7 +24,7 @@ function Navbar() {
           <li>
             <Link
               to="/"
-              className={`${isActive("/")} hover:text-slate-900`}
+              className={`${isActive("/")} hover:text-[#FFD166]`}
               title="Go to Home page"
             >
               Home
@@ -33,7 +33,7 @@ function Navbar() {
           <li>
             <Link
               to="/equipment"
-              className={`${isActive("/equipment")} hover:text-slate-900`}
+              className={`${isActive("/equipment")} hover:text-[#FFD166]`}
               title="Browse gym equipment"
             >
               Equipment
@@ -42,7 +42,7 @@ function Navbar() {
           <li>
             <Link
               to="/leaderboards"
-              className={`${isActive("/leaderboards")} hover:text-slate-900`}
+              className={`${isActive("/leaderboards")} hover:text-[#FFD166]`}
               title="View leaderboards"
             >
               Leaderboards
@@ -51,7 +51,7 @@ function Navbar() {
           <li>
             <Link
               to="/workout-split"
-              className={`${isActive("/workout-split")} hover:text-slate-900`}
+              className={`${isActive("/workout-split")} hover:text-[#FFD166]`}
               title="See workout split"
             >
               Workout Split
@@ -60,7 +60,7 @@ function Navbar() {
           <li>
             <Link
               to="/rec-updates"
-              className={`${isActive("/rec-updates")} hover:text-slate-900`}
+              className={`${isActive("/rec-updates")} hover:text-[#FFD166]`}
               title="View Rec Center updates"
             >
               Rec Updates
@@ -69,10 +69,19 @@ function Navbar() {
           <li>
             <Link
               to="/login"
-              className={`${isActive("/login")} hover:text-slate-900`}
+              className={`${isActive("/login")} hover:text-[#FFD166]`}
               title="Log in to HawksRFit"
             >
               Login
+            </Link>
+          </li>
+          <li>
+            <Link
+              to="/profile"
+              className={`${isActive("/profile")} hover:text-[#FFD166]`}
+              title="View your profile"
+            >
+              Profile
             </Link>
           </li>
         </ul>

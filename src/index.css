@@ -1,3 +1,88 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+:root {
+  --uncw-navy: #003057;
+  --uncw-teal: #008f9c;
+  --uncw-yellow: #ffd166;
+  --uncw-navy-ink: #0d2238;
+  --uncw-page-bg: #f4f9fb;
+}
+
+@layer base {
+  body {
+    @apply text-slate-900;
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--uncw-teal) 14%, white) 0%,
+      var(--uncw-page-bg) 32%,
+      #ffffff 100%
+    );
+  }
+}
+
+@layer components {
+  .app-shell {
+    @apply min-h-[calc(100vh-64px)] px-4 py-10;
+  }
+
+  .app-container {
+    @apply mx-auto w-full max-w-6xl;
+  }
+
+  .app-title {
+    @apply text-3xl font-bold tracking-tight;
+    color: var(--uncw-navy);
+  }
+
+  .app-subtitle {
+    @apply mt-2 text-sm;
+    color: var(--uncw-navy-ink);
+  }
+
+  .uncw-card {
+    @apply rounded-2xl border bg-white/90 shadow-sm backdrop-blur;
+    border-color: color-mix(in srgb, var(--uncw-teal) 28%, white);
+  }
+
+  .uncw-input {
+    @apply mt-1 w-full rounded-xl border bg-white px-3 py-2 text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 focus:ring-4;
+    border-color: color-mix(in srgb, var(--uncw-teal) 32%, white);
+  }
+
+  .uncw-input:focus {
+    border-color: var(--uncw-teal);
+    --tw-ring-color: color-mix(in srgb, var(--uncw-teal) 22%, white);
+  }
+
+  .uncw-btn-primary {
+    @apply rounded-xl px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2;
+    background-color: var(--uncw-navy);
+    --tw-ring-color: var(--uncw-teal);
+  }
+
+  .uncw-btn-primary:hover {
+    background-color: color-mix(in srgb, var(--uncw-navy) 85%, black);
+  }
+
+  .uncw-btn-accent {
+    @apply rounded-xl px-4 py-2.5 text-sm font-semibold shadow-sm transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2;
+    color: var(--uncw-navy);
+    background-color: var(--uncw-yellow);
+    --tw-ring-color: var(--uncw-teal);
+  }
+
+  .uncw-btn-accent:hover {
+    background-color: color-mix(in srgb, var(--uncw-yellow) 86%, white);
+  }
+
+  .uncw-link {
+    @apply font-semibold transition;
+    color: var(--uncw-teal);
+  }
+
+  .uncw-link:hover {
+    color: color-mix(in srgb, var(--uncw-teal) 80%, black);
+  }
+}

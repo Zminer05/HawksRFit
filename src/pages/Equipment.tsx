@@ -1,8 +1,10 @@
 function Equipment() {
   return (
-    <main className="p-6">
-      <h2 className="text-2xl font-bold">Equipment</h2>
-      <p className="mt-2 text-slate-600">Browse available gym equipment.</p>
+    <main className="app-shell">
+      <div className="app-container uncw-card p-8">
+        <h2 className="app-title">Equipment</h2>
+        <p className="app-subtitle">Browse available gym equipment.</p>
+      </div>
     </main>
   );
 }
