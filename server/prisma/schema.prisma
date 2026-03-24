@@ -20,10 +20,24 @@ model User {
 
 // Workout table
 model Workout {
-  id        Int      @id @default(autoincrement()) // primary key
-  name      String                                // workout name
-  userId    Int                                   // foreign key
-  user      User     @relation(fields: [userId], references: [id]) // relation to User
+  id          Int               @id @default(autoincrement())
+  name        String
+  muscleGroup String
+  userId      Int
+  user        User              @relation(fields: [userId], references: [id])
+  exercises   WorkoutExercise[]
+  createdAt   DateTime          @default(now())
+}
+
+// Specific Workout Table
+model WorkoutExercise {
+  id           Int      @id @default(autoincrement())
+  workoutId    Int
+  workout      Workout  @relation(fields: [workoutId], references: [id], onDelete: Cascade)
+  exerciseName String
+  equipment    String
+  sets         String
+  reps         String
 }
 
 // Role enum for user permissions
