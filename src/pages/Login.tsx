@@ -6,6 +6,7 @@ function Login() {
     (import.meta.env.VITE_API_BASE_URL as string | undefined) ?? "";
 
   const startOAuth = (provider: "google" | "microsoft") => {
+    // UI-first: redirect to backend when it exists; otherwise keep user unblocked.
     /* Backend starts OAuth: redirects to Google/Microsoft, then callback creates the session. */
     const path = provider === "google" ? "/auth/google" : "/auth/microsoft";
     /* With no base URL, path is same-origin (dev proxy or future API on the Vite host). */

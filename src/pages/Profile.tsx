@@ -12,7 +12,7 @@ export default function ProfilePage() {
           Track your personal records and progress.
         </p>
         <div className="mt-6">
-          <PRSection exercises={exercises} />
+          <PRSection exercises={exercises} /> {/* renders PR section */}
         </div>
       </div>
     </main>
