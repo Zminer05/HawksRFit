@@ -4,9 +4,41 @@ import "dotenv/config";
 import { prisma } from "./lib/prisma";
 
 const app = express();
+const port = Number(process.env.PORT ?? 3000);
 
 app.use(cors()); // allows requests from frontend
 app.use(express.json()); // parses incoming JSON requests
+
+// Proxy the live facility-count request through the backend so the
+// API key can stay in server/.env and never ship out.
+app.get("/api/facility-counts", async (_req, res) => {
+  const apiKey = process.env.FACILITY_API_KEY;
+
+  if (!apiKey) {
+    res.status(500).json({ error: "FACILITY_API_KEY is not configured." });
+    return;
+  }
+
+  try {
+    // This is the only place the API key should be used.
+    const response = await fetch(
+      `https://goboardapi.azurewebsites.net/api/FacilityCount/GetCountsByAccount?AccountAPIKey=${encodeURIComponent(apiKey)}`,
+    );
+
+    if (!response.ok) {
+      res.status(response.status).json({
+        error: `Facility API request failed with status ${response.status}.`,
+      });
+      return;
+    }
+
+    const data = await response.json();
+    res.json(data);
+  } catch (error) {
+    console.error("Error fetching facility data:", error);
+    res.status(502).json({ error: "Unable to fetch facility data." });
+  }
+});
 
 // GET all users from database
 app.get("/users", async (req, res) => {
@@ -25,8 +57,8 @@ app.post("/users", async (req, res) => {
   res.json(user); // return created user
 });
 
-app.listen(3000, () => {
-  console.log("Server running on http://localhost:3000"); // server start message
+app.listen(port, () => {
+  console.log(`Server running on http://localhost:${port}`); // server start message
 });
 
 // POST PR
