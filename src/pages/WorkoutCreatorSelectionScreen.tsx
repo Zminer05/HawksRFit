@@ -30,6 +30,7 @@ const WorkoutCreatorSelectionScreen: React.FC = () => {
   ];
 
   const clicked = (id: number) => {
+    /* Muscle grid order must stay in sync with route paths in App.tsx. */
     switch (id) {
       case 1:
         navigate("/abs");

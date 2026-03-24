@@ -5,7 +5,7 @@ function Login() {
     (import.meta.env.VITE_API_BASE_URL as string | undefined) ?? "";
 
   const startOAuth = (provider: "google" | "microsoft") => {
-    // UI-first: redirect to backend when it exists; otherwise keep user unblocked.
+    /* Backend must expose GET /auth/google and /auth/microsoft (see VITE_API_BASE_URL). */
     const path = provider === "google" ? "/auth/google" : "/auth/microsoft";
     const target = oauthBaseUrl ? `${oauthBaseUrl}${path}` : path;
     window.location.assign(target);

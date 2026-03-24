@@ -17,6 +17,7 @@ export default function PRForm({ exercises, onPRSaved }: PRFormProps) {
   const [prInput, setPrInput] = useState<string>("");
 
   const handleSetPR = async () => {
+    /* Persist first; only then update parent state so the list matches the server. */
     const floatValue = parseFloat(prInput); // convert input to number
 
     if (isNaN(floatValue)) {

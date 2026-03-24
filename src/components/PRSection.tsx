@@ -10,6 +10,7 @@ export default function PRSection({ exercises }: PRSectionProps) {
   const [prValues, setPrValues] = useState<Record<string, number>>({});
 
   const handlePRSaved = (exercise: string, value: number) => {
+    /* In-session mirror of saved PRs; refresh-from-API can replace this later. */
     setPrValues((prev) => ({
       ...prev,
       [exercise]: value, // update specific exercise PR

@@ -1,6 +1,7 @@
 import { rankByStreak } from "../services/leaderboard.service";
 import type { LeaderboardEntry } from "../models/leaderboard.model";
 
+/* Placeholder until the API returns real rows; rankByStreak sorts by streak then assigns position. */
 const SAMPLE_DATA: LeaderboardEntry[] = [
   { userID: 101, streak: 12, totalWorkouts: 54 },
   { userID: 202, streak: 8, totalWorkouts: 47 },

@@ -5,6 +5,7 @@ function Registration() {
     (import.meta.env.VITE_API_BASE_URL as string | undefined) ?? "";
 
   const startOAuth = (provider: "google" | "microsoft") => {
+    /* Same OAuth entrypoints as Login; registration is provider-only (no local password). */
     const path = provider === "google" ? "/auth/google" : "/auth/microsoft";
     const target = oauthBaseUrl ? `${oauthBaseUrl}${path}` : path;
     window.location.assign(target);

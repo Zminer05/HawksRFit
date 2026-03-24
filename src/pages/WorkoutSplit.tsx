@@ -1,4 +1,6 @@
 import WorkoutCreatorSelectionScreen from "./WorkoutCreatorSelectionScreen";
+
+/* Entry point for per-muscle workout flows; navigation lives inside WorkoutCreatorSelectionScreen. */
 function WorkoutSplit() {
   return (
     <main className="app-shell">

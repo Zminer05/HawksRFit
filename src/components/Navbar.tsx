@@ -3,6 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 function Navbar() {
   const location = useLocation();
 
+  /* Active route: yellow accent on navy bar; inactive links stay light for contrast. */
   const isActive = (path: string) =>
     location.pathname === path
       ? "font-semibold text-[#FFD166]"

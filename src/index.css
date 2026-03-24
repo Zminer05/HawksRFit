@@ -2,6 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
+/* UNCW-themed design tokens and reusable layout/classes (see Navbar + page components). */
 :root {
   --uncw-navy: #003057;
   --uncw-teal: #008f9c;
@@ -13,6 +14,7 @@
 @layer base {
   body {
     @apply text-slate-900;
+    /* Soft teal wash at the top; pairs with navy navbar (003057) used in React. */
     background: linear-gradient(
       180deg,
       color-mix(in srgb, var(--uncw-teal) 14%, white) 0%,
@@ -23,6 +25,7 @@
 }
 
 @layer components {
+  /* Reserve vertical space below the fixed-height navbar row (~64px). */
   .app-shell {
     @apply min-h-[calc(100vh-64px)] px-4 py-10;
   }
