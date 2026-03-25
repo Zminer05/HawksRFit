@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 
+// Type defiinition for an exercise
 type Exercise = {
   id: number;
   name: string;
@@ -7,6 +8,7 @@ type Exercise = {
 };
 
 const TricepsWorkoutPage: React.FC = () => {
+  // Static list of tricep exercises (temporary until database is added)
   const exercises: Exercise[] = [
     { id: 1, name: "Tricep Pushdown", equipment: "Cable Machine" },
     { id: 2, name: "Overhead Tricep Extension", equipment: "Dumbbell" },
@@ -17,10 +19,12 @@ const TricepsWorkoutPage: React.FC = () => {
     { id: 7, name: "Machine Tricep Extension", equipment: "Machine" },
   ];
 
+  // Stores user input for sets and reps, keyed by exercise id
   const [formData, setFormData] = useState<
     Record<number, { sets: string; reps: string }>
   >({});
 
+  // Updates sets or reps for a specific exercise
   const handleChange = (id: number, field: "sets" | "reps", value: string) => {
     setFormData((prev) => ({
       ...prev,
@@ -31,6 +35,7 @@ const TricepsWorkoutPage: React.FC = () => {
     }));
   };
 
+  // Handles adding an exercise to the workout (currently logs to console)
   const addExercise = (exercise: Exercise) => {
     const data = formData[exercise.id] || { sets: "", reps: "" };
 
@@ -51,6 +56,7 @@ const TricepsWorkoutPage: React.FC = () => {
         Enter sets and reps, then add exercises
       </p>
 
+      {/* Grid layout displaying three exercise cards per row */}
       <div className="grid grid-cols-3 gap-8 w-full">
         {exercises.map((exercise) => (
           <div
@@ -62,19 +68,23 @@ const TricepsWorkoutPage: React.FC = () => {
                        aspect-square"
           >
             <div>
+              {/* Placeholder for future exercise image */}
               <div className="w-full flex justify-center mb-4">
                 <div className="w-24 h-24 bg-white rounded-lg" />
               </div>
 
+              {/* Exercise name */}
               <h2 className="text-white font-semibold text-xl text-center mb-2">
                 {exercise.name}
               </h2>
 
+              {/* Equipment information */}
               <p className="text-white text-sm text-center mb-4">
                 <span className="font-semibold">Equipment:</span>{" "}
                 {exercise.equipment}
               </p>
 
+              {/* Input for sets */}
               <input
                 type="text"
                 placeholder="Sets"
@@ -85,6 +95,7 @@ const TricepsWorkoutPage: React.FC = () => {
                 className="w-full mb-3 p-2 rounded bg-white text-black"
               />
 
+              {/* Input for reps */}
               <input
                 type="text"
                 placeholder="Reps"
@@ -96,6 +107,7 @@ const TricepsWorkoutPage: React.FC = () => {
               />
             </div>
 
+            {/* Button to add exercise to workout */}
             <button
               onClick={() => addExercise(exercise)}
               className="bg-white text-teal-600 font-semibold rounded-xl py-2 px-4 hover:bg-gray-100 transition"

@@ -1,12 +1,15 @@
 import { Link } from "react-router-dom";
 
 function Login() {
+  /* When the API is on another origin, set VITE_API_BASE_URL in .env (e.g. http://localhost:3000). */
   const oauthBaseUrl =
     (import.meta.env.VITE_API_BASE_URL as string | undefined) ?? "";
 
   const startOAuth = (provider: "google" | "microsoft") => {
     // UI-first: redirect to backend when it exists; otherwise keep user unblocked.
+    /* Backend starts OAuth: redirects to Google/Microsoft, then callback creates the session. */
     const path = provider === "google" ? "/auth/google" : "/auth/microsoft";
+    /* With no base URL, path is same-origin (dev proxy or future API on the Vite host). */
     const target = oauthBaseUrl ? `${oauthBaseUrl}${path}` : path;
     window.location.assign(target);
   };
@@ -30,6 +33,7 @@ function Login() {
               </p>
             </div>
 
+            {/* OAuth entrypoints only; no email/password fields on this screen. */}
             <div className="mt-6 space-y-3">
               <button
                 type="button"

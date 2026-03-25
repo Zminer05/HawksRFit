@@ -17,6 +17,7 @@ function ReportMachine() {
             className="space-y-5"
             onSubmit={(event) => {
               event.preventDefault();
+              /* UI-only success for now; wire to POST /reports (or similar) when backend exists. */
               setIsSubmitted(true);
             }}
           >
