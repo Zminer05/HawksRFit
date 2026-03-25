@@ -106,7 +106,7 @@ const BackWorkoutPage: React.FC = () => {
 
     try {
       // Future backend call goes here!!
-    
+
       alert("Workout save logic is ready to be connected.");
     } catch (error) {
       console.error("Error saving workout:", error);
