@@ -77,7 +77,7 @@ const AbsWorkoutPage: React.FC = () => {
   // Removes an exercise from the current workout list
   const removeExercise = (indexToRemove: number) => {
     setSelectedExercises((prev) =>
-      prev.filter((_, index) => index !== indexToRemove)
+      prev.filter((_, index) => index !== indexToRemove),
     );
   };
 
