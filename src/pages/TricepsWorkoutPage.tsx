@@ -33,17 +33,17 @@ const TricepsWorkoutPage: React.FC = () => {
     Record<number, { sets: string; reps: string }>
   >({});
 
-    // Stores the exercises the user has added to their workout
-    const [selectedExercises, setSelectedExercises] = useState<
-      SelectedExercise[]
-    >([]);
-  
-    // Stores the name of the workout being created
-    const [workoutName, setWorkoutName] = useState("");
-  
-    // Tracks whether the workout is currently being saved (for future use)
-    const [isSaving, setIsSaving] = useState(false);
-  
+  // Stores the exercises the user has added to their workout
+  const [selectedExercises, setSelectedExercises] = useState<
+    SelectedExercise[]
+  >([]);
+
+  // Stores the name of the workout being created
+  const [workoutName, setWorkoutName] = useState("");
+
+  // Tracks whether the workout is currently being saved (for future use)
+  const [isSaving, setIsSaving] = useState(false);
+
   // Updates sets or reps for a specific exercise
   const handleChange = (id: number, field: "sets" | "reps", value: string) => {
     setFormData((prev) => ({
