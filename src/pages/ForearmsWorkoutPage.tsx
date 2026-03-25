@@ -79,7 +79,7 @@ const ForearmsWorkoutPage: React.FC = () => {
   // Removes an exercise from the current workout list
   const removeExercise = (indexToRemove: number) => {
     setSelectedExercises((prev) =>
-      prev.filter((_, index) => index !== indexToRemove)
+      prev.filter((_, index) => index !== indexToRemove),
     );
   };
 
@@ -111,7 +111,7 @@ const ForearmsWorkoutPage: React.FC = () => {
     } catch (error) {
       console.error("Error saving workout:", error);
       alert("An error occurred while saving the workout.");
-    }finally {
+    } finally {
       setIsSaving(false);
     }
   };
