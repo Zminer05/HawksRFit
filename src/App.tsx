@@ -2,6 +2,8 @@ import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 
 //Shared UI component
 import Navbar from "./components/Navbar";
+import { WorkoutProvider } from "./context/WorkoutContext";
+import WorkoutLayout from "./components/WorkoutLayout";
 
 //Page imports
 import Leaderboards from "./pages/Leaderboards";
@@ -37,20 +39,25 @@ function App() {
         <Route path="/workout-split" element={<WorkoutSplit />} />
         <Route path="/profile" element={<ProfilePage />} />
         <Route path="/report-machine" element={<ReportMachine />} />
-        <Route path="/registration" element={<Registration />} />
-        {/*Workout creation route */}
-        <Route
-          path="/workout-creation"
-          element={<WorkoutCreatorSelectionScreen />}
-        />
+        <Route path="/registration" element={<Registration />} />       
 
-        {/* Muscle group workout subscreen routes*/}
-        <Route path="/abs" element={<AbsWorkoutPage />} />
-        <Route path="/back" element={<BackWorkoutPage />} />
-        <Route path="/biceps" element={<BicepWorkoutPage />} />
-        <Route path="/triceps" element={<TricepsWorkoutPage />} />
-        <Route path="/forearms" element={<ForearmsWorkoutPage />} />
-        <Route path="/hamstrings" element={<HamstringsWorkoutPage />} />
+        {/* Workout routes with sidebar + global state */}
+<Route
+  element={
+    <WorkoutProvider>
+      <WorkoutLayout />
+    </WorkoutProvider>
+  }
+>
+  <Route path="/workout-creation" element={<WorkoutCreatorSelectionScreen />} />
+  <Route path="/abs" element={<AbsWorkoutPage />} />
+  <Route path="/back" element={<BackWorkoutPage />} />
+  <Route path="/biceps" element={<BicepWorkoutPage />} />
+  <Route path="/triceps" element={<TricepsWorkoutPage />} />
+  <Route path="/forearms" element={<ForearmsWorkoutPage />} />
+  <Route path="/hamstrings" element={<HamstringsWorkoutPage />} />
+</Route>
+
       </Routes>
     </Router>
   );
