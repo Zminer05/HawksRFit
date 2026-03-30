@@ -1,6 +1,6 @@
 import { useContext } from "react";
-import { WorkoutContext } from "./WorkoutContext";
-import type { WorkoutContextType } from "./WorkoutContext";
+import { WorkoutContext } from "./WorkoutContextTypes";
+import type { WorkoutContextType } from "./WorkoutContextTypes";
 
 export const useWorkout = (): WorkoutContextType => {
   const context = useContext(WorkoutContext);
