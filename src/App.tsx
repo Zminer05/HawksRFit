@@ -39,25 +39,27 @@ function App() {
         <Route path="/workout-split" element={<WorkoutSplit />} />
         <Route path="/profile" element={<ProfilePage />} />
         <Route path="/report-machine" element={<ReportMachine />} />
-        <Route path="/registration" element={<Registration />} />       
+        <Route path="/registration" element={<Registration />} />
 
         {/* Workout routes with sidebar + global state */}
-<Route
-  element={
-    <WorkoutProvider>
-      <WorkoutLayout />
-    </WorkoutProvider>
-  }
->
-  <Route path="/workout-creation" element={<WorkoutCreatorSelectionScreen />} />
-  <Route path="/abs" element={<AbsWorkoutPage />} />
-  <Route path="/back" element={<BackWorkoutPage />} />
-  <Route path="/biceps" element={<BicepWorkoutPage />} />
-  <Route path="/triceps" element={<TricepsWorkoutPage />} />
-  <Route path="/forearms" element={<ForearmsWorkoutPage />} />
-  <Route path="/hamstrings" element={<HamstringsWorkoutPage />} />
-</Route>
-
+        <Route
+          element={
+            <WorkoutProvider>
+              <WorkoutLayout />
+            </WorkoutProvider>
+          }
+        >
+          <Route
+            path="/workout-creation"
+            element={<WorkoutCreatorSelectionScreen />}
+          />
+          <Route path="/abs" element={<AbsWorkoutPage />} />
+          <Route path="/back" element={<BackWorkoutPage />} />
+          <Route path="/biceps" element={<BicepWorkoutPage />} />
+          <Route path="/triceps" element={<TricepsWorkoutPage />} />
+          <Route path="/forearms" element={<ForearmsWorkoutPage />} />
+          <Route path="/hamstrings" element={<HamstringsWorkoutPage />} />
+        </Route>
       </Routes>
     </Router>
   );

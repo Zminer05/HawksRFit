@@ -43,27 +43,27 @@ const BackWorkoutPage: React.FC = () => {
 
   // Adds an exercise to the current workout list
   const handleAddExercise = (exercise: Exercise) => {
-  const data = formData[exercise.id] || { sets: "", reps: "" };
+    const data = formData[exercise.id] || { sets: "", reps: "" };
 
-  if (!data.sets || !data.reps) {
-    alert("Please enter sets and reps first.");
-    return;
-  }
+    if (!data.sets || !data.reps) {
+      alert("Please enter sets and reps first.");
+      return;
+    }
 
-  addExercise({
-    muscleGroup: "Back",
-    exerciseName: exercise.name,
-    equipment: exercise.equipment,
-    sets: data.sets,
-    reps: data.reps,
-  });
+    addExercise({
+      muscleGroup: "Back",
+      exerciseName: exercise.name,
+      equipment: exercise.equipment,
+      sets: data.sets,
+      reps: data.reps,
+    });
 
-  //Clears input after adding an exercise
-  setFormData((prev) => ({
-    ...prev,
-    [exercise.id]: { sets: "", reps: "" },
-  }));
-};
+    //Clears input after adding an exercise
+    setFormData((prev) => ({
+      ...prev,
+      [exercise.id]: { sets: "", reps: "" },
+    }));
+  };
 
   return (
     <div className="min-h-screen bg-white px-10 py-10">

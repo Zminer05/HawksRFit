@@ -19,7 +19,9 @@ type WorkoutContextType = {
 
 const WorkoutContext = createContext<WorkoutContextType | undefined>(undefined);
 
-export const WorkoutProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+export const WorkoutProvider: React.FC<{ children: React.ReactNode }> = ({
+  children,
+}) => {
   const [exercises, setExercises] = useState<SelectedExercise[]>([]);
   const [workoutName, setWorkoutName] = useState("");
 
@@ -32,13 +34,20 @@ export const WorkoutProvider: React.FC<{ children: React.ReactNode }> = ({ child
   };
 
   const clearWorkout = () => {
-  setExercises([]);
-  setWorkoutName("");
-};
+    setExercises([]);
+    setWorkoutName("");
+  };
 
   return (
     <WorkoutContext.Provider
-      value={{ exercises, addExercise, removeExercise, workoutName, setWorkoutName, clearWorkout }}
+      value={{
+        exercises,
+        addExercise,
+        removeExercise,
+        workoutName,
+        setWorkoutName,
+        clearWorkout,
+      }}
     >
       {children}
     </WorkoutContext.Provider>
@@ -47,6 +56,7 @@ export const WorkoutProvider: React.FC<{ children: React.ReactNode }> = ({ child
 
 export const useWorkout = () => {
   const context = useContext(WorkoutContext);
-  if (!context) throw new Error("useWorkout must be used inside WorkoutProvider");
+  if (!context)
+    throw new Error("useWorkout must be used inside WorkoutProvider");
   return context;
 };

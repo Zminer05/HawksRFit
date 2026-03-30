@@ -2,7 +2,13 @@ import { useWorkout } from "../context/WorkoutContext";
 import { useState } from "react";
 
 const WorkoutSidebar = () => {
-  const { exercises, removeExercise, workoutName, setWorkoutName, clearWorkout } = useWorkout();
+  const {
+    exercises,
+    removeExercise,
+    workoutName,
+    setWorkoutName,
+    clearWorkout,
+  } = useWorkout();
   const [isSaving, setIsSaving] = useState(false);
 
   const saveWorkout = async () => {
@@ -46,9 +52,7 @@ const WorkoutSidebar = () => {
 
   return (
     <aside className="w-1/4 min-h-screen bg-gray-100 p-6 shadow-lg">
-      <h2 className="text-xl font-bold mb-4 text-teal-600">
-        Current Workout
-      </h2>
+      <h2 className="text-xl font-bold mb-4 text-teal-600">Current Workout</h2>
 
       <input
         type="text"
@@ -68,7 +72,9 @@ const WorkoutSidebar = () => {
               className="bg-white rounded-lg p-3 shadow flex justify-between items-start gap-3"
             >
               <div>
-                <p className="font-semibold text-black">{exercise.exerciseName}</p>
+                <p className="font-semibold text-black">
+                  {exercise.exerciseName}
+                </p>
                 <p className="text-sm text-gray-500">{exercise.muscleGroup}</p>
                 <p className="text-sm text-gray-500">{exercise.equipment}</p>
                 <p className="text-sm text-gray-700 mt-1">
@@ -87,7 +93,7 @@ const WorkoutSidebar = () => {
         )}
       </div>
 
-    <div className="pt-4 border-t mt-4"></div>
+      <div className="pt-4 border-t mt-4"></div>
       <button
         onClick={saveWorkout}
         disabled={isSaving}
