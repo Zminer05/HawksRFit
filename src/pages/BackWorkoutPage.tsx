@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { useWorkout } from "../context/WorkoutContext";
+import { useWorkout } from "../context/useWorkout";
 import { useNavigate } from "react-router-dom";
 
 // Type defiinition for an exercise

@@ -1,6 +1,6 @@
-import React, { createContext, useContext, useState } from "react";
+import React, { createContext, useState } from "react";
 
-type SelectedExercise = {
+export type SelectedExercise = {
   muscleGroup: string;
   exerciseName: string;
   equipment: string;
@@ -8,7 +8,7 @@ type SelectedExercise = {
   reps: string;
 };
 
-type WorkoutContextType = {
+export type WorkoutContextType = {
   exercises: SelectedExercise[];
   addExercise: (exercise: SelectedExercise) => void;
   removeExercise: (index: number) => void;
@@ -17,7 +17,9 @@ type WorkoutContextType = {
   clearWorkout: () => void;
 };
 
-const WorkoutContext = createContext<WorkoutContextType | undefined>(undefined);
+export const WorkoutContext = createContext<WorkoutContextType | undefined>(
+  undefined,
+);
 
 export const WorkoutProvider: React.FC<{ children: React.ReactNode }> = ({
   children,
@@ -52,11 +54,4 @@ export const WorkoutProvider: React.FC<{ children: React.ReactNode }> = ({
       {children}
     </WorkoutContext.Provider>
   );
-};
-
-export const useWorkout = () => {
-  const context = useContext(WorkoutContext);
-  if (!context)
-    throw new Error("useWorkout must be used inside WorkoutProvider");
-  return context;
 };
