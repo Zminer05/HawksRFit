@@ -68,10 +68,10 @@ const HamstringsWorkoutPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-white px-10 py-10">
       <button
-        onClick={() => navigate("/workout")}
+        onClick={() => navigate("/workout-creation")}
         className="mb-6 bg-gray-200 text-gray-800 px-4 py-2 rounded-lg hover:bg-gray-300 transition"
       >
-        Back to Workout Creation
+        Back to Workout Selection
       </button>
 
       <h1 className="text-3xl font-bold text-teal-600 text-center mb-2">
