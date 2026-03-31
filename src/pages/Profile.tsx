@@ -26,14 +26,20 @@ export default function ProfilePage() {
       <div className="app-container uncw-card p-8">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 className="app-title">Profile</h2>
-          <button type="button" className="uncw-btn-accent" onClick={handleLogout}>
+          <button
+            type="button"
+            className="uncw-btn-accent"
+            onClick={handleLogout}
+          >
             Log out
           </button>
         </div>
         <p className="app-subtitle">
           Track your personal records and progress.
         </p>
-        {email && <p className="mt-2 text-sm text-slate-600">Signed in as: {email}</p>}
+        {email && (
+          <p className="mt-2 text-sm text-slate-600">Signed in as: {email}</p>
+        )}
         <div className="mt-6">
           <PRSection exercises={exercises} /> {/* renders PR section */}
         </div>

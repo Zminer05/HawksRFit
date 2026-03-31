@@ -29,7 +29,9 @@ function Registration() {
         nextErrors.push("Password must include at least one number.");
       }
       if (!/[!@#$%^&*(),.?":{}|<>]/.test(password)) {
-        nextErrors.push("Password must include at least one special character.");
+        nextErrors.push(
+          "Password must include at least one special character.",
+        );
       }
     }
 
