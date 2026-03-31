@@ -6,18 +6,25 @@ Created by the HawksRFit Development Team at the University of North Carolina Wi
 
 ## Project Setup
 
-**- Install dependencies: npm install**
+**- Install dependencies:**
 
-**- Install dependecies in /server: npm install**
+  npm install
+
+**- Install dependecies in /server:**
+
+  npm install
 
 **- Create .env in /server and paste this:**
+
   FACILITY_API_KEY=the api key
   PORT=3000
 
 **- Start the backend server in /server**
+
   npx ts-node index.ts
 
 **- Confirm server prints:**
+
   Server running on http://localhost:3000
 
 **Open a second terminal and run:**
