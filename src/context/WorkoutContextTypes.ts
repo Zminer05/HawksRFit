@@ -18,5 +18,5 @@ export type WorkoutContextType = {
 };
 
 export const WorkoutContext = createContext<WorkoutContextType | undefined>(
-  undefined
+  undefined,
 );
