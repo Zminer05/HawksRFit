@@ -4,6 +4,8 @@ import { Link, useNavigate } from "react-router-dom";
 
 function Registration() {
   const navigate = useNavigate();
+  const [firstName, setFirstName] = useState("");
+  const [lastName, setLastName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
@@ -12,6 +14,14 @@ function Registration() {
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const nextErrors: string[] = [];
+
+    if (!firstName.trim()) {
+      nextErrors.push("First name is required.");
+    }
+
+    if (!lastName.trim()) {
+      nextErrors.push("Last name is required.");
+    }
 
     if (!email.trim()) {
       nextErrors.push("UNCW email is required.");
@@ -50,6 +60,8 @@ function Registration() {
     // Temporary client-side auth marker until backend auth is connected.
     localStorage.setItem("isLoggedIn", "true");
     localStorage.setItem("loggedInEmail", email.toLowerCase());
+    localStorage.setItem("firstName", firstName.trim());
+    localStorage.setItem("lastName", lastName.trim());
     navigate("/profile");
   };
 
@@ -73,6 +85,44 @@ function Registration() {
             </div>
 
             <div className="mt-6 space-y-4">
+              <div>
+                <label
+                  htmlFor="firstName"
+                  className="block text-sm font-medium text-[#003057]"
+                >
+                  First name
+                </label>
+                <input
+                  id="firstName"
+                  type="text"
+                  name="firstName"
+                  value={firstName}
+                  onChange={(event) => setFirstName(event.target.value)}
+                  placeholder="First name"
+                  className="uncw-input"
+                  autoComplete="given-name"
+                />
+              </div>
+
+              <div>
+                <label
+                  htmlFor="lastName"
+                  className="block text-sm font-medium text-[#003057]"
+                >
+                  Last name
+                </label>
+                <input
+                  id="lastName"
+                  type="text"
+                  name="lastName"
+                  value={lastName}
+                  onChange={(event) => setLastName(event.target.value)}
+                  placeholder="Last name"
+                  className="uncw-input"
+                  autoComplete="family-name"
+                />
+              </div>
+
               <div>
                 <label
                   htmlFor="email"
