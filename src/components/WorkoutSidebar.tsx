@@ -1,4 +1,4 @@
-import { useWorkout } from "../context/WorkoutContext";
+import { useWorkout } from "../context/useWorkout";
 import { useState } from "react";
 
 const WorkoutSidebar = () => {
