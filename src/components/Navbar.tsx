@@ -2,6 +2,7 @@ import { Link, useLocation } from "react-router-dom";
 
 function Navbar() {
   const location = useLocation();
+  const isLoggedIn = localStorage.getItem("isLoggedIn") === "true";
 
   /* Active route: yellow accent on navy bar; inactive links stay light for contrast. */
   const isActive = (path: string) =>
@@ -69,15 +70,6 @@ function Navbar() {
           </li>
           <li>
             <Link
-              to="/login"
-              className={`${isActive("/login")} hover:text-[#FFD166]`}
-              title="Log in to HawksRFit"
-            >
-              Login
-            </Link>
-          </li>
-          <li>
-            <Link
               to="/profile"
               className={`${isActive("/profile")} hover:text-[#FFD166]`}
               title="View your profile"
@@ -85,6 +77,17 @@ function Navbar() {
               Profile
             </Link>
           </li>
+          {!isLoggedIn && (
+            <li>
+              <Link
+                to="/login"
+                className={`${isActive("/login")} hover:text-[#FFD166]`}
+                title="Log in to HawksRFit"
+              >
+                Login
+              </Link>
+            </li>
+          )}
         </ul>
       </div>
     </nav>

@@ -1,14 +1,54 @@
-import { Link } from "react-router-dom";
+import { useState } from "react";
+import type { FormEvent } from "react";
+import { Link, useNavigate } from "react-router-dom";
 
 function Registration() {
-  const oauthBaseUrl =
-    (import.meta.env.VITE_API_BASE_URL as string | undefined) ?? "";
+  const navigate = useNavigate();
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [errors, setErrors] = useState<string[]>([]);
 
-  const startOAuth = (provider: "google" | "microsoft") => {
-    /* Same OAuth entrypoints as Login; registration is provider-only (no local password). */
-    const path = provider === "google" ? "/auth/google" : "/auth/microsoft";
-    const target = oauthBaseUrl ? `${oauthBaseUrl}${path}` : path;
-    window.location.assign(target);
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const nextErrors: string[] = [];
+
+    if (!email.trim()) {
+      nextErrors.push("UNCW email is required.");
+    } else if (!email.toLowerCase().endsWith("@uncw.edu")) {
+      nextErrors.push("Email must end in @uncw.edu.");
+    }
+
+    if (!password.trim()) {
+      nextErrors.push("Password is required.");
+    } else {
+      if (password.length < 12) {
+        nextErrors.push("Password must be at least 12 characters long.");
+      }
+      if (!/\d/.test(password)) {
+        nextErrors.push("Password must include at least one number.");
+      }
+      if (!/[!@#$%^&*(),.?":{}|<>]/.test(password)) {
+        nextErrors.push("Password must include at least one special character.");
+      }
+    }
+
+    if (!confirmPassword.trim()) {
+      nextErrors.push("Please confirm your password.");
+    } else if (password !== confirmPassword) {
+      nextErrors.push("Passwords do not match.");
+    }
+
+    if (nextErrors.length > 0) {
+      setErrors(nextErrors);
+      return;
+    }
+
+    setErrors([]);
+    // Temporary client-side auth marker until backend auth is connected.
+    localStorage.setItem("isLoggedIn", "true");
+    localStorage.setItem("loggedInEmail", email.toLowerCase());
+    navigate("/profile");
   };
 
   return (
@@ -20,83 +60,94 @@ function Registration() {
 
       <div className="relative mx-auto flex max-w-6xl items-center justify-center px-4 py-2">
         <div className="w-full max-w-md">
-          <div className="uncw-card p-6">
+          <form onSubmit={handleSubmit} className="uncw-card p-6">
             <div className="text-center">
               <h2 className="text-2xl font-bold tracking-tight text-[#003057]">
                 Create your account
               </h2>
               <p className="mt-2 text-sm text-slate-700">
-                Register with your trusted provider. We do not store passwords.
+                Register with your UNCW email and create a secure password.
               </p>
             </div>
 
-            <div className="mt-6 space-y-3">
-              <button
-                type="button"
-                onClick={() => startOAuth("google")}
-                className="group flex w-full items-center justify-center gap-3 rounded-xl border border-[#B9DDE0] bg-white px-4 py-3 text-sm font-semibold text-[#003057] shadow-sm transition hover:border-[#008F9C] hover:bg-[#F4F9FB] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#008F9C] focus-visible:ring-offset-2"
-                aria-label="Continue with Google"
-              >
-                <svg
-                  width="18"
-                  height="18"
-                  viewBox="0 0 48 48"
-                  aria-hidden="true"
-                  className="shrink-0"
+            <div className="mt-6 space-y-4">
+              <div>
+                <label
+                  htmlFor="email"
+                  className="block text-sm font-medium text-[#003057]"
                 >
-                  <path
-                    fill="#FFC107"
-                    d="M43.611 20.083H42V20H24v8h11.303C33.651 32.657 29.197 36 24 36c-6.627 0-12-5.373-12-12s5.373-12 12-12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 12.955 4 4 12.955 4 24s8.955 20 20 20 20-8.955 20-20c0-1.341-.138-2.65-.389-3.917Z"
-                  />
-                  <path
-                    fill="#FF3D00"
-                    d="M6.306 14.691l6.571 4.819C14.655 15.108 18.961 12 24 12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 16.318 4 9.656 8.323 6.306 14.691Z"
-                  />
-                  <path
-                    fill="#4CAF50"
-                    d="M24 44c5.166 0 9.86-1.977 13.409-5.192l-6.19-5.238C29.211 35.091 26.715 36 24 36c-5.176 0-9.617-3.318-11.281-7.946l-6.522 5.025C9.505 39.556 16.227 44 24 44Z"
-                  />
-                  <path
-                    fill="#1976D2"
-                    d="M43.611 20.083H42V20H24v8h11.303a12.03 12.03 0 0 1-4.084 5.57l.003-.002 6.19 5.238C36.975 39.205 44 34 44 24c0-1.341-.138-2.65-.389-3.917Z"
-                  />
-                </svg>
-                Continue with Google
-              </button>
+                  UNCW email
+                </label>
+                <input
+                  id="email"
+                  type="email"
+                  name="email"
+                  value={email}
+                  onChange={(event) => setEmail(event.target.value)}
+                  placeholder="student@uncw.edu"
+                  className="uncw-input"
+                  autoComplete="email"
+                  inputMode="email"
+                />
+              </div>
 
-              <button
-                type="button"
-                onClick={() => startOAuth("microsoft")}
-                className="group flex w-full items-center justify-center gap-3 rounded-xl border border-[#B9DDE0] bg-white px-4 py-3 text-sm font-semibold text-[#003057] shadow-sm transition hover:border-[#008F9C] hover:bg-[#F4F9FB] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#008F9C] focus-visible:ring-offset-2"
-                aria-label="Continue with Microsoft Outlook"
-              >
-                <svg
-                  width="18"
-                  height="18"
-                  viewBox="0 0 24 24"
-                  aria-hidden="true"
-                  className="shrink-0"
+              <div>
+                <label
+                  htmlFor="password"
+                  className="block text-sm font-medium text-[#003057]"
                 >
-                  <path fill="#F25022" d="M1 1h10v10H1z" />
-                  <path fill="#7FBA00" d="M13 1h10v10H13z" />
-                  <path fill="#00A4EF" d="M1 13h10v10H1z" />
-                  <path fill="#FFB900" d="M13 13h10v10H13z" />
-                </svg>
-                Continue with Outlook
-              </button>
+                  Password
+                </label>
+                <input
+                  id="password"
+                  type="password"
+                  name="password"
+                  value={password}
+                  onChange={(event) => setPassword(event.target.value)}
+                  placeholder="At least 12 chars, 1 number, 1 special character"
+                  className="uncw-input"
+                  autoComplete="new-password"
+                />
+              </div>
 
-              <div className="flex items-center gap-3 py-1">
-                <div className="h-px flex-1 bg-slate-200" />
-                <span className="text-xs font-medium text-slate-500">
-                  OAuth-only registration
-                </span>
-                <div className="h-px flex-1 bg-slate-200" />
+              <div>
+                <label
+                  htmlFor="confirmPassword"
+                  className="block text-sm font-medium text-[#003057]"
+                >
+                  Confirm password
+                </label>
+                <input
+                  id="confirmPassword"
+                  type="password"
+                  name="confirmPassword"
+                  value={confirmPassword}
+                  onChange={(event) => setConfirmPassword(event.target.value)}
+                  placeholder="Re-enter your password"
+                  className="uncw-input"
+                  autoComplete="new-password"
+                />
               </div>
             </div>
 
+            {errors.length > 0 && (
+              <div className="mt-5 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
+                <p className="font-semibold">Please fix the following:</p>
+                <ul className="mt-2 list-disc pl-5">
+                  {errors.map((error) => (
+                    <li key={error}>{error}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            <button type="submit" className="uncw-btn-primary mt-6 w-full py-3">
+              Create account
+            </button>
+
             <p className="mt-5 rounded-xl border border-[#B9DDE0] bg-[#F4F9FB] px-4 py-3 text-sm text-[#0A4A6B]">
-              Choose a provider above to create your account and sign in
-              securely.
+              Password rules: 12+ characters, at least one number, one special
+              character, and both password fields must match.
             </p>
 
             <div className="mt-4 text-center text-sm text-slate-600">
@@ -105,7 +156,7 @@ function Registration() {
                 Back to login
               </Link>
             </div>
-          </div>
+          </form>
         </div>
       </div>
     </main>
