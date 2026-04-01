@@ -1,8 +1,35 @@
+/**
+ * BicepWorkoutPage Component
+ * -------------------------
+ * Displays a list of bicep exercises that users can configure and add
+ * to their current workout.
+ *
+ * Responsibilities:
+ * - Shows available bicep exercises
+ * - Collects sets and reps for each exercise
+ * - Adds selected exercises to the shared workout context
+ * - Allows navigation back to the workout selection page
+ *
+ * This component currently uses a static exercise list until a database
+ * source is integrated.
+ */
 import React, { useState } from "react";
 import { useWorkout } from "../context/useWorkout";
 import { useNavigate } from "react-router-dom";
 
-// Type defiinition for an exercise
+/**
+ * Exercise
+ * --------
+ * Represents a selectable exercise shown on this page.
+ *
+ * Properties:
+ * - id: number
+ *   Unique identifier for the exercise
+ * - name: string
+ *   Display name of the exercise
+ * - equipment: string
+ *   Equipment required for the exercise
+ */
 type Exercise = {
   id: number;
   name: string;
@@ -10,10 +37,19 @@ type Exercise = {
 };
 
 const BicepWorkoutPage: React.FC = () => {
-  // Static list of bicep exercises (temporary until database is added)
+  /**
+   * Navigation function for routing between pages.
+   */
   const navigate = useNavigate();
+
+  /**
+   * Shared workout action used to add exercises to the current workout.
+   */
   const { addExercise } = useWorkout();
 
+  /**
+   * Static list of available bicep exercises.
+   */
   const exercises: Exercise[] = [
     { id: 1, name: "Barbell Curl", equipment: "Barbell" },
     { id: 2, name: "Dumbbell Curl", equipment: "Dumbbells" },
@@ -25,12 +61,35 @@ const BicepWorkoutPage: React.FC = () => {
     { id: 8, name: "Incline Dumbbell Curl", equipment: "Incline Bench" },
   ];
 
-  // Stores user input for sets and reps, keyed by exercise id
+  /**
+   * State: formData
+   * ---------------
+   * Stores sets and reps entered by the user for each exercise,
+   * keyed by exercise id.
+   */
   const [formData, setFormData] = useState<
     Record<number, { sets: string; reps: string }>
   >({});
 
-  // Updates sets or reps for a specific exercise
+  /**
+   * handleChange
+   * ------------
+   * Updates the sets or reps value for a specific exercise.
+   *
+   * Parameters:
+   * - id: number
+   *   The unique identifier of the exercise being updated
+   * - field: "sets" | "reps"
+   *   Indicates which field should be updated
+   * - value: string
+   *   The new input value entered by the user
+   *
+   * Returns:
+   * - void
+   *
+   * Exceptions:
+   * - None
+   */
   const handleChange = (id: number, field: "sets" | "reps", value: string) => {
     setFormData((prev) => ({
       ...prev,
@@ -41,7 +100,29 @@ const BicepWorkoutPage: React.FC = () => {
     }));
   };
 
-  // Adds an exercise to the current workout list
+  /**
+   * handleAddExercise
+   * -----------------
+   * Adds a selected back exercise to the current workout using the
+   * sets and reps entered by the user.
+   *
+   * Behavior:
+   * - Retrieves saved input for the selected exercise
+   * - Validates that both sets and reps are present
+   * - Adds the exercise to the shared workout context
+   * - Clears the input fields for that exercise after adding
+   *
+   * Parameters:
+   * - exercise: Exercise
+   *   The exercise to add to the workout
+   *
+   * Returns:
+   * - void
+   *
+   * Exceptions:
+   * - None directly thrown
+   * - Displays an alert if sets or reps are missing
+   */
   const handleAddExercise = (exercise: Exercise) => {
     const data = formData[exercise.id] || { sets: "", reps: "" };
 

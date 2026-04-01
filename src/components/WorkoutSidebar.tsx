@@ -1,7 +1,23 @@
+/**
+ * WorkoutSidebar Component
+ * ------------------------
+ * Displays the current workout being built by the user.
+ * Allows users to:
+ * - View selected exercises
+ * - Remove exercises from the workout
+ * - Set a workout name
+ * - Save the workout to the backend API
+ *
+ * Relies on WorkoutContext for shared state management.
+ */
+
 import { useWorkout } from "../context/useWorkout";
 import { useState } from "react";
 
 const WorkoutSidebar = () => {
+  /**
+   * Extract workout-related state and actions from context.
+   */
   const {
     exercises,
     removeExercise,
@@ -9,14 +25,41 @@ const WorkoutSidebar = () => {
     setWorkoutName,
     clearWorkout,
   } = useWorkout();
+
+  /**
+   * Tracks whether a save request is currently in progress.
+   */
   const [isSaving, setIsSaving] = useState(false);
 
+  /**
+   * saveWorkout
+   * -----------
+   * Sends the current workout to the backend API for persistence.
+   *
+   * Behavior:
+   * - Validates that a workout name is provided
+   * - Ensures at least one exercise exists
+   * - Sends POST request with workout data
+   * - Clears workout on success
+   *
+   * Parameters:
+   * - None
+   *
+   * Returns:
+   * - Promise<void>
+   *
+   * Exceptions:
+   * - Throws an Error if the API response is not successful
+   * - Catches and logs network or server errors
+   */
   const saveWorkout = async () => {
+    // Validate workout name
     if (!workoutName.trim()) {
       alert("Enter a workout name");
       return;
     }
 
+    // Validate exercise list
     if (exercises.length === 0) {
       alert("Add at least one exercise");
       return;
