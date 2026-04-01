@@ -42,19 +42,29 @@ app.get("/api/facility-counts", async (_req, res) => {
 
 // GET all users from database
 app.get("/users", async (req, res) => {
-  const users = await prisma.user.findMany(); // fetch all users
-  res.json(users); // return users as JSON
+  try {
+    const users = await prisma.user.findMany(); // fetch all users
+    res.json(users); // return users as JSON
+  } catch (error) {
+    console.error("Error fetching users:", error);
+    res.status(500).json({ error: "Failed to fetch users." });
+  }
 });
 
 // POST create a new user
 app.post("/users", async (req, res) => {
   const { email, name } = req.body; // get data from request body
 
-  const user = await prisma.user.create({
-    data: { email, name }, // insert into database
-  });
+  try {
+    const user = await prisma.user.create({
+      data: { email, name }, // insert into database
+    });
 
-  res.json(user); // return created user
+    res.json(user); // return created user
+  } catch (error) {
+    console.error("Error creating user:", error);
+    res.status(500).json({ error: "Failed to create user." });
+  }
 });
 
 app.listen(port, () => {
@@ -65,12 +75,17 @@ app.listen(port, () => {
 app.post("/api/pr", async (req, res) => {
   const { exercise, value } = req.body;
 
-  const pr = await prisma.pR.create({
-    data: {
-      exercise,
-      value,
-    },
-  });
+  try {
+    const pr = await prisma.pR.create({
+      data: {
+        exercise,
+        value,
+      },
+    });
 
-  res.json(pr);
+    res.json(pr);
+  } catch (error) {
+    console.error("Error saving PR:", error);
+    res.status(500).json({ error: "Failed to save PR." });
+  }
 });
