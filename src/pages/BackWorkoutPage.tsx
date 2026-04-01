@@ -43,7 +43,7 @@ const BackWorkoutPage: React.FC = () => {
    */
   const navigate = useNavigate();
 
-   /**
+  /**
    * Shared workout action used to add exercises to the current workout.
    */
   const { addExercise } = useWorkout();
@@ -62,7 +62,7 @@ const BackWorkoutPage: React.FC = () => {
     { id: 8, name: "Deadlift", equipment: "Barbell" },
   ];
 
-/**
+  /**
    * State: formData
    * ---------------
    * Stores sets and reps entered by the user for each exercise,
@@ -72,7 +72,7 @@ const BackWorkoutPage: React.FC = () => {
     Record<number, { sets: string; reps: string }>
   >({});
 
-/**
+  /**
    * handleChange
    * ------------
    * Updates the sets or reps value for a specific exercise.
@@ -101,7 +101,7 @@ const BackWorkoutPage: React.FC = () => {
     }));
   };
 
-/**
+  /**
    * handleAddExercise
    * -----------------
    * Adds a selected back exercise to the current workout using the
