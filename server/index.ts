@@ -65,13 +65,17 @@ app.post("/api/pr", async (req, res) => {
 // Example external API proxy (optional)
 app.get("/api/facility-counts", async (_req, res) => {
   const apiKey = process.env.FACILITY_API_KEY;
-  if (!apiKey) return res.status(500).json({ error: "FACILITY_API_KEY not configured" });
+  if (!apiKey)
+    return res.status(500).json({ error: "FACILITY_API_KEY not configured" });
 
   try {
     const response = await fetch(
-      `https://goboardapi.azurewebsites.net/api/FacilityCount/GetCountsByAccount?AccountAPIKey=${encodeURIComponent(apiKey)}`
+      `https://goboardapi.azurewebsites.net/api/FacilityCount/GetCountsByAccount?AccountAPIKey=${encodeURIComponent(apiKey)}`,
     );
-    if (!response.ok) return res.status(response.status).json({ error: "Facility API request failed" });
+    if (!response.ok)
+      return res
+        .status(response.status)
+        .json({ error: "Facility API request failed" });
 
     const data = await response.json();
     res.json(data);
