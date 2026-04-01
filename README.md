@@ -18,10 +18,11 @@ Created by the HawksRFit Development Team at the University of North Carolina Wi
 
   FACILITY_API_KEY=the api key
   PORT=3000
+  DATABASE_URL="file:./dev.db"
 
 **- Start the backend server in /server**
 
-  npx ts-node index.ts
+  npm run dev
 
 **- Confirm server prints:**
 
@@ -29,3 +30,4 @@ Created by the HawksRFit Development Team at the University of North Carolina Wi
 
 **Open a second terminal and run:**
 - Start the development server: npm run dev
+

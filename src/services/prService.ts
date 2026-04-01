@@ -4,15 +4,21 @@ export interface PRPayload {
   value: number;
 }
 
+const apiBaseUrl =
+  (import.meta.env.VITE_API_BASE_URL as string | undefined) ?? "";
+
 // sends PR data to backend API
 export async function savePR(payload: PRPayload) {
-  const response = await fetch("http://localhost:3000/api/pr", {
-    method: "POST", // HTTP POST request
-    headers: {
-      "Content-Type": "application/json",
+  const response = await fetch(
+    apiBaseUrl ? `${apiBaseUrl}/api/pr` : "/api/pr",
+    {
+      method: "POST", // HTTP POST request
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(payload), // convert payload to JSON
     },
-    body: JSON.stringify(payload), // convert payload to JSON
-  });
+  );
 
   if (!response.ok) {
     throw new Error("Failed to save PR"); // error if request fails
