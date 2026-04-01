@@ -6,11 +6,13 @@ import Navbar from "./components/Navbar";
 //Page imports
 import Leaderboards from "./pages/Leaderboards";
 import Login from "./pages/Login";
-import Equipment from "./pages/Equipment";
 import RecUpdates from "./pages/RecUpdates";
 import WorkoutSplit from "./pages/WorkoutSplit";
 import Home from "./pages/Home";
 import ProfilePage from "./pages/Profile";
+import ProfileInfoPage from "./pages/ProfileInfo";
+import ProfileFriendsPage from "./pages/ProfileFriends";
+import ProfilePRPage from "./pages/ProfilePR";
 import ReportMachine from "./pages/ReportMachine";
 import Registration from "./pages/Registration";
 
@@ -26,16 +28,19 @@ import HamstringsWorkoutPage from "./pages/HamstringsWorkoutPage";
 function App() {
   return (
     <Router>
+      {/* Persistent top navigation across all routes. */}
       <Navbar />
       <Routes>
         {/* Main navigation routes */}
         <Route path="/leaderboards" element={<Leaderboards />} />
         <Route path="/login" element={<Login />} />
         <Route path="/" element={<Home />} />
-        <Route path="/equipment" element={<Equipment />} />
         <Route path="/rec-updates" element={<RecUpdates />} />
         <Route path="/workout-split" element={<WorkoutSplit />} />
         <Route path="/profile" element={<ProfilePage />} />
+        <Route path="/profile/info" element={<ProfileInfoPage />} />
+        <Route path="/profile/friends" element={<ProfileFriendsPage />} />
+        <Route path="/profile/pr" element={<ProfilePRPage />} />
         <Route path="/report-machine" element={<ReportMachine />} />
         <Route path="/registration" element={<Registration />} />
         {/*Workout creation route */}

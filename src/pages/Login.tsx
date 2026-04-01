@@ -43,7 +43,7 @@ function Login() {
     // Temporary client-side auth marker until backend auth is connected.
     localStorage.setItem("isLoggedIn", "true");
     localStorage.setItem("loggedInEmail", email.toLowerCase());
-    navigate("/profile");
+    navigate("/");
   };
 
   return (
@@ -56,6 +56,7 @@ function Login() {
       <div className="relative mx-auto flex max-w-6xl items-center justify-center px-4 py-2">
         <div className="w-full max-w-md">
           <form onSubmit={handleSubmit} className="uncw-card p-6">
+            {/* Login heading and helper copy. */}
             <div className="text-center">
               <h2 className="text-2xl font-bold tracking-tight text-[#003057]">
                 Welcome back
@@ -65,6 +66,7 @@ function Login() {
               </p>
             </div>
 
+            {/* Credentials inputs (UNCW email + password). */}
             <div className="mt-6 space-y-4">
               <div>
                 <label
@@ -106,6 +108,7 @@ function Login() {
               </div>
             </div>
 
+            {/* Validation feedback block. */}
             {errors.length > 0 && (
               <div className="mt-5 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
                 <p className="font-semibold">Please fix the following:</p>
