@@ -1,76 +1,87 @@
+// server/index.ts
 import express from "express";
 import cors from "cors";
 import "dotenv/config";
-import { prisma } from "./lib/prisma";
+import { PrismaClient } from "@prisma/client";
+
+// Initialize Prisma client
+export const prisma = new PrismaClient();
 
 const app = express();
 const port = Number(process.env.PORT ?? 3000);
 
-app.use(cors()); // allows requests from frontend
-app.use(express.json()); // parses incoming JSON requests
+// Middlewares
+app.use(cors());
+app.use(express.json());
 
-// Proxy the live facility-count request through the backend so the
-// API key can stay in server/.env and never ship out.
-app.get("/api/facility-counts", async (_req, res) => {
-  const apiKey = process.env.FACILITY_API_KEY;
-
-  if (!apiKey) {
-    res.status(500).json({ error: "FACILITY_API_KEY is not configured." });
-    return;
-  }
-
-  try {
-    // This is the only place the API key should be used.
-    const response = await fetch(
-      `https://goboardapi.azurewebsites.net/api/FacilityCount/GetCountsByAccount?AccountAPIKey=${encodeURIComponent(apiKey)}`,
-    );
-
-    if (!response.ok) {
-      res.status(response.status).json({
-        error: `Facility API request failed with status ${response.status}.`,
-      });
-      return;
-    }
-
-    const data = await response.json();
-    res.json(data);
-  } catch (error) {
-    console.error("Error fetching facility data:", error);
-    res.status(502).json({ error: "Unable to fetch facility data." });
-  }
+// Log all requests for debugging
+app.use((req, _res, next) => {
+  console.log(`Request: ${req.method} ${req.url}`);
+  next();
 });
 
-// GET all users from database
-app.get("/users", async (req, res) => {
-  const users = await prisma.user.findMany(); // fetch all users
-  res.json(users); // return users as JSON
+// Root route
+app.get("/", (_req, res) => {
+  res.send("Server is running!");
+});
+
+// GET all users
+app.get("/users", async (_req, res) => {
+  try {
+    const users = await prisma.user.findMany();
+    res.json(users);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: "Database error" });
+  }
 });
 
 // POST create a new user
 app.post("/users", async (req, res) => {
-  const { email, name } = req.body; // get data from request body
-
-  const user = await prisma.user.create({
-    data: { email, name }, // insert into database
-  });
-
-  res.json(user); // return created user
+  const { email, name } = req.body;
+  try {
+    const user = await prisma.user.create({
+      data: { email, name },
+    });
+    res.json(user);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: "Database error" });
+  }
 });
 
-app.listen(port, () => {
-  console.log(`Server running on http://localhost:${port}`); // server start message
-});
-
-// POST PR
+// POST a PR
 app.post("/api/pr", async (req, res) => {
   const { exercise, value } = req.body;
+  try {
+    const pr = await prisma.pR.create({ data: { exercise, value } });
+    res.json(pr);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: "Database error" });
+  }
+});
 
-  const pr = await prisma.pR.create({
-    data: {
-      exercise,
-      value,
-    },
-  });
+// Example external API proxy (optional)
+app.get("/api/facility-counts", async (_req, res) => {
+  const apiKey = process.env.FACILITY_API_KEY;
+  if (!apiKey) return res.status(500).json({ error: "FACILITY_API_KEY not configured" });
 
-  res.json(pr);
+  try {
+    const response = await fetch(
+      `https://goboardapi.azurewebsites.net/api/FacilityCount/GetCountsByAccount?AccountAPIKey=${encodeURIComponent(apiKey)}`
+    );
+    if (!response.ok) return res.status(response.status).json({ error: "Facility API request failed" });
+
+    const data = await response.json();
+    res.json(data);
+  } catch (err) {
+    console.error(err);
+    res.status(502).json({ error: "Unable to fetch facility data" });
+  }
+});
+
+// Start server
+app.listen(port, () => {
+  console.log(`Server running on http://localhost:${port}`);
 });

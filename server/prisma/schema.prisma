@@ -46,7 +46,7 @@ enum Role {
   ADMIN
 }
 
-model PR {
+model pR {
   id       Int    @id @default(autoincrement())
   exercise String
   value    Float
