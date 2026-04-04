@@ -1,23 +1,55 @@
+/**
+ * AbsWorkoutPage Component
+ * -------------------------
+ * Displays a list of ab exercises that users can configure and add
+ * to their current workout.
+ *
+ * Responsibilities:
+ * - Shows available ab exercises
+ * - Collects sets and reps for each exercise
+ * - Adds selected exercises to the shared workout context
+ * - Allows navigation back to the workout selection page
+ *
+ * This component currently uses a static exercise list until a database
+ * source is integrated.
+ */
 import React, { useState } from "react";
+import { useWorkout } from "../context/useWorkout";
+import { useNavigate } from "react-router-dom";
 
-// Type definition for an exercise card
+/**
+ * Exercise
+ * --------
+ * Represents a selectable exercise shown on this page.
+ *
+ * Properties:
+ * - id: number
+ *   Unique identifier for the exercise
+ * - name: string
+ *   Display name of the exercise
+ * - equipment: string
+ *   Equipment required for the exercise
+ */
 type Exercise = {
   id: number;
   name: string;
   equipment: string;
 };
 
-// Type definition for an exercise added to the current workout
-type SelectedExercise = {
-  muscleGroup: string;
-  exerciseName: string;
-  equipment: string;
-  sets: string;
-  reps: string;
-};
-
 const AbsWorkoutPage: React.FC = () => {
-  // Static list of ab exercises
+  /**
+   * Navigation function for routing between pages.
+   */
+  const navigate = useNavigate();
+
+  /**
+   * Shared workout action used to add exercises to the current workout.
+   */
+  const { addExercise } = useWorkout();
+
+  /**
+   * Static list of available ab exercises.
+   */
   const exercises: Exercise[] = [
     { id: 1, name: "Cable Crunch", equipment: "Cable Machine" },
     { id: 2, name: "Hanging Leg Raise", equipment: "Pull-Up Bar" },
@@ -27,23 +59,35 @@ const AbsWorkoutPage: React.FC = () => {
     { id: 6, name: "Russian Twist", equipment: "Medicine Ball" },
   ];
 
-  // Stores sets and reps typed into each exercise card
+  /**
+   * State: formData
+   * ---------------
+   * Stores sets and reps entered by the user for each exercise,
+   * keyed by exercise id.
+   */
   const [formData, setFormData] = useState<
     Record<number, { sets: string; reps: string }>
   >({});
 
-  // Stores the exercises the user has added to the workout
-  const [selectedExercises, setSelectedExercises] = useState<
-    SelectedExercise[]
-  >([]);
-
-  // Stores the workout name
-  const [workoutName, setWorkoutName] = useState("");
-
-  // Tracks whether the workout is currently being saved
-  const [isSaving, setIsSaving] = useState(false);
-
-  // Updates sets or reps for a specific exercise card
+  /**
+   * handleChange
+   * ------------
+   * Updates the sets or reps value for a specific exercise.
+   *
+   * Parameters:
+   * - id: number
+   *   The unique identifier of the exercise being updated
+   * - field: "sets" | "reps"
+   *   Indicates which field should be updated
+   * - value: string
+   *   The new input value entered by the user
+   *
+   * Returns:
+   * - void
+   *
+   * Exceptions:
+   * - None
+   */
   const handleChange = (id: number, field: "sets" | "reps", value: string) => {
     setFormData((prev) => ({
       ...prev,
@@ -54,8 +98,30 @@ const AbsWorkoutPage: React.FC = () => {
     }));
   };
 
-  // Adds an exercise to the current workout list
-  const addExercise = (exercise: Exercise) => {
+  /**
+   * handleAddExercise
+   * -----------------
+   * Adds a selected back exercise to the current workout using the
+   * sets and reps entered by the user.
+   *
+   * Behavior:
+   * - Retrieves saved input for the selected exercise
+   * - Validates that both sets and reps are present
+   * - Adds the exercise to the shared workout context
+   * - Clears the input fields for that exercise after adding
+   *
+   * Parameters:
+   * - exercise: Exercise
+   *   The exercise to add to the workout
+   *
+   * Returns:
+   * - void
+   *
+   * Exceptions:
+   * - None directly thrown
+   * - Displays an alert if sets or reps are missing
+   */
+  const handleAddExercise = (exercise: Exercise) => {
     const data = formData[exercise.id] || { sets: "", reps: "" };
 
     if (!data.sets || !data.reps) {
@@ -63,60 +129,30 @@ const AbsWorkoutPage: React.FC = () => {
       return;
     }
 
-    const newExercise: SelectedExercise = {
+    addExercise({
       muscleGroup: "Abs",
       exerciseName: exercise.name,
       equipment: exercise.equipment,
       sets: data.sets,
       reps: data.reps,
-    };
+    });
 
-    setSelectedExercises((prev) => [...prev, newExercise]);
-  };
-
-  // Removes an exercise from the current workout list
-  const removeExercise = (indexToRemove: number) => {
-    setSelectedExercises((prev) =>
-      prev.filter((_, index) => index !== indexToRemove),
-    );
-  };
-
-  // Skeleton save function for future database/API connection
-  const saveWorkout = async () => {
-    if (!workoutName.trim()) {
-      alert("Please enter a workout name.");
-      return;
-    }
-
-    if (selectedExercises.length === 0) {
-      alert("Please add at least one exercise to the workout.");
-      return;
-    }
-
-    const workoutPayload = {
-      name: workoutName,
-      muscleGroup: "Abs",
-      exercises: selectedExercises,
-    };
-
-    console.log("Workout ready to save:", workoutPayload);
-
-    setIsSaving(true);
-
-    try {
-      // Future backend call goes here!!
-
-      alert("Workout save logic is ready to be connected.");
-    } catch (error) {
-      console.error("Error saving workout:", error);
-      alert("There was a problem saving the workout.");
-    } finally {
-      setIsSaving(false);
-    }
+    //Clears input after adding an exercise
+    setFormData((prev) => ({
+      ...prev,
+      [exercise.id]: { sets: "", reps: "" },
+    }));
   };
 
   return (
     <div className="min-h-screen bg-white px-10 py-10">
+      <button
+        onClick={() => navigate("/workout-creation")}
+        className="mb-6 bg-gray-200 text-gray-800 px-4 py-2 rounded-lg hover:bg-gray-300 transition"
+      >
+        Back to Workout Selection
+      </button>
+
       <h1 className="text-3xl font-bold text-teal-600 text-center mb-2">
         Abs Workout
       </h1>
@@ -125,7 +161,7 @@ const AbsWorkoutPage: React.FC = () => {
         Enter sets and reps, then add exercises
       </p>
 
-      {/* Exercise selection cards */}
+      {/* Grid layout displaying three exercise cards per row */}
       <div className="grid grid-cols-3 gap-8 w-full">
         {exercises.map((exercise) => (
           <div
@@ -178,72 +214,13 @@ const AbsWorkoutPage: React.FC = () => {
 
             {/* Add exercise to current workout */}
             <button
-              onClick={() => addExercise(exercise)}
+              onClick={() => handleAddExercise(exercise)}
               className="bg-white text-teal-600 font-semibold rounded-xl py-2 px-4 hover:bg-gray-100 transition"
             >
               Add to Workout
             </button>
           </div>
         ))}
-      </div>
-
-      {/* Current workout preview */}
-      <div className="mt-12 max-w-4xl mx-auto">
-        <h2 className="text-2xl font-bold text-teal-600 mb-4">
-          Current Workout
-        </h2>
-
-        {/* Workout name input */}
-        <input
-          type="text"
-          placeholder="Enter workout name"
-          value={workoutName}
-          onChange={(e) => setWorkoutName(e.target.value)}
-          className="w-full mb-6 p-3 rounded border border-gray-300 text-black"
-        />
-
-        {selectedExercises.length === 0 ? (
-          <p className="text-gray-600">No exercises added yet.</p>
-        ) : (
-          <div className="space-y-4">
-            {selectedExercises.map((exercise, index) => (
-              <div
-                key={index}
-                className="bg-gray-100 rounded-xl p-4 flex justify-between items-center"
-              >
-                <div>
-                  <p className="font-semibold text-lg">
-                    {exercise.exerciseName}
-                  </p>
-                  <p className="text-sm text-gray-600">{exercise.equipment}</p>
-                </div>
-
-                <div className="text-right">
-                  <p>{exercise.sets} sets</p>
-                  <p>{exercise.reps} reps</p>
-                </div>
-
-                <button
-                  onClick={() => removeExercise(index)}
-                  className="ml-4 bg-red-500 text-white px-3 py-1 rounded hover:bg-red-600 transition"
-                >
-                  Remove
-                </button>
-              </div>
-            ))}
-          </div>
-        )}
-
-        {/* Save workout button */}
-        <div className="mt-8 flex justify-center">
-          <button
-            onClick={saveWorkout}
-            disabled={isSaving}
-            className="bg-teal-600 text-white font-semibold rounded-xl py-3 px-8 hover:bg-teal-700 transition disabled:bg-gray-400"
-          >
-            {isSaving ? "Saving..." : "Save Workout"}
-          </button>
-        </div>
       </div>
     </div>
   );
