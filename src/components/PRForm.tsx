@@ -39,11 +39,7 @@ interface PRFormProps {
  * ------
  * Main form component for submitting a personal record.
  */
-export default function PRForm({
-  exercises,
-  userId,
-  onPRSaved,
-}: PRFormProps) {
+export default function PRForm({ exercises, userId, onPRSaved }: PRFormProps) {
   /**
    * State: selectedExercise
    * -----------------------

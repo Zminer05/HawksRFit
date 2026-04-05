@@ -107,11 +107,7 @@ export default function PRSection({ exercises, userId }: PRSectionProps) {
       <h2 className="text-xl font-semibold text-[#003057]">Personal Record</h2>
 
       {/* Form for submitting a new PR */}
-      <PRForm
-        exercises={exercises}
-        userId={userId}
-        onPRSaved={handlePRSaved}
-      />
+      <PRForm exercises={exercises} userId={userId} onPRSaved={handlePRSaved} />
 
       {/* Display saved PR values */}
       <div className="rounded-xl border border-[#B9DDE0] bg-white p-4">
