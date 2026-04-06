@@ -102,19 +102,21 @@ app.post("/api/workouts", async (req, res) => {
         name,
         userId: testUser.id,
         exercises: {
-          create: exercises.map((exercise: {
-            muscleGroup: string;
-            exerciseName: string;
-            equipment: string;
-            sets: string;
-            reps: string;
-          }) => ({
-            muscleGroup: exercise.muscleGroup,
-            exerciseName: exercise.exerciseName,
-            equipment: exercise.equipment,
-            sets: exercise.sets,
-            reps: exercise.reps,
-          })),
+          create: exercises.map(
+            (exercise: {
+              muscleGroup: string;
+              exerciseName: string;
+              equipment: string;
+              sets: string;
+              reps: string;
+            }) => ({
+              muscleGroup: exercise.muscleGroup,
+              exerciseName: exercise.exerciseName,
+              equipment: exercise.equipment,
+              sets: exercise.sets,
+              reps: exercise.reps,
+            }),
+          ),
         },
       },
       include: {
