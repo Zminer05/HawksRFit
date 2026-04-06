@@ -11,11 +11,13 @@ datasource db {
 
 // User table
 model User {
-  id        Int      @id @default(autoincrement()) // primary key
-  email     String   @unique                       // unique email
-  name      String?                               // optional name
-  role      Role     @default(USER)                // enum with default USER
-  workouts  Workout[]                             // one-to-many relation (User -> Workouts)
+  id           Int       @id @default(autoincrement()) // primary key
+  email        String    @unique                       // unique email
+  firstName    String                                    // required first name
+  lastName     String                                    // required last name
+  passwordHash String                                    // bcrypt hash only (never plaintext password)
+  role         Role      @default(USER)                 // enum with default USER
+  workouts     Workout[]                                // one-to-many relation (User -> Workouts)
 }
 
 // Workout table

@@ -9,6 +9,9 @@ function Navbar() {
   const navigate = useNavigate();
   const location = useLocation();
   const isLoggedIn = localStorage.getItem("isLoggedIn") === "true";
+  const firstName = localStorage.getItem("firstName") ?? "";
+  const lastName = localStorage.getItem("lastName") ?? "";
+  const fullName = `${firstName} ${lastName}`.trim();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement | null>(null);
 
@@ -45,6 +48,7 @@ function Navbar() {
   };
 
   const isOnProfileRoute = location.pathname.startsWith("/profile");
+  const welcomeName = fullName;
 
   return (
     <nav
@@ -101,76 +105,81 @@ function Navbar() {
 
         {/* Right-side authenticated menu (profile icon + dropdown actions). */}
         {isLoggedIn && (
-          <div className="relative z-40" ref={menuRef}>
-            <button
-              type="button"
-              title="Open profile menu"
-              aria-label="Open profile menu"
-              aria-expanded={isMenuOpen}
-              onClick={() => setIsMenuOpen((prev) => !prev)}
-              className={`rounded-full p-1 transition hover:bg-[#0A4A6B] ${
-                isOnProfileRoute ? "text-[#FFD166]" : "text-slate-100/90"
-              }`}
-            >
-              <svg
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-                aria-hidden="true"
+          <div className="z-40 flex items-center gap-2">
+            <span className="max-w-56 truncate text-sm text-slate-100/90">
+              {welcomeName ? `Welcome ${welcomeName}` : "Welcome"}
+            </span>
+            <div className="relative" ref={menuRef}>
+              <button
+                type="button"
+                title="Open profile menu"
+                aria-label="Open profile menu"
+                aria-expanded={isMenuOpen}
+                onClick={() => setIsMenuOpen((prev) => !prev)}
+                className={`rounded-full p-1 transition hover:bg-[#0A4A6B] ${
+                  isOnProfileRoute ? "text-[#FFD166]" : "text-slate-100/90"
+                }`}
               >
-                <path
-                  d="M12 12.75C14.4853 12.75 16.5 10.7353 16.5 8.25C16.5 5.76472 14.4853 3.75 12 3.75C9.51472 3.75 7.5 5.76472 7.5 8.25C7.5 10.7353 9.51472 12.75 12 12.75Z"
-                  stroke="currentColor"
-                  strokeWidth="1.8"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-                <path
-                  d="M4.5 20.25C4.5 17.3505 7.8505 15 12 15C16.1495 15 19.5 17.3505 19.5 20.25"
-                  stroke="currentColor"
-                  strokeWidth="1.8"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            </button>
+                <svg
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M12 12.75C14.4853 12.75 16.5 10.7353 16.5 8.25C16.5 5.76472 14.4853 3.75 12 3.75C9.51472 3.75 7.5 5.76472 7.5 8.25C7.5 10.7353 9.51472 12.75 12 12.75Z"
+                    stroke="currentColor"
+                    strokeWidth="1.8"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                  <path
+                    d="M4.5 20.25C4.5 17.3505 7.8505 15 12 15C16.1495 15 19.5 17.3505 19.5 20.25"
+                    stroke="currentColor"
+                    strokeWidth="1.8"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </button>
 
-            {/* Profile dropdown actions for account-related pages. */}
-            {isMenuOpen && (
-              <div className="absolute right-0 z-50 mt-2 w-56 rounded-xl border border-[#B9DDE0] bg-white p-2 text-sm shadow-xl">
-                <Link
-                  to="/profile/info"
-                  onClick={() => setIsMenuOpen(false)}
-                  className="block rounded-lg px-3 py-2 text-slate-700 transition hover:bg-[#F4F9FB] hover:text-[#003057]"
-                >
-                  Edit profile info
-                </Link>
-                <Link
-                  to="/profile/friends"
-                  onClick={() => setIsMenuOpen(false)}
-                  className="block rounded-lg px-3 py-2 text-slate-700 transition hover:bg-[#F4F9FB] hover:text-[#003057]"
-                >
-                  Friends list
-                </Link>
-                <Link
-                  to="/profile/pr"
-                  onClick={() => setIsMenuOpen(false)}
-                  className="block rounded-lg px-3 py-2 text-slate-700 transition hover:bg-[#F4F9FB] hover:text-[#003057]"
-                >
-                  Personal records
-                </Link>
-                <div className="my-2 h-px bg-slate-200" />
-                <button
-                  type="button"
-                  onClick={handleLogout}
-                  className="block w-full rounded-lg px-3 py-2 text-left text-red-600 transition hover:bg-red-50"
-                >
-                  Log out
-                </button>
-              </div>
-            )}
+              {/* Profile dropdown actions for account-related pages. */}
+              {isMenuOpen && (
+                <div className="absolute right-1/2 z-50 mt-2 w-56 translate-x-1/2 rounded-xl border border-[#B9DDE0] bg-white p-2 text-sm shadow-xl">
+                  <Link
+                    to="/profile/info"
+                    onClick={() => setIsMenuOpen(false)}
+                    className="block rounded-lg px-3 py-2 text-slate-700 transition hover:bg-[#F4F9FB] hover:text-[#003057]"
+                  >
+                    Edit profile info
+                  </Link>
+                  <Link
+                    to="/profile/friends"
+                    onClick={() => setIsMenuOpen(false)}
+                    className="block rounded-lg px-3 py-2 text-slate-700 transition hover:bg-[#F4F9FB] hover:text-[#003057]"
+                  >
+                    Friends list
+                  </Link>
+                  <Link
+                    to="/profile/pr"
+                    onClick={() => setIsMenuOpen(false)}
+                    className="block rounded-lg px-3 py-2 text-slate-700 transition hover:bg-[#F4F9FB] hover:text-[#003057]"
+                  >
+                    Personal records
+                  </Link>
+                  <div className="my-2 h-px bg-slate-200" />
+                  <button
+                    type="button"
+                    onClick={handleLogout}
+                    className="block w-full rounded-lg px-3 py-2 text-left text-red-600 transition hover:bg-red-50"
+                  >
+                    Log out
+                  </button>
+                </div>
+              )}
+            </div>
           </div>
         )}
 

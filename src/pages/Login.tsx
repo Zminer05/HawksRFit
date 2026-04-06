@@ -7,15 +7,41 @@ import { Link, useNavigate } from "react-router-dom";
  * Validates UNCW email + password rules before marking user as logged in.
  */
 function Login() {
+  type AuthUser = {
+    firstName: string;
+    lastName: string;
+    email: string;
+  };
+
   const navigate = useNavigate();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [errors, setErrors] = useState<string[]>([]);
 
   /**
+   * Posts to backend auth API.
+   * Tries Vite proxy first, then localhost backend fallback for local dev.
+   */
+  const postAuth = async (path: "login", payload: { email: string; password: string }) => {
+    try {
+      return await fetch(`/api/auth/${path}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+    } catch {
+      return fetch(`http://localhost:3000/api/auth/${path}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+    }
+  };
+
+  /**
    * Validates form input and stores temporary auth state for the session.
    */
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const nextErrors: string[] = [];
 
@@ -47,10 +73,35 @@ function Login() {
     }
 
     setErrors([]);
-    // Temporary client-side auth marker until backend auth is connected.
-    localStorage.setItem("isLoggedIn", "true");
-    localStorage.setItem("loggedInEmail", email.toLowerCase());
-    navigate("/");
+    try {
+      const response = await postAuth("login", {
+        email: email.toLowerCase().trim(),
+        password,
+      });
+
+      const result = (await response.json()) as
+        | { user: AuthUser }
+        | { error: string };
+
+      if (!response.ok || !("user" in result)) {
+        setErrors([
+          "error" in result
+            ? result.error
+            : "Unable to log in right now. Please try again.",
+        ]);
+        return;
+      }
+
+      localStorage.setItem("isLoggedIn", "true");
+      localStorage.setItem("loggedInEmail", result.user.email);
+      localStorage.setItem("firstName", result.user.firstName);
+      localStorage.setItem("lastName", result.user.lastName);
+      navigate("/");
+    } catch {
+      setErrors([
+        "Unable to reach the server. Start backend on port 3000 and try again.",
+      ]);
+    }
   };
 
   return (

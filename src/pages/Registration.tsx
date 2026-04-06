@@ -7,6 +7,12 @@ import { Link, useNavigate } from "react-router-dom";
  * Captures basic identity fields and validates password requirements.
  */
 function Registration() {
+  type AuthUser = {
+    firstName: string;
+    lastName: string;
+    email: string;
+  };
+
   const navigate = useNavigate();
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
@@ -16,9 +22,38 @@ function Registration() {
   const [errors, setErrors] = useState<string[]>([]);
 
   /**
+   * Posts to backend auth API.
+   * Tries Vite proxy first, then localhost backend fallback for local dev.
+   */
+  const postAuth = async (
+    path: "register",
+    payload: {
+      firstName: string;
+      lastName: string;
+      email: string;
+      password: string;
+      confirmPassword: string;
+    },
+  ) => {
+    try {
+      return await fetch(`/api/auth/${path}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+    } catch {
+      return fetch(`http://localhost:3000/api/auth/${path}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+    }
+  };
+
+  /**
    * Validates registration fields and persists temporary auth/profile state.
    */
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const nextErrors: string[] = [];
 
@@ -64,12 +99,38 @@ function Registration() {
     }
 
     setErrors([]);
-    // Temporary client-side auth marker until backend auth is connected.
-    localStorage.setItem("isLoggedIn", "true");
-    localStorage.setItem("loggedInEmail", email.toLowerCase());
-    localStorage.setItem("firstName", firstName.trim());
-    localStorage.setItem("lastName", lastName.trim());
-    navigate("/");
+    try {
+      const response = await postAuth("register", {
+        firstName: firstName.trim(),
+        lastName: lastName.trim(),
+        email: email.toLowerCase().trim(),
+        password,
+        confirmPassword,
+      });
+
+      const result = (await response.json()) as
+        | { user: AuthUser }
+        | { error: string };
+
+      if (!response.ok || !("user" in result)) {
+        setErrors([
+          "error" in result
+            ? result.error
+            : "Unable to create account right now. Please try again.",
+        ]);
+        return;
+      }
+
+      localStorage.setItem("isLoggedIn", "true");
+      localStorage.setItem("loggedInEmail", result.user.email);
+      localStorage.setItem("firstName", result.user.firstName);
+      localStorage.setItem("lastName", result.user.lastName);
+      navigate("/");
+    } catch {
+      setErrors([
+        "Unable to reach the server. Start backend on port 3000 and try again.",
+      ]);
+    }
   };
 
   return (
