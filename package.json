@@ -7,7 +7,9 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "server": "cd server && npx ts-node index.ts",
+    "fullstack": "concurrently \"npm run dev\" \"npm run server\""
   },
   "dependencies": {
     "@prisma/adapter-mariadb": "^7.5.0",

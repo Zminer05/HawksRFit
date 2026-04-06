@@ -188,7 +188,6 @@ app.post("/api/auth/login", async (req, res) => {
     },
   });
 });
-
 /**
  * Serve uploaded images publicly
  */

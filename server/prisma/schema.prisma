@@ -10,24 +10,17 @@ datasource db {
 }
 
 model User {
-  id Int @id @default(autoincrement())
-  email String @unique
-
-  // Legacy/optional display name (older flows used this).
-  name String?
-
-  firstName String
-  lastName String
+  id           Int       @id @default(autoincrement())
+  email        String    @unique
+  name         String?
+  firstName    String
+  lastName     String
   passwordHash String
-  role Role @default(USER)
-
-  workouts Workout[]
-  prs pR[]
-
-  // Stored as `/uploads/<filename>`; nullable until user uploads one.
+  role         Role      @default(USER)
+  workouts     Workout[]
+  prs          pR[]
   profileImage String?
 }
-
 model Workout {
   id Int @id @default(autoincrement())
   name String
