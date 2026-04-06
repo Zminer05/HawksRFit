@@ -1,26 +1,13 @@
-/*
-  Warnings:
+-- Add auth columns without dropping existing User rows (SQLite).
+-- Existing users get placeholder values; they should re-register or reset password in a real flow.
 
-  - You are about to drop the column `name` on the `User` table. All the data in the column will be lost.
-  - Added the required column `firstName` to the `User` table without a default value. This is not possible if the table is not empty.
-  - Added the required column `lastName` to the `User` table without a default value. This is not possible if the table is not empty.
-  - Added the required column `passwordHash` to the `User` table without a default value. This is not possible if the table is not empty.
+ALTER TABLE "User" ADD COLUMN "firstName" TEXT NOT NULL DEFAULT 'User';
+ALTER TABLE "User" ADD COLUMN "lastName" TEXT NOT NULL DEFAULT 'User';
+ALTER TABLE "User" ADD COLUMN "passwordHash" TEXT NOT NULL DEFAULT '';
 
-*/
--- RedefineTables
-PRAGMA defer_foreign_keys=ON;
-PRAGMA foreign_keys=OFF;
-CREATE TABLE "new_User" (
-    "id" INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
-    "email" TEXT NOT NULL,
-    "firstName" TEXT NOT NULL,
-    "lastName" TEXT NOT NULL,
-    "passwordHash" TEXT NOT NULL,
-    "role" TEXT NOT NULL DEFAULT 'USER'
-);
-INSERT INTO "new_User" ("email", "id", "role") SELECT "email", "id", "role" FROM "User";
-DROP TABLE "User";
-ALTER TABLE "new_User" RENAME TO "User";
-CREATE UNIQUE INDEX "User_email_key" ON "User"("email");
-PRAGMA foreign_keys=ON;
-PRAGMA defer_foreign_keys=OFF;
+-- Prefer display name when present (single-field legacy `name`).
+UPDATE "User"
+SET
+  "firstName" = COALESCE(NULLIF(TRIM("name"), ''), "firstName"),
+  "lastName" = "lastName"
+WHERE "name" IS NOT NULL AND TRIM("name") != '';

@@ -21,7 +21,9 @@ export default function ProfilePRPage() {
     <main className="app-shell">
       <div className="app-container uncw-card p-8">
         <h2 className="app-title">Personal Records</h2>
-        <p className="app-subtitle">Update and review your current PR values.</p>
+        <p className="app-subtitle">
+          Update and review your current PR values.
+        </p>
         <div className="mt-6">
           <PRSection exercises={exercises} />
         </div>

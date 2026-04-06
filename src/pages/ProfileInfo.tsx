@@ -10,7 +10,9 @@ export default function ProfileInfoPage() {
   const [firstName, setFirstName] = useState(
     localStorage.getItem("firstName") ?? "",
   );
-  const [lastName, setLastName] = useState(localStorage.getItem("lastName") ?? "");
+  const [lastName, setLastName] = useState(
+    localStorage.getItem("lastName") ?? "",
+  );
   const [message, setMessage] = useState("");
 
   useEffect(() => {
@@ -39,7 +41,10 @@ export default function ProfileInfoPage() {
         {/* Editable profile identity fields. */}
         <form onSubmit={handleSave} className="mt-6 max-w-xl space-y-4">
           <div>
-            <label htmlFor="firstName" className="block text-sm font-medium text-[#003057]">
+            <label
+              htmlFor="firstName"
+              className="block text-sm font-medium text-[#003057]"
+            >
               First name
             </label>
             <input
@@ -53,7 +58,10 @@ export default function ProfileInfoPage() {
           </div>
 
           <div>
-            <label htmlFor="lastName" className="block text-sm font-medium text-[#003057]">
+            <label
+              htmlFor="lastName"
+              className="block text-sm font-medium text-[#003057]"
+            >
               Last name
             </label>
             <input

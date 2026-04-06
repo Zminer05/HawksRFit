@@ -22,7 +22,10 @@ function Login() {
    * Posts to backend auth API.
    * Tries Vite proxy first, then localhost backend fallback for local dev.
    */
-  const postAuth = async (path: "login", payload: { email: string; password: string }) => {
+  const postAuth = async (
+    path: "login",
+    payload: { email: string; password: string },
+  ) => {
     try {
       return await fetch(`/api/auth/${path}`, {
         method: "POST",
