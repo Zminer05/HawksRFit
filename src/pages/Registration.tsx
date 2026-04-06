@@ -8,6 +8,7 @@ import { Link, useNavigate } from "react-router-dom";
  */
 function Registration() {
   type AuthUser = {
+    id: number;
     firstName: string;
     lastName: string;
     email: string;
@@ -122,6 +123,7 @@ function Registration() {
       }
 
       localStorage.setItem("isLoggedIn", "true");
+      localStorage.setItem("userId", String(result.user.id));
       localStorage.setItem("loggedInEmail", result.user.email);
       localStorage.setItem("firstName", result.user.firstName);
       localStorage.setItem("lastName", result.user.lastName);

@@ -11,11 +11,18 @@ export default function ProfilePRPage() {
   // Keep this source list in sync with PR options shown in PRSection.
   const exercises = ["Bench Press", "Squat", "Deadlift", "Overhead Press"];
 
+  const isLoggedIn = localStorage.getItem("isLoggedIn") === "true";
+  const rawUserId = localStorage.getItem("userId");
+  const parsedId = rawUserId ? Number.parseInt(rawUserId, 10) : Number.NaN;
+  const userId = isLoggedIn && Number.isFinite(parsedId) ? parsedId : null;
+
   useEffect(() => {
-    // Guard this page for logged-in users only.
-    const isLoggedIn = localStorage.getItem("isLoggedIn") === "true";
-    if (!isLoggedIn) navigate("/login");
-  }, [navigate]);
+    if (userId === null) navigate("/login");
+  }, [navigate, userId]);
+
+  if (userId === null) {
+    return null;
+  }
 
   return (
     <main className="app-shell">
@@ -25,7 +32,7 @@ export default function ProfilePRPage() {
           Update and review your current PR values.
         </p>
         <div className="mt-6">
-          <PRSection exercises={exercises} />
+          <PRSection exercises={exercises} userId={userId} />
         </div>
       </div>
     </main>

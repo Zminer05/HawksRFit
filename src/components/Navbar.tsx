@@ -40,6 +40,7 @@ function Navbar() {
     if (!shouldLogout) return;
 
     localStorage.removeItem("isLoggedIn");
+    localStorage.removeItem("userId");
     localStorage.removeItem("loggedInEmail");
     localStorage.removeItem("firstName");
     localStorage.removeItem("lastName");
