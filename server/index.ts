@@ -57,10 +57,6 @@ app.post("/users", async (req, res) => {
   res.json(user); // return created user
 });
 
-app.listen(port, () => {
-  console.log(`Server running on http://localhost:${port}`); // server start message
-});
-
 // POST PR
 app.post("/api/pr", async (req, res) => {
   const { exercise, value } = req.body;
@@ -73,4 +69,85 @@ app.post("/api/pr", async (req, res) => {
   });
 
   res.json(pr);
+});
+
+// POST create a new workout with exercises
+// Temporary demo user creation so workouts can be saved
+// before full authentication/user selection is implemented.
+app.post("/api/workouts", async (req, res) => {
+  try {
+    const { name, exercises } = req.body;
+
+    if (!name || !Array.isArray(exercises) || exercises.length === 0) {
+      res.status(400).json({ error: "Missing required workout data." });
+      return;
+    }
+
+    // Find or create a default test user for development/demo purposes
+    let testUser = await prisma.user.findUnique({
+      where: { email: "demo.user@hawksrfit.com" },
+    });
+
+    if (!testUser) {
+      testUser = await prisma.user.create({
+        data: {
+          email: "demo.user@hawksrfit.com",
+          name: "Demo User",
+        },
+      });
+    }
+
+    const workout = await prisma.workout.create({
+      data: {
+        name,
+        userId: testUser.id,
+        exercises: {
+          create: exercises.map((exercise: {
+            muscleGroup: string;
+            exerciseName: string;
+            equipment: string;
+            sets: string;
+            reps: string;
+          }) => ({
+            muscleGroup: exercise.muscleGroup,
+            exerciseName: exercise.exerciseName,
+            equipment: exercise.equipment,
+            sets: exercise.sets,
+            reps: exercise.reps,
+          })),
+        },
+      },
+      include: {
+        exercises: true,
+      },
+    });
+
+    res.status(201).json(workout);
+  } catch (error) {
+    console.error("Error saving workout:", error);
+    res.status(500).json({ error: "Failed to save workout." });
+  }
+});
+
+// GET all workouts with exercises
+app.get("/api/workouts", async (req, res) => {
+  try {
+    const workouts = await prisma.workout.findMany({
+      include: {
+        exercises: true,
+      },
+      orderBy: {
+        createdAt: "desc",
+      },
+    });
+
+    res.json(workouts);
+  } catch (error) {
+    console.error("Error fetching workouts:", error);
+    res.status(500).json({ error: "Failed to fetch workouts" });
+  }
+});
+
+app.listen(port, () => {
+  console.log(`Server running on http://localhost:${port}`); // server start message
 });

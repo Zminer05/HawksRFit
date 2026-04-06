@@ -37,7 +37,7 @@ function Navbar() {
               className={`${isActive("/equipment")} hover:text-[#FFD166]`}
               title="Browse gym equipment"
             >
-              Equipment
+              Workouts
             </Link>
           </li>
           <li>

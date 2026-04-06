@@ -60,6 +60,12 @@ export type SelectedExercise = {
  *
  * - clearWorkout(): void
  *   Clears all exercises and resets the workout name
+ *
+ * - saveWorkout(): Promise<void>
+ *   Sends the current workout to the backend for saving
+ *
+ * - isSaving: boolean
+ *   Indicates whether the workout is currently being saved
  */
 export type WorkoutContextType = {
   exercises: SelectedExercise[];
@@ -68,6 +74,8 @@ export type WorkoutContextType = {
   workoutName: string;
   setWorkoutName: (name: string) => void;
   clearWorkout: () => void;
+  saveWorkout: () => Promise<void>;
+  isSaving: boolean;
 };
 
 /**
