@@ -1,6 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 
+/**
+ * Top-level app navigation with auth-aware right-side actions.
+ * Shows a profile dropdown when logged in and a Login link when logged out.
+ */
 function Navbar() {
   const navigate = useNavigate();
   const location = useLocation();
@@ -25,6 +29,9 @@ function Navbar() {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
+  /**
+   * Clears temporary local auth state after user confirmation.
+   */
   const handleLogout = () => {
     const shouldLogout = window.confirm("Are you sure you want to log out?");
     if (!shouldLogout) return;

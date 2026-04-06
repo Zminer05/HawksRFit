@@ -1,6 +1,10 @@
 import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 
+/**
+ * Profile landing page.
+ * Displays signed-in identity details and directs users to profile subpages.
+ */
 export default function ProfilePage() {
   const navigate = useNavigate();
   const email = localStorage.getItem("loggedInEmail") ?? "";

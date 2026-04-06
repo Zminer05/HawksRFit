@@ -33,6 +33,10 @@ const FRIEND_ROWS: FriendRow[] = [
   },
 ];
 
+/**
+ * Friends list page.
+ * Shows placeholder friend relationships until backend friends APIs are wired.
+ */
 export default function ProfileFriendsPage() {
   const navigate = useNavigate();
 

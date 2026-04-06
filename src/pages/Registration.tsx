@@ -2,6 +2,10 @@ import { useState } from "react";
 import type { FormEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
 
+/**
+ * Account creation screen for temporary local auth flow.
+ * Captures basic identity fields and validates password requirements.
+ */
 function Registration() {
   const navigate = useNavigate();
   const [firstName, setFirstName] = useState("");
@@ -11,6 +15,9 @@ function Registration() {
   const [confirmPassword, setConfirmPassword] = useState("");
   const [errors, setErrors] = useState<string[]>([]);
 
+  /**
+   * Validates registration fields and persists temporary auth/profile state.
+   */
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const nextErrors: string[] = [];

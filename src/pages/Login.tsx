@@ -2,12 +2,19 @@ import { useState } from "react";
 import type { FormEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
 
+/**
+ * Login screen for temporary local auth flow.
+ * Validates UNCW email + password rules before marking user as logged in.
+ */
 function Login() {
   const navigate = useNavigate();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [errors, setErrors] = useState<string[]>([]);
 
+  /**
+   * Validates form input and stores temporary auth state for the session.
+   */
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const nextErrors: string[] = [];

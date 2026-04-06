@@ -25,6 +25,10 @@ import TricepsWorkoutPage from "./pages/TricepsWorkoutPage";
 import ForearmsWorkoutPage from "./pages/ForearmsWorkoutPage";
 import HamstringsWorkoutPage from "./pages/HamstringsWorkoutPage";
 
+/**
+ * Root application router.
+ * Registers top-level navigation routes and workout sub-routes.
+ */
 function App() {
   return (
     <Router>

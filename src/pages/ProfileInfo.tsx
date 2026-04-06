@@ -1,6 +1,10 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
+/**
+ * Profile info editor.
+ * Lets a logged-in user update first/last name values stored locally.
+ */
 export default function ProfileInfoPage() {
   const navigate = useNavigate();
   const [firstName, setFirstName] = useState(
@@ -15,6 +19,9 @@ export default function ProfileInfoPage() {
     if (!isLoggedIn) navigate("/login");
   }, [navigate]);
 
+  /**
+   * Saves the edited profile name fields to local storage.
+   */
   const handleSave = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     // Persist profile edits locally until backend profile API is wired.

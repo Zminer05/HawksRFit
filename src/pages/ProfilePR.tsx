@@ -2,6 +2,10 @@ import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import PRSection from "../components/PRSection";
 
+/**
+ * Personal records page.
+ * Hosts the PR entry/review component for a logged-in user.
+ */
 export default function ProfilePRPage() {
   const navigate = useNavigate();
   // Keep this source list in sync with PR options shown in PRSection.
