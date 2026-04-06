@@ -1,55 +1,62 @@
-// Prisma client generator (used to interact with DB in your app)
+// Generates Prisma client for DB interaction
 generator client {
   provider = "prisma-client-js"
 }
 
-// Database connection (SQLite using env variable)
+// SQLite database connection
 datasource db {
   provider = "sqlite"
-  url = env("DATABASE_URL")
+  url      = env("DATABASE_URL")
 }
 
-// User table
 model User {
-  id           Int       @id @default(autoincrement()) // primary key
-  email        String    @unique                       // unique email
-  firstName    String                                    // required first name
-  lastName     String                                    // required last name
-  passwordHash String                                    // bcrypt hash only (never plaintext password)
-  role         Role      @default(USER)                 // enum with default USER
-  workouts     Workout[]                                // one-to-many relation (User -> Workouts)
+  id Int @id @default(autoincrement())
+  email String @unique
+
+  // Legacy/optional display name (older flows used this).
+  name String?
+
+  firstName String
+  lastName String
+  passwordHash String
+  role Role @default(USER)
+
+  workouts Workout[]
+  prs pR[]
+
+  // Stored as `/uploads/<filename>`; nullable until user uploads one.
+  profileImage String?
 }
 
-// Workout table
 model Workout {
-  id          Int               @id @default(autoincrement())
-  name        String
+  id Int @id @default(autoincrement())
+  name String
   muscleGroup String
-  userId      Int
-  user        User              @relation(fields: [userId], references: [id])
-  exercises   WorkoutExercise[]
-  createdAt   DateTime          @default(now())
+  userId Int
+  user User @relation(fields: [userId], references: [id])
+  exercises WorkoutExercise[]
+  createdAt DateTime @default(now())
 }
 
-// Specific Workout Table
 model WorkoutExercise {
-  id           Int      @id @default(autoincrement())
-  workoutId    Int
-  workout      Workout  @relation(fields: [workoutId], references: [id], onDelete: Cascade)
+  id Int @id @default(autoincrement())
+  workoutId Int
+  workout Workout @relation(fields: [workoutId], references: [id], onDelete: Cascade)
   exerciseName String
-  equipment    String
-  sets         String
-  reps         String
+  equipment String
+  sets String
+  reps String
 }
 
-// Role enum for user permissions
+model pR {
+  id Int @id @default(autoincrement())
+  exercise String
+  value Float
+  userId Int
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
 enum Role {
   USER
   ADMIN
-}
-
-model PR {
-  id       Int    @id @default(autoincrement())
-  exercise String
-  value    Float
 }

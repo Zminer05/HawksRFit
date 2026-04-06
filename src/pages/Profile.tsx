@@ -26,8 +26,8 @@ export default function ProfilePage() {
         {/* Profile landing copy; detailed actions live in navbar dropdown. */}
         <h2 className="app-title">Profile</h2>
         <p className="app-subtitle">
-          Use the profile menu icon in the navbar to edit your information,
-          view friends, and manage personal records.
+          Use the profile menu icon in the navbar to edit your information, view
+          friends, and manage personal records.
         </p>
         <p className="mt-2 text-sm font-medium text-[#0A4A6B]">
           {fullName ? `Welcome, ${fullName}.` : "Welcome."}
@@ -39,3 +39,4 @@ export default function ProfilePage() {
     </main>
   );
 }
+
