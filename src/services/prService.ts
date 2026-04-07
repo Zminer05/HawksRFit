@@ -51,6 +51,9 @@ export interface PRRecord {
   userId: number;
 }
 
+const apiBaseUrl =
+  (import.meta.env.VITE_API_BASE_URL as string | undefined) ?? "";
+const prUrl = apiBaseUrl ? `${apiBaseUrl}/api/pr` : "/api/pr";
 /**
  * savePR
  * ------
@@ -68,7 +71,7 @@ export interface PRRecord {
  * - Throws an error if the save request fails
  */
 export async function savePR(payload: PRPayload) {
-  const response = await fetch("/api/pr", {
+  const response = await fetch(prUrl, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -100,7 +103,7 @@ export async function savePR(payload: PRPayload) {
  * - Throws an error if the fetch request fails
  */
 export async function getPRs(userId: number) {
-  const response = await fetch(`/api/pr?userId=${userId}`);
+  const response = await fetch(`${prUrl}?userId=${userId}`);
 
   if (!response.ok) {
     throw new Error("Failed to fetch PRs");

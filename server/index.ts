@@ -13,7 +13,11 @@
  * - Multer for file uploads
  */
 
-import express from "express";
+import express, {
+  type NextFunction,
+  type Request,
+  type Response,
+} from "express";
 import cors from "cors";
 import "dotenv/config";
 import bcrypt from "bcrypt";
@@ -39,6 +43,15 @@ export const prisma = new PrismaClient();
  */
 const app = express();
 const port = Number(process.env.PORT ?? 3000);
+
+// `type` imports are erased at compile time and are only used for TypeScript checking.
+type RequestWithFile = Request & {
+  file?: Express.Multer.File;
+};
+
+// These aliases make Multer's callback signatures explicit so strict TS does not infer `any`.
+type DestinationCallback = (error: Error | null, destination: string) => void;
+type FilenameCallback = (error: Error | null, filename: string) => void;
 
 /**
  * Middleware
@@ -207,10 +220,18 @@ if (!fs.existsSync(uploadDir)) {
  * - Renames files to avoid conflicts
  */
 const storage = multer.diskStorage({
-  destination: (_req, _file, cb) => {
+  destination: (
+    _req: Request,
+    _file: Express.Multer.File,
+    cb: DestinationCallback,
+  ) => {
     cb(null, uploadDir);
   },
-  filename: (_req, file, cb) => {
+  filename: (
+    _req: Request,
+    file: Express.Multer.File,
+    cb: FilenameCallback,
+  ) => {
     const uniqueName = `${Date.now()}-${file.originalname.replace(/\s+/g, "-")}`;
     cb(null, uniqueName);
   },
@@ -221,7 +242,7 @@ const upload = multer({ storage });
 /**
  * Request logger (for debugging)
  */
-app.use((req, _res, next) => {
+app.use((req: Request, _res: Response, next: NextFunction) => {
   console.log(`Request: ${req.method} ${req.url}`);
   next();
 });
@@ -288,15 +309,16 @@ app.post("/api/pr", async (req, res) => {
 app.post(
   "/api/users/:id/profile-image",
   upload.single("profileImage"),
-  async (req, res) => {
+  async (req: Request, res: Response) => {
     const userId = Number(req.params.id);
+    const requestWithFile = req as RequestWithFile;
 
-    if (!req.file) {
+    if (!requestWithFile.file) {
       return res.status(400).json({ error: "No file uploaded" });
     }
 
     try {
-      const imagePath = `/uploads/${req.file.filename}`;
+      const imagePath = `/uploads/${requestWithFile.file.filename}`;
 
       const updatedUser = await prisma.user.update({
         where: { id: userId },

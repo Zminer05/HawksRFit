@@ -3,17 +3,21 @@ import FacilityCard from "../components/FacilityCard.tsx";
 import type { Facility } from "../models/facility.model.ts";
 import { getFacilityCounts } from "../services/facility.service.ts";
 
+// Refresh live facility counts every 5 minutes after the initial page load.
+const FACILITY_REFRESH_INTERVAL_MS = 5 * 60 * 1000;
+
 function Home() {
   const [data, setData] = useState<Facility[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
   useEffect(() => {
-    // Load live count data once when the page mounts.
+    // Load data immediately when the page mounts so the user sees current counts right away.
     const fetchData = async () => {
       try {
         const facilities = await getFacilityCounts();
         setData(facilities);
+        setError("");
       } catch (err) {
         console.error("Error fetching data:", err);
         setError("Unable to load live rec center data.");
@@ -23,6 +27,16 @@ function Home() {
     };
 
     fetchData();
+    // Keep the live counts reasonably fresh without hammering the API.
+    const intervalId = window.setInterval(
+      fetchData,
+      FACILITY_REFRESH_INTERVAL_MS,
+    );
+
+    // Stop polling when the page unmounts so we do not leave timers running.
+    return () => {
+      window.clearInterval(intervalId);
+    };
   }, []);
 
   if (loading) return <p className="p-4">Loading gym data...</p>;
