@@ -1,15 +1,13 @@
-// Server index.ts file after removing duplicates
+// Updated server/index.ts
 
-// Other imports and middleware
+// ... other parts of your code ...
 
-// Correct implementation of POST /api/pr
-app.post('/api/pr', (req, res) => {
-    // Implementation of handler
+// Keep the correct POST /api/pr handler implementation here
+// ... code for the correct handler ...
+
+// Ensure only the correct app.listen() call remains
+app.listen(port, () => {
+  console.log(`Server is running on port ${port}`);
 });
 
-// Other routes and middleware
-
-// Correct app.listen() implementation
-app.listen(PORT, () => {
-    console.log(`Server is running on port ${PORT}`);
-});
+// ... rest of your code ...
