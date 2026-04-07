@@ -15,11 +15,7 @@ function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement | null>(null);
 
-  /* Active route: yellow accent on navy bar; inactive links stay light for contrast. */
-  const isActive = (path: string) =>
-    location.pathname === path
-      ? "font-semibold text-[#FFD166]"
-      : "text-slate-100/90";
+  const isActive = (path: string) => location.pathname === path;
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -53,53 +49,53 @@ function Navbar() {
 
   return (
     <nav
-      className="w-full border-b border-[#0A4A6B] bg-[#003057] px-4 py-3 shadow-sm"
+      className="w-full border-b border-[#0A4A6B] bg-[#003057] shadow-sm"
       aria-label="Main navigation"
     >
-      <div className="flex w-full items-center">
+      <div className="flex h-20 w-full items-stretch gap-4">
         <Link
           to="/"
-          className="text-lg font-semibold text-[#FFD166] hover:text-[#FFE08C]"
+          className="uncw-skew-nav-link uncw-skew-nav-link-brand uncw-nav-endcap-left self-center"
           title="Go to HawksRFit home"
         >
-          HawksRFit
+          <span className="uncw-nav-endcap-label">HawksRFit</span>
         </Link>
         {/* Center navigation links for primary app areas. */}
-        <ul className="mx-auto flex gap-5 text-sm">
+        <ul className="mx-auto flex h-full flex-wrap items-stretch justify-center text-sm">
           <li>
             <Link
               to="/"
-              className={`${isActive("/")} hover:text-[#FFD166]`}
+              className={`uncw-skew-nav-link uncw-skew-nav-link-home ${isActive("/") ? "uncw-skew-nav-link-active" : ""}`}
               title="Go to Home page"
             >
-              Home
+              <span className="uncw-skew-nav-link-label">Home</span>
             </Link>
           </li>
           <li>
             <Link
               to="/leaderboards"
-              className={`${isActive("/leaderboards")} hover:text-[#FFD166]`}
+              className={`uncw-skew-nav-link ${isActive("/leaderboards") ? "uncw-skew-nav-link-active" : ""}`}
               title="View leaderboards"
             >
-              Leaderboards
+              <span className="uncw-skew-nav-link-label">Leaderboards</span>
             </Link>
           </li>
           <li>
             <Link
               to="/workout-split"
-              className={`${isActive("/workout-split")} hover:text-[#FFD166]`}
+              className={`uncw-skew-nav-link ${isActive("/workout-split") ? "uncw-skew-nav-link-active" : ""}`}
               title="See workout split"
             >
-              Workout Split
+              <span className="uncw-skew-nav-link-label">Workout Split</span>
             </Link>
           </li>
           <li>
             <Link
               to="/rec-updates"
-              className={`${isActive("/rec-updates")} hover:text-[#FFD166]`}
+              className={`uncw-skew-nav-link ${isActive("/rec-updates") ? "uncw-skew-nav-link-active" : ""}`}
               title="View Rec Center updates"
             >
-              Rec Updates
+              <span className="uncw-skew-nav-link-label">Rec Updates</span>
             </Link>
           </li>
         </ul>
@@ -188,10 +184,10 @@ function Navbar() {
         {!isLoggedIn && (
           <Link
             to="/login"
-            className={`${isActive("/login")} text-sm hover:text-[#FFD166]`}
+            className={`uncw-skew-nav-link uncw-skew-nav-link-login uncw-nav-endcap-right self-center ${isActive("/login") ? "uncw-skew-nav-link-active" : ""}`}
             title="Log in to HawksRFit"
           >
-            Login
+            <span className="uncw-nav-endcap-label">Login</span>
           </Link>
         )}
       </div>

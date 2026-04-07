@@ -88,4 +88,141 @@
   .uncw-link:hover {
     color: color-mix(in srgb, var(--uncw-teal) 80%, black);
   }
+
+  .uncw-footer {
+    @apply border-t px-4 py-6;
+    border-color: color-mix(in srgb, var(--uncw-teal) 28%, white);
+    background:
+      linear-gradient(
+        180deg,
+        color-mix(in srgb, var(--uncw-navy) 92%, white) 0%,
+        color-mix(in srgb, var(--uncw-navy) 84%, black) 100%
+      );
+  }
+
+  .uncw-footer-inner {
+    @apply flex flex-col gap-4 md:flex-row md:items-center;
+  }
+
+  /* Footer text stays grouped while the GitHub link is pushed to the outer edge. */
+  .uncw-footer-copy-block {
+    @apply flex flex-col gap-1;
+  }
+
+  .uncw-footer-brand {
+    @apply text-base font-semibold;
+    color: var(--uncw-yellow);
+  }
+
+  .uncw-footer-copy,
+  .uncw-footer-meta {
+    @apply text-sm;
+    color: rgb(226 232 240 / 0.9);
+  }
+
+  .uncw-footer-icon-link {
+    @apply inline-flex h-11 w-11 items-center justify-center rounded-full border transition md:ml-auto;
+    color: rgb(226 232 240 / 0.92);
+    border-color: color-mix(in srgb, var(--uncw-teal) 32%, white);
+    background-color: color-mix(in srgb, var(--uncw-navy) 68%, white);
+  }
+
+  .uncw-footer-icon-link:hover {
+    color: var(--uncw-yellow);
+    border-color: color-mix(in srgb, var(--uncw-yellow) 48%, white);
+    background-color: color-mix(in srgb, var(--uncw-navy) 52%, black);
+  }
+
+  .uncw-skew-nav-link {
+    @apply relative inline-flex h-full min-h-full min-w-[9.5rem] items-center justify-center overflow-hidden px-6 py-3 text-sm font-semibold transition-all duration-200 ease-out;
+    margin-left: -0.7rem;
+    color: color-mix(in srgb, white 90%, var(--uncw-navy));
+    background: linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--uncw-teal) 88%, white) 0%,
+      color-mix(in srgb, var(--uncw-teal) 72%, var(--uncw-navy)) 100%
+    );
+    transform: skewX(24deg);
+    box-shadow:
+      inset 0 0 0 1px color-mix(in srgb, var(--uncw-teal) 35%, white),
+      0 10px 18px -16px color-mix(in srgb, var(--uncw-navy) 75%, black);
+  }
+
+  .uncw-skew-nav-link:first-child {
+    margin-left: 0;
+  }
+
+  .uncw-skew-nav-link-brand {
+    min-width: 12rem;
+    color: var(--uncw-yellow);
+    margin-left: 0;
+  }
+
+  .uncw-skew-nav-link-home {
+    margin-left: 0;
+  }
+
+  .uncw-skew-nav-link-login {
+    min-width: 8rem;
+    color: color-mix(in srgb, white 92%, var(--uncw-navy));
+  }
+
+  .uncw-nav-endcap-left {
+    margin-left: 0;
+    transform: none;
+    clip-path: polygon(0 0, 100% 0, calc(100% - 1.1rem) 100%, 0 100%);
+  }
+
+  .uncw-nav-endcap-left:hover {
+    transform: scale(1.08);
+  }
+
+  .uncw-nav-endcap-right {
+    transform: none;
+    clip-path: polygon(1.1rem 0, 100% 0, 100% 100%, 0 100%);
+  }
+
+  .uncw-nav-endcap-right:hover {
+    transform: scale(1.08);
+  }
+
+  .uncw-nav-endcap-label {
+    display: inline-block;
+    transform: none;
+  }
+
+  .uncw-skew-nav-link:hover {
+    z-index: 2;
+    transform: skewX(24deg) scale(1.08);
+    color: var(--uncw-navy);
+    background: linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--uncw-yellow) 95%, white) 0%,
+      color-mix(in srgb, var(--uncw-yellow) 82%, var(--uncw-teal)) 100%
+    );
+    box-shadow:
+      inset 0 0 0 1px color-mix(in srgb, var(--uncw-yellow) 55%, white),
+      0 14px 24px -18px color-mix(in srgb, var(--uncw-navy) 72%, black);
+  }
+
+  .uncw-nav-endcap-left:hover,
+  .uncw-nav-endcap-right:hover {
+    transform: scale(1.08);
+  }
+
+  .uncw-skew-nav-link-active {
+    color: var(--uncw-yellow);
+    box-shadow:
+      inset 0 0 0 1px color-mix(in srgb, var(--uncw-yellow) 55%, white),
+      0 10px 18px -16px color-mix(in srgb, var(--uncw-navy) 75%, black);
+  }
+
+  .uncw-skew-nav-link-active:hover {
+    color: var(--uncw-navy);
+  }
+
+  .uncw-skew-nav-link-label {
+    display: inline-block;
+    transform: skewX(-24deg);
+  }
 }

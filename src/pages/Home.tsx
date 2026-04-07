@@ -6,6 +6,10 @@ import { getFacilityCounts } from "../services/facility.service.ts";
 // Refresh live facility counts every 5 minutes after the initial page load.
 const FACILITY_REFRESH_INTERVAL_MS = 5 * 60 * 1000;
 
+/**
+ * Home page showing live recreation center busyness data.
+ * Loads facility counts on first render and refreshes them on a timed interval.
+ */
 function Home() {
   const [data, setData] = useState<Facility[]>([]);
   const [loading, setLoading] = useState(true);
