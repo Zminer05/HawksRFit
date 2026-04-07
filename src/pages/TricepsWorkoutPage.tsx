@@ -1,6 +1,35 @@
+/**
+ * TricepsWorkoutPage Component
+ * -------------------------
+ * Displays a list of tricep exercises that users can configure and add
+ * to their current workout.
+ *
+ * Responsibilities:
+ * - Shows available tricep exercises
+ * - Collects sets and reps for each exercise
+ * - Adds selected exercises to the shared workout context
+ * - Allows navigation back to the workout selection page
+ *
+ * This component currently uses a static exercise list until a database
+ * source is integrated.
+ */
 import React, { useState } from "react";
+import { useWorkout } from "../context/useWorkout";
+import { useNavigate } from "react-router-dom";
 
-// Type defiinition for an exercise
+/**
+ * Exercise
+ * --------
+ * Represents a selectable exercise shown on this page.
+ *
+ * Properties:
+ * - id: number
+ *   Unique identifier for the exercise
+ * - name: string
+ *   Display name of the exercise
+ * - equipment: string
+ *   Equipment required for the exercise
+ */
 type Exercise = {
   id: number;
   name: string;
@@ -8,7 +37,19 @@ type Exercise = {
 };
 
 const TricepsWorkoutPage: React.FC = () => {
-  // Static list of tricep exercises (temporary until database is added)
+  /**
+   * Navigation function for routing between pages.
+   */
+  const navigate = useNavigate();
+
+  /**
+   * Shared workout action used to add exercises to the current workout.
+   */
+  const { addExercise } = useWorkout();
+
+  /**
+   * Static list of available tricep exercises.
+   */
   const exercises: Exercise[] = [
     { id: 1, name: "Tricep Pushdown", equipment: "Cable Machine" },
     { id: 2, name: "Overhead Tricep Extension", equipment: "Dumbbell" },
@@ -19,12 +60,35 @@ const TricepsWorkoutPage: React.FC = () => {
     { id: 7, name: "Machine Tricep Extension", equipment: "Machine" },
   ];
 
-  // Stores user input for sets and reps, keyed by exercise id
+  /**
+   * State: formData
+   * ---------------
+   * Stores sets and reps entered by the user for each exercise,
+   * keyed by exercise id.
+   */
   const [formData, setFormData] = useState<
     Record<number, { sets: string; reps: string }>
   >({});
 
-  // Updates sets or reps for a specific exercise
+  /**
+   * handleChange
+   * ------------
+   * Updates the sets or reps value for a specific exercise.
+   *
+   * Parameters:
+   * - id: number
+   *   The unique identifier of the exercise being updated
+   * - field: "sets" | "reps"
+   *   Indicates which field should be updated
+   * - value: string
+   *   The new input value entered by the user
+   *
+   * Returns:
+   * - void
+   *
+   * Exceptions:
+   * - None
+   */
   const handleChange = (id: number, field: "sets" | "reps", value: string) => {
     setFormData((prev) => ({
       ...prev,
@@ -35,19 +99,61 @@ const TricepsWorkoutPage: React.FC = () => {
     }));
   };
 
-  // Handles adding an exercise to the workout (currently logs to console)
-  const addExercise = (exercise: Exercise) => {
+  /**
+   * handleAddExercise
+   * -----------------
+   * Adds a selected back exercise to the current workout using the
+   * sets and reps entered by the user.
+   *
+   * Behavior:
+   * - Retrieves saved input for the selected exercise
+   * - Validates that both sets and reps are present
+   * - Adds the exercise to the shared workout context
+   * - Clears the input fields for that exercise after adding
+   *
+   * Parameters:
+   * - exercise: Exercise
+   *   The exercise to add to the workout
+   *
+   * Returns:
+   * - void
+   *
+   * Exceptions:
+   * - None directly thrown
+   * - Displays an alert if sets or reps are missing
+   */
+  const handleAddExercise = (exercise: Exercise) => {
     const data = formData[exercise.id] || { sets: "", reps: "" };
 
-    console.log("Added:", {
-      ...exercise,
+    if (!data.sets || !data.reps) {
+      alert("Please enter sets and reps first.");
+      return;
+    }
+
+    addExercise({
+      muscleGroup: "Triceps",
+      exerciseName: exercise.name,
+      equipment: exercise.equipment,
       sets: data.sets,
       reps: data.reps,
     });
+
+    //Clears input after adding an exercise
+    setFormData((prev) => ({
+      ...prev,
+      [exercise.id]: { sets: "", reps: "" },
+    }));
   };
 
   return (
     <div className="min-h-screen bg-white px-10 py-10">
+      <button
+        onClick={() => navigate("/workout-creation")}
+        className="mb-6 bg-gray-200 text-gray-700 px-4 py-2 rounded hover:bg-gray-300 transition"
+      >
+        Back to Workout Selection
+      </button>
+
       <h1 className="text-3xl font-bold text-teal-600 text-center mb-2">
         Triceps Workout
       </h1>
@@ -109,7 +215,7 @@ const TricepsWorkoutPage: React.FC = () => {
 
             {/* Button to add exercise to workout */}
             <button
-              onClick={() => addExercise(exercise)}
+              onClick={() => handleAddExercise(exercise)}
               className="bg-white text-teal-600 font-semibold rounded-xl py-2 px-4 hover:bg-gray-100 transition"
             >
               Add to Workout

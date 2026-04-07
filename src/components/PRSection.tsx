@@ -1,43 +1,130 @@
-import { useState } from "react";
+/**
+ * PRSection Component
+ * -------------------
+ * Displays the user's personal record (PR) section, including
+ * the form for adding new PRs and the list of saved PR values.
+ *
+ * Responsibilities:
+ * - Fetch saved PRs for the current user
+ * - Store PR values by exercise
+ * - Update displayed PRs after a new PR is saved
+ * - Render the PRForm for submitting new PRs
+ */
+
+/**
+ * PRSectionProps
+ * --------------
+ * Defines the props required by the PRSection component.
+ *
+ * Properties:
+ * - exercises: string[]
+ *   List of exercise names available for PR tracking
+ * - userId: number
+ *   Identifier of the user whose PRs are displayed
+ */
+import { useEffect, useState } from "react";
 import PRForm from "./PRForm";
+import { getPRs } from "../services/prService";
 
 interface PRSectionProps {
   exercises: string[];
+  userId: number;
 }
 
-export default function PRSection({ exercises }: PRSectionProps) {
-  // stores PR values as { exercise: value }
+/**
+ * PRSection
+ * ---------
+ * Main component for displaying and managing a user's PR data.
+ */
+export default function PRSection({ exercises, userId }: PRSectionProps) {
+  /**
+   * State: prValues
+   * ---------------
+   * Stores the user's PR values keyed by exercise name.
+   */
   const [prValues, setPrValues] = useState<Record<string, number>>({});
 
+  /**
+   * State: loading
+   * --------------
+   * Tracks whether PR data is currently being loaded.
+   */
+  const [loading, setLoading] = useState(true);
+
+  /**
+   * handlePRSaved
+   * -------------
+   * Updates the local PR state after a new PR is successfully saved.
+   *
+   * Parameters:
+   * - exercise: string
+   *   Name of the exercise whose PR was saved
+   * - value: number
+   *   Saved PR value
+   *
+   * Returns:
+   * - void
+   *
+   * Exceptions:
+   * - None
+   */
   const handlePRSaved = (exercise: string, value: number) => {
-    /* In-session mirror of saved PRs; refresh-from-API can replace this later. */
     setPrValues((prev) => ({
       ...prev,
-      [exercise]: value, // update specific exercise PR
+      [exercise]: value,
     }));
   };
+
+  /**
+   * Effect: Load PRs
+   * ----------------
+   * Fetches all saved PRs for the current user when the component loads
+   * or when the userId changes.
+   */
+  useEffect(() => {
+    async function loadPRs() {
+      try {
+        const data = await getPRs(userId);
+
+        const mapped: Record<string, number> = {};
+        for (const pr of data) {
+          mapped[pr.exercise] = pr.value;
+        }
+
+        setPrValues(mapped);
+      } catch (error) {
+        console.error("Error loading PRs:", error);
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    loadPRs();
+  }, [userId]);
 
   return (
     <div className="space-y-6">
       <h2 className="text-xl font-semibold text-[#003057]">Personal Record</h2>
 
-      {/* form to input PR */}
-      <PRForm exercises={exercises} onPRSaved={handlePRSaved} />
+      {/* Form for submitting a new PR */}
+      <PRForm exercises={exercises} userId={userId} onPRSaved={handlePRSaved} />
 
+      {/* Display saved PR values */}
       <div className="rounded-xl border border-[#B9DDE0] bg-white p-4">
         <p className="font-semibold text-[#003057]">Current PR:</p>
 
-        {/* show message if no PRs yet */}
-        {Object.keys(prValues).length === 0 && (
+        {loading && <p className="mt-2 text-sm text-slate-600">Loading...</p>}
+
+        {!loading && Object.keys(prValues).length === 0 && (
           <p className="mt-2 text-sm text-slate-600">No record set.</p>
         )}
 
-        {/* display all PRs */}
-        {Object.entries(prValues).map(([exercise, value]) => (
-          <p key={exercise} className="mt-1 text-sm text-slate-700">
-            {exercise}: {value}
-          </p>
-        ))}
+        {!loading &&
+          Object.entries(prValues).map(([exercise, value]) => (
+            <p key={exercise} className="mt-1 text-sm text-slate-700">
+              {exercise}: {value}
+            </p>
+          ))}
       </div>
     </div>
   );

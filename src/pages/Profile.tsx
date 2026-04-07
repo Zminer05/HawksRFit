@@ -1,19 +1,40 @@
-import PRSection from "../components/PRSection";
+import { useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 
+/**
+ * Profile landing page.
+ * Displays signed-in identity details and directs users to profile subpages.
+ */
 export default function ProfilePage() {
-  // list of exercises passed to PRSection
-  const exercises = ["Bench Press", "Squat", "Deadlift", "Overhead Press"];
+  const navigate = useNavigate();
+  const email = localStorage.getItem("loggedInEmail") ?? "";
+  const firstName = localStorage.getItem("firstName") ?? "";
+  const lastName = localStorage.getItem("lastName") ?? "";
+  const fullName = `${firstName} ${lastName}`.trim();
+
+  useEffect(() => {
+    // Guard this page for logged-in users only.
+    const isLoggedIn = localStorage.getItem("isLoggedIn") === "true";
+    if (!isLoggedIn) {
+      navigate("/login");
+    }
+  }, [navigate]);
 
   return (
     <main className="app-shell">
       <div className="app-container uncw-card p-8">
+        {/* Profile landing copy; detailed actions live in navbar dropdown. */}
         <h2 className="app-title">Profile</h2>
         <p className="app-subtitle">
-          Track your personal records and progress.
+          Use the profile menu icon in the navbar to edit your information, view
+          friends, and manage personal records.
         </p>
-        <div className="mt-6">
-          <PRSection exercises={exercises} /> {/* renders PR section */}
-        </div>
+        <p className="mt-2 text-sm font-medium text-[#0A4A6B]">
+          {fullName ? `Welcome, ${fullName}.` : "Welcome."}
+        </p>
+        {email && (
+          <p className="mt-2 text-sm text-slate-600">Signed in as: {email}</p>
+        )}
       </div>
     </main>
   );
