@@ -61,9 +61,37 @@ app.use(express.json());
 
 const SALT_ROUNDS = 12;
 
+/**
+ * Checks whether a password includes at least one special character.
+ *
+ * Parameters:
+ * - value: string
+ *   Password text to inspect
+ *
+ * Returns:
+ * - boolean
+ *   True when the password contains at least one special character
+ *
+ * Exceptions:
+ * - None
+ */
 const hasSpecialCharacter = (value: string) =>
   /[!@#$%^&*(),.?":{}|<>]/.test(value);
 
+/**
+ * Validates password strength requirements for account creation.
+ *
+ * Parameters:
+ * - password: string
+ *   Raw password submitted by the user
+ *
+ * Returns:
+ * - string
+ *   Empty string when valid, otherwise a user-facing validation message
+ *
+ * Exceptions:
+ * - None
+ */
 const validatePassword = (password: string) => {
   if (password.length < 12) {
     return "Password must be at least 12 characters long.";
@@ -78,7 +106,29 @@ const validatePassword = (password: string) => {
 };
 
 /**
- * Register a new user account and store a hashed password in the DB.
+ * POST /api/auth/register
+ * -----------------------
+ * Creates a new user account after validating required fields
+ * and password rules, then stores a hashed password.
+ *
+ * Parameters:
+ * - req.body.firstName?: string
+ *   User's first name
+ * - req.body.lastName?: string
+ *   User's last name
+ * - req.body.email?: string
+ *   UNCW email address used for login
+ * - req.body.password?: string
+ *   Raw password to validate and hash
+ * - req.body.confirmPassword?: string
+ *   Password confirmation that must match password
+ *
+ * Returns:
+ * - 201 with a sanitized user payload when registration succeeds
+ * - 400/409 with an error message when validation fails
+ *
+ * Exceptions:
+ * - May propagate database or hashing failures to Express if an unexpected error occurs
  */
 app.post("/api/auth/register", async (req, res) => {
   const {
@@ -161,7 +211,22 @@ app.post("/api/auth/register", async (req, res) => {
 });
 
 /**
- * Authenticate an existing user account with email + password.
+ * POST /api/auth/login
+ * --------------------
+ * Authenticates an existing user with email and password.
+ *
+ * Parameters:
+ * - req.body.email?: string
+ *   UNCW email address for the account
+ * - req.body.password?: string
+ *   Raw password to compare against the stored hash
+ *
+ * Returns:
+ * - 200 with a sanitized user payload when authentication succeeds
+ * - 400/401 with an error message when credentials are missing or invalid
+ *
+ * Exceptions:
+ * - May propagate database or hashing failures to Express if an unexpected error occurs
  */
 app.post("/api/auth/login", async (req, res) => {
   const { email, password }: { email?: string; password?: string } = req.body;

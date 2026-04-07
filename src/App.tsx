@@ -1,6 +1,7 @@
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 
 //Shared UI component
+import Footer from "./components/Footer";
 import Navbar from "./components/Navbar";
 import { WorkoutProvider } from "./context/WorkoutContext";
 import WorkoutLayout from "./components/WorkoutLayout";
@@ -34,42 +35,47 @@ import HamstringsWorkoutPage from "./pages/HamstringsWorkoutPage";
 function App() {
   return (
     <Router>
-      {/* Persistent top navigation across all routes. */}
-      <Navbar />
-      <Routes>
-        {/* Main navigation routes */}
-        <Route path="/leaderboards" element={<Leaderboards />} />
-        <Route path="/login" element={<Login />} />
-        <Route path="/" element={<Home />} />
-        <Route path="/rec-updates" element={<RecUpdates />} />
-        <Route path="/workout-split" element={<WorkoutSplit />} />
-        <Route path="/profile" element={<ProfilePage />} />
-        <Route path="/profile/info" element={<ProfileInfoPage />} />
-        <Route path="/profile/friends" element={<ProfileFriendsPage />} />
-        <Route path="/profile/pr" element={<ProfilePRPage />} />
-        <Route path="/report-machine" element={<ReportMachine />} />
-        <Route path="/registration" element={<Registration />} />
+      <div className="flex min-h-screen flex-col">
+        {/* Persistent top navigation across all routes. */}
+        <Navbar />
+        <main className="flex-1">
+          <Routes>
+            {/* Main navigation routes */}
+            <Route path="/leaderboards" element={<Leaderboards />} />
+            <Route path="/login" element={<Login />} />
+            <Route path="/" element={<Home />} />
+            <Route path="/rec-updates" element={<RecUpdates />} />
+            <Route path="/workout-split" element={<WorkoutSplit />} />
+            <Route path="/profile" element={<ProfilePage />} />
+            <Route path="/profile/info" element={<ProfileInfoPage />} />
+            <Route path="/profile/friends" element={<ProfileFriendsPage />} />
+            <Route path="/profile/pr" element={<ProfilePRPage />} />
+            <Route path="/report-machine" element={<ReportMachine />} />
+            <Route path="/registration" element={<Registration />} />
 
-        {/* Workout routes with sidebar + global state */}
-        <Route
-          element={
-            <WorkoutProvider>
-              <WorkoutLayout />
-            </WorkoutProvider>
-          }
-        >
-          <Route
-            path="/workout-creation"
-            element={<WorkoutCreatorSelectionScreen />}
-          />
-          <Route path="/abs" element={<AbsWorkoutPage />} />
-          <Route path="/back" element={<BackWorkoutPage />} />
-          <Route path="/biceps" element={<BicepWorkoutPage />} />
-          <Route path="/triceps" element={<TricepsWorkoutPage />} />
-          <Route path="/forearms" element={<ForearmsWorkoutPage />} />
-          <Route path="/hamstrings" element={<HamstringsWorkoutPage />} />
-        </Route>
-      </Routes>
+            {/* Workout routes with sidebar + global state */}
+            <Route
+              element={
+                <WorkoutProvider>
+                  <WorkoutLayout />
+                </WorkoutProvider>
+              }
+            >
+              <Route
+                path="/workout-creation"
+                element={<WorkoutCreatorSelectionScreen />}
+              />
+              <Route path="/abs" element={<AbsWorkoutPage />} />
+              <Route path="/back" element={<BackWorkoutPage />} />
+              <Route path="/biceps" element={<BicepWorkoutPage />} />
+              <Route path="/triceps" element={<TricepsWorkoutPage />} />
+              <Route path="/forearms" element={<ForearmsWorkoutPage />} />
+              <Route path="/hamstrings" element={<HamstringsWorkoutPage />} />
+            </Route>
+          </Routes>
+        </main>
+        <Footer />
+      </div>
     </Router>
   );
 }

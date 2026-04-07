@@ -53,6 +53,7 @@ export interface PRRecord {
 
 const apiBaseUrl =
   (import.meta.env.VITE_API_BASE_URL as string | undefined) ?? "";
+// Build the PR endpoint once so reads and writes use the same backend base URL.
 const prUrl = apiBaseUrl ? `${apiBaseUrl}/api/pr` : "/api/pr";
 /**
  * savePR
