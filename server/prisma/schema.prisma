@@ -1,7 +1,9 @@
+// Generates Prisma client for DB interaction
 generator client {
   provider = "prisma-client-js"
 }
 
+// SQLite database connection
 datasource db {
   provider = "sqlite"
   url      = env("DATABASE_URL")
@@ -29,19 +31,46 @@ model WorkoutExercise {
   workoutId    Int
   workout      Workout  @relation(fields: [workoutId], references: [id], onDelete: Cascade)
   muscleGroup  String
+  id           Int       @id @default(autoincrement())
+  email        String    @unique
+  name         String?
+  firstName    String
+  lastName     String
+  passwordHash String
+  role         Role      @default(USER)
+  workouts     Workout[]
+  prs          pR[]
+  profileImage String?
+}
+model Workout {
+  id Int @id @default(autoincrement())
+  name String
+  muscleGroup String
+  userId Int
+  user User @relation(fields: [userId], references: [id])
+  exercises WorkoutExercise[]
+  createdAt DateTime @default(now())
+}
+
+model WorkoutExercise {
+  id Int @id @default(autoincrement())
+  workoutId Int
+  workout Workout @relation(fields: [workoutId], references: [id], onDelete: Cascade)
   exerciseName String
-  equipment    String
-  sets         String
-  reps         String
+  equipment String
+  sets String
+  reps String
+}
+
+model pR {
+  id Int @id @default(autoincrement())
+  exercise String
+  value Float
+  userId Int
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
 
 enum Role {
   USER
   ADMIN
-}
-
-model PR {
-  id       Int    @id @default(autoincrement())
-  exercise String
-  value    Float
 }
