@@ -92,12 +92,11 @@
   .uncw-footer {
     @apply border-t px-4 py-6;
     border-color: color-mix(in srgb, var(--uncw-teal) 28%, white);
-    background:
-      linear-gradient(
-        180deg,
-        color-mix(in srgb, var(--uncw-navy) 92%, white) 0%,
-        color-mix(in srgb, var(--uncw-navy) 84%, black) 100%
-      );
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--uncw-navy) 92%, white) 0%,
+      color-mix(in srgb, var(--uncw-navy) 84%, black) 100%
+    );
   }
 
   .uncw-footer-inner {
