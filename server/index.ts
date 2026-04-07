@@ -46,15 +46,44 @@ app.get("/users", async (req, res) => {
   res.json(users); // return users as JSON
 });
 
-// POST create a new user
+/**
+ * POST create a new user
+ * (public helper route; prefer `/api/auth/register` for new accounts)
+ */
 app.post("/users", async (req, res) => {
-  const { email, name } = req.body; // get data from request body
+   const { email, firstName, lastName, password } = req.body;
 
-  const user = await prisma.user.create({
-    data: { email, name }, // insert into database
-  });
+   if (!email || !firstName || !lastName || !password) {
+     return res.status(400).json({
+       error: "email, firstName, lastName, and password are required.",
+     });
+   }
 
-  res.json(user); // return created user
+   try {
+     const normalizedEmail = String(email).toLowerCase().trim();
+     const passwordHash = await bcrypt.hash(String(password), SALT_ROUNDS);
+
+     const user = await prisma.user.create({
+       data: {
+         email: normalizedEmail,
+         firstName: String(firstName).trim(),
+         lastName: String(lastName).trim(),
+         passwordHash,
+       },
+       select: {
+         id: true,
+         firstName: true,
+         lastName: true,
+         email: true,
+         role: true,
+       },
+     });
+
+     res.status(201).json({ user });
+   } catch (err) {
+     console.error(err);
+     res.status(500).json({ error: "Failed to create user" });
+   }
 });
 
 // POST PR
