@@ -4,6 +4,8 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 /**
  * Top-level app navigation with auth-aware right-side actions.
  * Shows a profile dropdown when logged in and a Login link when logged out.
+ *
+ * @returns Primary navigation JSX for authenticated and guest sessions.
  */
 function Navbar() {
   const navigate = useNavigate();
@@ -34,6 +36,9 @@ function Navbar() {
 
   /**
    * Clears temporary local auth state after user confirmation.
+   *
+   * @returns Nothing. Redirects to login route when confirmed.
+   * @throws {DOMException} If browser storage is unavailable or blocked.
    */
   const handleLogout = () => {
     const shouldLogout = window.confirm("Are you sure you want to log out?");

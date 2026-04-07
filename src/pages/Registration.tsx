@@ -5,6 +5,8 @@ import { Link, useNavigate } from "react-router-dom";
 /**
  * Account creation screen for temporary local auth flow.
  * Captures basic identity fields and validates password requirements.
+ *
+ * @returns Registration page JSX for new users.
  */
 function Registration() {
   type AuthUser = {
@@ -25,6 +27,11 @@ function Registration() {
   /**
    * Posts to backend auth API.
    * Tries Vite proxy first, then localhost backend fallback for local dev.
+   *
+   * @param path - Auth route segment; currently only "register".
+   * @param payload - Registration payload with profile fields and credentials.
+   * @returns Promise resolving to the backend registration response.
+   * @throws {TypeError} When both fetch attempts fail due to network/runtime issues.
    */
   const postAuth = async (
     path: "register",
@@ -53,6 +60,10 @@ function Registration() {
 
   /**
    * Validates registration fields and persists temporary auth/profile state.
+   *
+   * @param event - Native form submission event from the registration form.
+   * @returns Promise that resolves after validation and register flow complete.
+   * @throws {TypeError} When parsing a malformed response body as JSON fails.
    */
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
