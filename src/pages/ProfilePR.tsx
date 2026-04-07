@@ -5,6 +5,8 @@ import PRSection from "../components/PRSection";
 /**
  * Personal records page.
  * Hosts the PR entry/review component for a logged-in user.
+ *
+ * @returns PR page JSX when session data is valid; otherwise null while redirecting.
  */
 export default function ProfilePRPage() {
   const navigate = useNavigate();

@@ -4,6 +4,8 @@ import { useNavigate } from "react-router-dom";
 /**
  * Profile info editor.
  * Lets a logged-in user update first/last name values stored locally.
+ *
+ * @returns Profile edit page JSX with first/last name form.
  */
 export default function ProfileInfoPage() {
   const navigate = useNavigate();
@@ -23,6 +25,10 @@ export default function ProfileInfoPage() {
 
   /**
    * Saves the edited profile name fields to local storage.
+   *
+   * @param event - Native form submission event from the profile info form.
+   * @returns Nothing. Updates local storage and success message state.
+   * @throws {DOMException} If browser storage is unavailable or blocked.
    */
   const handleSave = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();

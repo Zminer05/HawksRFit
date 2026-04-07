@@ -5,6 +5,8 @@ import { Link, useNavigate } from "react-router-dom";
 /**
  * Login screen for temporary local auth flow.
  * Validates UNCW email + password rules before marking user as logged in.
+ *
+ * @returns Login page JSX for existing users.
  */
 function Login() {
   type AuthUser = {
@@ -22,6 +24,11 @@ function Login() {
   /**
    * Posts to backend auth API.
    * Tries Vite proxy first, then localhost backend fallback for local dev.
+   *
+   * @param path - Auth route segment; currently only "login".
+   * @param payload - Request body with normalized email and plain-text password.
+   * @returns Promise resolving to the backend auth response.
+   * @throws {TypeError} When both fetch attempts fail due to network/runtime issues.
    */
   const postAuth = async (
     path: "login",
@@ -44,6 +51,10 @@ function Login() {
 
   /**
    * Validates form input and stores temporary auth state for the session.
+   *
+   * @param event - Native form submission event from the login form.
+   * @returns Promise that resolves after validation and auth flow complete.
+   * @throws {TypeError} When parsing a malformed response body as JSON fails.
    */
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();

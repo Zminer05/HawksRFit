@@ -4,6 +4,8 @@ import { useNavigate } from "react-router-dom";
 /**
  * Profile landing page.
  * Displays signed-in identity details and directs users to profile subpages.
+ *
+ * @returns Profile landing page JSX for authenticated users.
  */
 export default function ProfilePage() {
   const navigate = useNavigate();
