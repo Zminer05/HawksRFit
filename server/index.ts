@@ -16,6 +16,7 @@
 import express from "express";
 import cors from "cors";
 import "dotenv/config";
+import bcrypt from "bcrypt";
 import multer from "multer";
 import path from "path";
 import fs from "fs";
@@ -45,6 +46,148 @@ const port = Number(process.env.PORT ?? 3000);
 app.use(cors());
 app.use(express.json());
 
+const SALT_ROUNDS = 12;
+
+const hasSpecialCharacter = (value: string) =>
+  /[!@#$%^&*(),.?":{}|<>]/.test(value);
+
+const validatePassword = (password: string) => {
+  if (password.length < 12) {
+    return "Password must be at least 12 characters long.";
+  }
+  if (!/\d/.test(password)) {
+    return "Password must include at least one number.";
+  }
+  if (!hasSpecialCharacter(password)) {
+    return "Password must include at least one special character.";
+  }
+  return "";
+};
+
+/**
+ * Register a new user account and store a hashed password in the DB.
+ */
+app.post("/api/auth/register", async (req, res) => {
+  const {
+    firstName,
+    lastName,
+    email,
+    password,
+    confirmPassword,
+  }: {
+    firstName?: string;
+    lastName?: string;
+    email?: string;
+    password?: string;
+    confirmPassword?: string;
+  } = req.body;
+
+  if (!firstName?.trim()) {
+    res.status(400).json({ error: "First name is required." });
+    return;
+  }
+  if (!lastName?.trim()) {
+    res.status(400).json({ error: "Last name is required." });
+    return;
+  }
+  if (!email?.trim()) {
+    res.status(400).json({ error: "UNCW email is required." });
+    return;
+  }
+
+  const normalizedEmail = email.toLowerCase().trim();
+  if (!normalizedEmail.endsWith("@uncw.edu")) {
+    res.status(400).json({ error: "Email must end in @uncw.edu." });
+    return;
+  }
+
+  if (!password) {
+    res.status(400).json({ error: "Password is required." });
+    return;
+  }
+
+  const passwordError = validatePassword(password);
+  if (passwordError) {
+    res.status(400).json({ error: passwordError });
+    return;
+  }
+
+  if (password !== confirmPassword) {
+    res.status(400).json({ error: "Passwords do not match." });
+    return;
+  }
+
+  const existingUser = await prisma.user.findUnique({
+    where: { email: normalizedEmail },
+  });
+  if (existingUser) {
+    res
+      .status(409)
+      .json({ error: "An account with this email already exists." });
+    return;
+  }
+
+  const passwordHash = await bcrypt.hash(password, SALT_ROUNDS);
+  const user = await prisma.user.create({
+    data: {
+      firstName: firstName.trim(),
+      lastName: lastName.trim(),
+      email: normalizedEmail,
+      passwordHash,
+    },
+    select: {
+      id: true,
+      firstName: true,
+      lastName: true,
+      email: true,
+      role: true,
+    },
+  });
+
+  res.status(201).json({ user });
+});
+
+/**
+ * Authenticate an existing user account with email + password.
+ */
+app.post("/api/auth/login", async (req, res) => {
+  const { email, password }: { email?: string; password?: string } = req.body;
+
+  if (!email?.trim()) {
+    res.status(400).json({ error: "UNCW email is required." });
+    return;
+  }
+  if (!password) {
+    res.status(400).json({ error: "Password is required." });
+    return;
+  }
+
+  const normalizedEmail = email.toLowerCase().trim();
+  const user = await prisma.user.findUnique({
+    where: { email: normalizedEmail },
+  });
+
+  if (!user) {
+    res.status(401).json({ error: "Invalid email or password." });
+    return;
+  }
+
+  const isPasswordValid = await bcrypt.compare(password, user.passwordHash);
+  if (!isPasswordValid) {
+    res.status(401).json({ error: "Invalid email or password." });
+    return;
+  }
+
+  res.json({
+    user: {
+      id: user.id,
+      firstName: user.firstName,
+      lastName: user.lastName,
+      email: user.email,
+      role: user.role,
+    },
+  });
+});
 /**
  * Serve uploaded images publicly
  */
@@ -289,6 +432,59 @@ app.get("/api/facility-counts", async (_req, res) => {
     console.error(err);
     res.status(502).json({ error: "Unable to fetch facility data" });
   }
+});
+
+/**
+ * GET all users from database
+ * (without passwordHash)
+ */
+app.get("/users", async (_req, res) => {
+  const users = await prisma.user.findMany({
+    select: {
+      id: true,
+      firstName: true,
+      lastName: true,
+      email: true,
+      role: true,
+    },
+  });
+  res.json(users);
+});
+
+/**
+ * POST create a new user
+ * (public helper route; prefer `/api/auth/register` for new accounts)
+ */
+app.post("/users", async (req, res) => {
+  const { email, firstName, lastName, password } = req.body;
+
+  if (!email || !firstName || !lastName || !password) {
+    res.status(400).json({
+      error: "email, firstName, lastName, and password are required.",
+    });
+    return;
+  }
+
+  const normalizedEmail = String(email).toLowerCase().trim();
+  const passwordHash = await bcrypt.hash(String(password), SALT_ROUNDS);
+
+  const user = await prisma.user.create({
+    data: {
+      email: normalizedEmail,
+      firstName: String(firstName).trim(),
+      lastName: String(lastName).trim(),
+      passwordHash,
+    },
+    select: {
+      id: true,
+      firstName: true,
+      lastName: true,
+      email: true,
+      role: true,
+    },
+  });
+
+  res.json(user);
 });
 
 /**
