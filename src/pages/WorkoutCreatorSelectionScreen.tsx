@@ -76,27 +76,33 @@ const WorkoutCreatorSelectionScreen: React.FC = () => {
   /*JSX for rendering the grid of muscle group buttons */
   return (
     <div className="mt-6 flex items-center justify-center">
-      <div className="grid grid-cols-2 gap-6 md:grid-cols-3">
+      <div className="flex flex-wrap justify-center gap-6 max-w-3xl">
         {muscleGroups.map((item) => (
           <button
             key={item.id}
             onClick={() => clicked(item.id)}
-            className="h-40 w-40 rounded-2xl border border-teal-700 bg-teal-600 shadow-lg 
-                       hover:scale-105 hover:shadow-xl hover:bg-teal-700
-                       transition-all duration-200
-                       flex flex-col items-center justify-between p-4"
+            className="h-40 w-40
+                      rounded-xl border border-[#0A4A6B]
+                      bg-[#003057] text-[#FFD166]
+                     shadow-md
+                     hover:bg-[#0A4A6B] hover:scale-105 hover:shadow-xl
+                     active:scale-95
+                     transition-all duration-200
+                     flex flex-col items-center justify-between p-4"
           >
             {/* Image container */}
             <div className="flex flex-1 items-center justify-center">
               <img
                 src={item.image}
                 alt={item.label}
-                className="w-20 h-20 object-contain"
+                className="w-20 h-20 object-contain opacity-90 group-hover:opacity-100"
               />
             </div>
 
             {/* Label text */}
-            <div className="font-semibold text-[#FFD166]">{item.label}</div>
+            <div className="font-semibold tracking-wide uppercase text-sm">
+              {item.label}
+            </div>
           </button>
         ))}
       </div>

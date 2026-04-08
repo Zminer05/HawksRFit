@@ -7,7 +7,7 @@ function WorkoutSplit() {
       <div className="app-container uncw-card p-8">
         <h2 className="app-title">Workout Split</h2>
         <p className="app-subtitle">Plan your weekly routine.</p>
-        <h1 className="mt-6 text-xl font-semibold text-[#003057]">
+        <h1 className="mt-6 text-xl font-bold text-[#003057] text-center">
           Select Muscle Groups
         </h1>
         <WorkoutCreatorSelectionScreen />
