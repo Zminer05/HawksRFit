@@ -22,7 +22,7 @@ Created by the HawksRFit Development Team at the University of North Carolina Wi
 
 **- Start the backend server in `/server`:**
 
-  npm run dev
+  npx tsx index.ts  
 
 **- Confirm the backend prints:**
 
