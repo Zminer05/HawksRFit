@@ -30,3 +30,6 @@ dist-ssr
 /src/generated/prisma
 /dist/generated/prisma
 /uploads
+
+
+server/prisma/prisma/dev.db
