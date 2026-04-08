@@ -1,72 +1,107 @@
-// Import necessary modules
-const express = require('express');
-const bodyParser = require('body-parser');
-const cors = require('cors');
+import express from "express";
+import cors from "cors";
+import "dotenv/config";
+import { prisma } from "./lib/prisma";
 
 const app = express();
-const PORT = process.env.PORT || 5000;
+const port = Number(process.env.PORT ?? 3000);
 
 app.use(cors());
-app.use(bodyParser.json());
+app.use(express.json());
 
-// Authentication Routes
-app.post('/api/auth/login', (req, res) => { /* login logic */ });
-app.post('/api/auth/register', (req, res) => { /* registration logic */ });
+// Proxy the live facility-count request through the backend so the
+// API key can stay in server/.env and never ship out.
+app.get("/api/facility-counts", async (_req, res) => {
+  const apiKey = process.env.FACILITY_API_KEY;
 
-// PR Routes
-app.post('/api/pr', (req, res) => { /* PR submission logic */ });
-app.get('/api/pr', (req, res) => { /* get PRs logic */ });
+  if (!apiKey) {
+    res.status(500).json({ error: "FACILITY_API_KEY is not configured." });
+    return;
+  }
 
-// Profile Image Routes
-app.post('/api/profile', (req, res) => { /* profile image upload logic */ });
+  try {
+    const response = await fetch(
+      `https://goboardapi.azurewebsites.net/api/FacilityCount/GetCountsByAccount?AccountAPIKey=${encodeURIComponent(apiKey)}`,
+    );
 
-/**
- * POST create a new user
- * (public helper route; prefer `/api/auth/register` for new accounts)
- */
-/**
- * POST create a new user
- * (public helper route; prefer `/api/auth/register` for new accounts)
- */
+    if (!response.ok) {
+      res.status(response.status).json({
+        error: `Facility API request failed with status ${response.status}.`,
+      });
+      return;
+    }
+
+    const data = await response.json();
+    res.json(data);
+  } catch (error) {
+    console.error("Error fetching facility data:", error);
+    res.status(502).json({ error: "Unable to fetch facility data." });
+  }
+});
+
+// GET all users from database
+app.get("/users", async (_req, res) => {
+  try {
+    const users = await prisma.user.findMany();
+    res.json(users);
+  } catch (error) {
+    console.error("Error fetching users:", error);
+    res.status(500).json({ error: "Failed to fetch users." });
+  }
+});
+
+// POST create a new user
 app.post("/users", async (req, res) => {
-  const { email, name } = req.body; // get data from request body
+  try {
+    const { email, name } = req.body;
 
-  const user = await prisma.user.create({
-    data: { email, name }, // insert into database
-  });
+    const user = await prisma.user.create({
+      data: { email, name },
+    });
 
-  res.json(user); // return created user
+    res.json(user);
+  } catch (error) {
+    console.error("Error creating user:", error);
+    res.status(500).json({ error: "Failed to create user." });
+  }
 });
 
 // POST PR
 app.post("/api/pr", async (req, res) => {
-  const { exercise, value } = req.body;
-  if (!email || !firstName || !lastName || !password) {
-    res.status(400).json({
-      error: "email, firstName, lastName, and password are required.",
+  try {
+    const { exercise, value } = req.body;
+
+    const pr = await prisma.pR.create({
+      data: {
+        exercise,
+        value,
+      },
     });
-    return;
+
+    res.json(pr);
+  } catch (error) {
+    console.error("Error saving PR:", error);
+    res.status(500).json({ error: "Failed to save PR." });
   }
-// Leaderboards Routes
-app.get('/api/leaderboards', (req, res) => { /* get leaderboards logic */ });
+});
 
-// Reports Routes
-app.get('/api/reports', (req, res) => { /* get reports logic */ });
+// GET all workouts with exercises
+app.get("/api/workouts", async (_req, res) => {
+  try {
+    const workouts = await prisma.workout.findMany({
+      include: {
+        exercises: true,
+      },
+      orderBy: {
+        createdAt: "desc",
+      },
+    });
 
-// Facility Counts Routes
-app.get('/api/facility-counts', (req, res) => { /* get facility counts logic */ });
-
-// Users Routes
-app.get('/api/users', (req, res) => { /* get users logic */ });
-
-// Workouts Routes
-app.get('/api/workouts', (req, res) => { /* get workouts logic */ });
-
-/**
- * Start server
- */
-app.listen(port, () => {
-  console.log(`Server running on http://localhost:${port}`);
+    res.json(workouts);
+  } catch (error) {
+    console.error("Error fetching workouts:", error);
+    res.status(500).json({ error: "Failed to fetch workouts." });
+  }
 });
 
 // POST create a new workout with exercises
@@ -81,7 +116,6 @@ app.post("/api/workouts", async (req, res) => {
       return;
     }
 
-    // Find or create a default test user for development/demo purposes
     let testUser = await prisma.user.findUnique({
       where: { email: "demo.user@hawksrfit.com" },
     });
@@ -129,29 +163,6 @@ app.post("/api/workouts", async (req, res) => {
   }
 });
 
-// GET all workouts with exercises
-app.get("/api/workouts", async (req, res) => {
-  try {
-    const workouts = await prisma.workout.findMany({
-      include: {
-        exercises: true,
-      },
-      orderBy: {
-        createdAt: "desc",
-      },
-    });
-
-    res.json(workouts);
-  } catch (error) {
-    console.error("Error fetching workouts:", error);
-    res.status(500).json({ error: "Failed to fetch workouts" });
-  }
-});
-
 app.listen(port, () => {
-  console.log(`Server running on http://localhost:${port}`); // server start message
-});
-// Start the server
-app.listen(PORT, () => {
-  console.log(`Server is running on port ${PORT}`);
+  console.log(`Server running on http://localhost:${port}`);
 });
