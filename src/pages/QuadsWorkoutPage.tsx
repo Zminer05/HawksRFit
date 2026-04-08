@@ -1,0 +1,229 @@
+/**
+ * QuadsWorkoutPage Component
+ * --------------------------
+ * Displays a list of quad exercises that users can configure and add
+ * to their current workout.
+ *
+ * Responsibilities:
+ * - Shows available quad exercises
+ * - Collects sets and reps for each exercise
+ * - Adds selected exercises to the shared workout context
+ * - Allows navigation back to the workout selection page
+ *
+ * This component currently uses a static exercise list until a database
+ * source is integrated.
+ */
+import React, { useState } from "react";
+import { useWorkout } from "../context/useWorkout";
+import { useNavigate } from "react-router-dom";
+
+/**
+ * Exercise
+ * --------
+ * Represents a selectable exercise shown on this page.
+ *
+ * Properties:
+ * - id: number
+ *   Unique identifier for the exercise
+ * - name: string
+ *   Display name of the exercise
+ * - equipment: string
+ *   Equipment required for the exercise
+ */
+type Exercise = {
+  id: number;
+  name: string;
+  equipment: string;
+};
+
+const QuadsWorkoutPage: React.FC = () => {
+  /**
+   * Navigation function for routing between pages.
+   */
+  const navigate = useNavigate();
+
+  /**
+   * Shared workout action used to add exercises to the current workout.
+   */
+  const { addExercise } = useWorkout();
+
+  /**
+   * Static list of available quad exercises.
+   */
+  const exercises: Exercise[] = [
+    { id: 1, name: "Leg Extension", equipment: "Leg Extension Machine" },
+    { id: 2, name: "Hack Squat", equipment: "Hack Squat Machine" },
+    { id: 3, name: "Leg Press", equipment: "Leg Press Machine" },
+    { id: 4, name: "Smith Machine Squat", equipment: "Smith Machine" },
+    { id: 5, name: "Goblet Squat", equipment: "Dumbbell" },
+    { id: 6, name: "Walking Lunge", equipment: "Dumbbells" },
+  ];
+
+  /**
+   * State: formData
+   * ---------------
+   * Stores sets and reps entered by the user for each exercise,
+   * keyed by exercise id.
+   */
+  const [formData, setFormData] = useState<
+    Record<number, { sets: string; reps: string }>
+  >({});
+
+  /**
+   * handleChange
+   * ------------
+   * Updates the sets or reps value for a specific exercise.
+   *
+   * Parameters:
+   * - id: number
+   *   The unique identifier of the exercise being updated
+   * - field: "sets" | "reps"
+   *   Indicates which field should be updated
+   * - value: string
+   *   The new input value entered by the user
+   *
+   * Returns:
+   * - void
+   *
+   * Exceptions:
+   * - None
+   */
+  const handleChange = (id: number, field: "sets" | "reps", value: string) => {
+    setFormData((prev) => ({
+      ...prev,
+      [id]: {
+        ...prev[id],
+        [field]: value,
+      },
+    }));
+  };
+
+  /**
+   * handleAddExercise
+   * -----------------
+   * Adds a selected quad exercise to the current workout using the
+   * sets and reps entered by the user.
+   *
+   * Behavior:
+   * - Retrieves saved input for the selected exercise
+   * - Validates that both sets and reps are present
+   * - Adds the exercise to the shared workout context
+   * - Clears the input fields for that exercise after adding
+   *
+   * Parameters:
+   * - exercise: Exercise
+   *   The exercise to add to the workout
+   *
+   * Returns:
+   * - void
+   *
+   * Exceptions:
+   * - None directly thrown
+   * - Displays an alert if sets or reps are missing
+   */
+  const handleAddExercise = (exercise: Exercise) => {
+    const data = formData[exercise.id] || { sets: "", reps: "" };
+
+    if (!data.sets || !data.reps) {
+      alert("Please enter sets and reps first.");
+      return;
+    }
+
+    addExercise({
+      muscleGroup: "Quads",
+      exerciseName: exercise.name,
+      equipment: exercise.equipment,
+      sets: data.sets,
+      reps: data.reps,
+    });
+
+    // Clears input after adding an exercise
+    setFormData((prev) => ({
+      ...prev,
+      [exercise.id]: { sets: "", reps: "" },
+    }));
+  };
+
+  return (
+    <div className="min-h-screen bg-white px-10 py-10">
+      <button
+        onClick={() => navigate("/workout-creation")}
+        className="mb-6 bg-gray-200 text-gray-800 px-4 py-2 rounded-lg hover:bg-gray-300 transition"
+      >
+        Back to Workout Selection
+      </button>
+
+      <h1 className="text-3xl font-bold text-teal-600 text-center mb-2">
+        Quads Workout
+      </h1>
+
+      <p className="text-gray-600 text-center mb-10">
+        Enter sets and reps, then add exercises
+      </p>
+
+      {/* Grid layout displaying three exercise cards per row */}
+      <div className="grid grid-cols-3 gap-8 w-full">
+        {exercises.map((exercise) => (
+          <div
+            key={exercise.id}
+            className="bg-teal-500 rounded-2xl shadow-lg 
+                       hover:scale-105 hover:shadow-xl 
+                       transition-all duration-200 
+                       flex flex-col justify-between p-6
+                       aspect-square"
+          >
+            <div>
+              {/* Placeholder for future exercise image */}
+              <div className="w-full flex justify-center mb-4">
+                <div className="w-24 h-24 bg-white rounded-lg" />
+              </div>
+
+              {/* Exercise name */}
+              <h2 className="text-white font-semibold text-xl text-center mb-2">
+                {exercise.name}
+              </h2>
+
+              {/* Equipment information */}
+              <p className="text-white text-sm text-center mb-4">
+                <span className="font-semibold">Equipment:</span>{" "}
+                {exercise.equipment}
+              </p>
+
+              {/* Sets input */}
+              <input
+                type="text"
+                placeholder="Sets"
+                value={formData[exercise.id]?.sets || ""}
+                onChange={(e) =>
+                  handleChange(exercise.id, "sets", e.target.value)
+                }
+                className="w-full mb-3 p-2 rounded bg-white text-black"
+              />
+
+              {/* Reps input */}
+              <input
+                type="text"
+                placeholder="Reps"
+                value={formData[exercise.id]?.reps || ""}
+                onChange={(e) =>
+                  handleChange(exercise.id, "reps", e.target.value)
+                }
+                className="w-full mb-4 p-2 rounded bg-white text-black"
+              />
+            </div>
+
+            {/* Add exercise to current workout */}
+            <button
+              onClick={() => handleAddExercise(exercise)}
+              className="bg-white text-teal-600 font-semibold rounded-xl py-2 px-4 hover:bg-gray-100 transition"
+            >
+              Add to Workout
+            </button>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+};
+
+export default QuadsWorkoutPage;

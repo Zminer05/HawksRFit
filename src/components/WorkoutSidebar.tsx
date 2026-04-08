@@ -53,13 +53,11 @@ const WorkoutSidebar = () => {
    * - Catches and logs network or server errors
    */
   const saveWorkout = async () => {
-    // Validate workout name
     if (!workoutName.trim()) {
       alert("Enter a workout name");
       return;
     }
 
-    // Validate exercise list
     if (exercises.length === 0) {
       alert("Add at least one exercise");
       return;
@@ -68,13 +66,15 @@ const WorkoutSidebar = () => {
     setIsSaving(true);
 
     try {
-      const response = await fetch("http://localhost:3000/api/workout/create", {
+      const response = await fetch("http://localhost:3000/api/workouts", {
+        // FIXED route
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
           name: workoutName,
+          userId: 1, // TEMP placeholder
           exercises,
         }),
       });
@@ -82,6 +82,9 @@ const WorkoutSidebar = () => {
       if (!response.ok) {
         throw new Error("Failed to save workout");
       }
+
+      const data = await response.json();
+      console.log("Saved workout:", data);
 
       alert("Workout saved!");
       clearWorkout();

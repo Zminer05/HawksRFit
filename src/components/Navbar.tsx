@@ -73,6 +73,16 @@ function Navbar() {
               className={`uncw-skew-nav-link uncw-skew-nav-link-home ${isActive("/") ? "uncw-skew-nav-link-active" : ""}`}
               title="Go to Home page"
             >
+              Home
+            </Link>
+          </li>
+          <li>
+            <Link
+              to="/equipment"
+              className={`${isActive("/equipment")} hover:text-[#FFD166]`}
+              title="Browse gym equipment"
+            >
+              Workouts
               <span className="uncw-skew-nav-link-label">Home</span>
             </Link>
           </li>
