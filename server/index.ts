@@ -568,7 +568,6 @@ app.post("/api/workouts", async (req, res) => {
       return;
     }
 
-    // Find or create a default test user for development/demo purposes
     let testUser = await prisma.user.findUnique({
       where: { email: "demo.user@hawksrfit.com" },
     });
@@ -578,6 +577,9 @@ app.post("/api/workouts", async (req, res) => {
         data: {
           email: "demo.user@hawksrfit.com",
           name: "Demo User",
+          firstName: "Demo",
+          lastName: "User",
+          passwordHash: "demo-password-placeholder",
         },
       });
     }
@@ -585,17 +587,16 @@ app.post("/api/workouts", async (req, res) => {
     const workout = await prisma.workout.create({
       data: {
         name,
+        muscleGroup: "Mixed",
         userId: testUser.id,
         exercises: {
           create: exercises.map(
             (exercise: {
-              muscleGroup: string;
               exerciseName: string;
               equipment: string;
               sets: string;
               reps: string;
             }) => ({
-              muscleGroup: exercise.muscleGroup,
               exerciseName: exercise.exerciseName,
               equipment: exercise.equipment,
               sets: exercise.sets,

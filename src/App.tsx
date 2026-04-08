@@ -27,6 +27,11 @@ import BicepWorkoutPage from "./pages/BicepWorkoutPage";
 import TricepsWorkoutPage from "./pages/TricepsWorkoutPage";
 import ForearmsWorkoutPage from "./pages/ForearmsWorkoutPage";
 import HamstringsWorkoutPage from "./pages/HamstringsWorkoutPage";
+import ChestWorkoutPage from "./pages/ChestWorkoutPage";
+import ShouldersWorkoutPage from "./pages/ShouldersWorkoutPage";
+import CalvesWorkoutPage from "./pages/CalvesWorkoutPage";
+import GlutesWorkoutPage from "./pages/GlutesWorkoutPage";
+import QuadsWorkoutPage from "./pages/QuadsWorkoutPage";
 
 /**
  * Root application router.
@@ -71,6 +76,11 @@ function App() {
               <Route path="/triceps" element={<TricepsWorkoutPage />} />
               <Route path="/forearms" element={<ForearmsWorkoutPage />} />
               <Route path="/hamstrings" element={<HamstringsWorkoutPage />} />
+              <Route path="/chest" element={<ChestWorkoutPage />} />
+              <Route path="/shoulders" element={<ShouldersWorkoutPage />} />
+              <Route path="/calves" element={<CalvesWorkoutPage />} />
+              <Route path="/glutes" element={<GlutesWorkoutPage />} />
+              <Route path="/quads" element={<QuadsWorkoutPage />} />
             </Route>
           </Routes>
         </main>
