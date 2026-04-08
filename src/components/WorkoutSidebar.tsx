@@ -68,7 +68,7 @@ const WorkoutSidebar = () => {
     setIsSaving(true);
 
     try {
-      const response = await fetch("http://localhost:3000/api/workout/create", {
+      const response = await fetch("http://localhost:3000/api/workouts", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
