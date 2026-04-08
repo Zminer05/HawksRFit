@@ -556,44 +556,6 @@ app.post("/users", async (req, res) => {
   res.json(user); // return created user
 });
 
-// POST PR
-app.post("/api/pr", async (req, res) => {
-  const { exercise, value } = req.body;
-  if (!email || !firstName || !lastName || !password) {
-    res.status(400).json({
-      error: "email, firstName, lastName, and password are required.",
-    });
-    return;
-  }
-
-  const normalizedEmail = String(email).toLowerCase().trim();
-  const passwordHash = await bcrypt.hash(String(password), SALT_ROUNDS);
-
-  const user = await prisma.user.create({
-    data: {
-      email: normalizedEmail,
-      firstName: String(firstName).trim(),
-      lastName: String(lastName).trim(),
-      passwordHash,
-    },
-    select: {
-      id: true,
-      firstName: true,
-      lastName: true,
-      email: true,
-      role: true,
-    },
-  });
-
-  res.json(user);
-});
-
-/**
- * Start server
- */
-app.listen(port, () => {
-  console.log(`Server running on http://localhost:${port}`);
-});
 
 // POST create a new workout with exercises
 // Temporary demo user creation so workouts can be saved
