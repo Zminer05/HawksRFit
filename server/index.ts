@@ -556,7 +556,6 @@ app.post("/users", async (req, res) => {
   res.json(user); // return created user
 });
 
-
 // POST create a new workout with exercises
 // Temporary demo user creation so workouts can be saved
 // before full authentication/user selection is implemented.
