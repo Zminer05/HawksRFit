@@ -7,7 +7,6 @@
  * Responsibilities:
  * - Stores the current workout (list of exercises and workout name)
  * - Provides functions to modify the workout
- * - Saves the current workout to the backend
  * - Wraps child components so they can access shared state
  *
  * This component must wrap any part of the application that uses
@@ -50,13 +49,6 @@ export const WorkoutProvider: React.FC<{ children: React.ReactNode }> = ({
    * Stores the name of the current workout
    */
   const [workoutName, setWorkoutName] = useState("");
-
-  /**
-   * State: isSaving
-   * ----------------
-   * Tracks whether the workout is currently being saved to the backend
-   */
-  const [isSaving, setIsSaving] = useState(false);
 
   /**
    * addExercise
@@ -115,68 +107,6 @@ export const WorkoutProvider: React.FC<{ children: React.ReactNode }> = ({
     setWorkoutName("");
   };
 
-  /**
-   * saveWorkout
-   * ------------
-   * Sends the current workout and all selected exercises to the backend
-   * so it can be saved in the database.
-   *
-   * Behavior:
-   * - Validates that the workout has a name
-   * - Validates that at least one exercise has been added
-   * - Sends the workout data to the backend API
-   * - Clears the workout after a successful save
-   *
-   * Returns:
-   * - Promise<void>
-   *
-   * Exceptions:
-   * - Displays alerts if validation fails
-   * - Logs backend or network errors to the console
-   */
-  const saveWorkout = async () => {
-    if (!workoutName.trim()) {
-      alert("Please enter a workout name.");
-      return;
-    }
-
-    if (exercises.length === 0) {
-      alert("Please add at least one exercise.");
-      return;
-    }
-
-    setIsSaving(true);
-
-    try {
-      const response = await fetch("http://localhost:3000/api/workouts", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          name: workoutName,
-          // userId: 1, // TEMP placeholder until we implement user auth
-          exercises,
-        }),
-      });
-
-      if (!response.ok) {
-        throw new Error("Failed to save workout.");
-      }
-
-      const savedWorkout = await response.json();
-      console.log("Saved workout:", savedWorkout);
-
-      alert("Workout saved successfully.");
-      clearWorkout();
-    } catch (error) {
-      console.error("Error saving workout:", error);
-      alert("There was a problem saving the workout.");
-    } finally {
-      setIsSaving(false);
-    }
-  };
-
   return (
     <WorkoutContext.Provider
       value={{
@@ -186,8 +116,6 @@ export const WorkoutProvider: React.FC<{ children: React.ReactNode }> = ({
         workoutName,
         setWorkoutName,
         clearWorkout,
-        saveWorkout,
-        isSaving,
       }}
     >
       {children}
