@@ -1,22 +1,44 @@
 import type { Facility } from "../models/facility.model.ts";
 
+/**
+ * Props for FacilityCard component
+ */
 interface FacilityCardProps {
   facility: Facility;
+  currentTime: number;
 }
 
-export default function FacilityCard({ facility }: FacilityCardProps) {
+/**
+ *
+ * @param param0
+ * @returns a single recreation facility card with occupancy percentage, open status, usage classification, and determines if the data is stale.
+ */
+export default function FacilityCard({
+  facility,
+  currentTime,
+}: FacilityCardProps) {
+  /**
+   * Calculates percentage of facility capacity currently is use.
+   */
   const percent = facility.TotalCapacity
     ? Math.round((facility.LastCount / facility.TotalCapacity) * 100)
     : 0;
 
+  /**
+   * Determines if facility data is stale.
+   */
   const isStale = facility.LastUpdated
-    ? Date.now() - new Date(facility.LastUpdated).getTime() > 60 * 60 * 1000
+    ? currentTime - new Date(facility.LastUpdated).getTime() > 60 * 60 * 1000
     : false;
 
+  /**
+   * Determines if a facility should be considered closed
+   */
   const isClosed = facility.IsClosed || isStale;
 
-  // Simple occupancy thresholds for the progress bar:
-  // green = low usage, yellow = getting busy, red = very busy.
+  /**
+   * Determines styling and label based on occupancy percentage.
+   */
   let barColor = "bg-green-500";
   let statusLabel = "Not busy";
   let statusPill = "bg-green-100 text-green-700";

@@ -3,7 +3,9 @@ import FacilityCard from "../components/FacilityCard.tsx";
 import type { Facility } from "../models/facility.model.ts";
 import { getFacilityCounts } from "../services/facility.service.ts";
 
-// Refresh live facility counts every 5 minutes after the initial page load.
+/**
+ * Time interval for refreshing facility data.
+ */
 const FACILITY_REFRESH_INTERVAL_MS = 5 * 60 * 1000;
 
 /**
@@ -15,15 +17,19 @@ function Home() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [lastUpdated, setLastUpdated] = useState<Date | null>(null);
+  const [currentTime, setCurrentTime] = useState<number>(0);
 
   useEffect(() => {
-    // Load data immediately when the page mounts so the user sees current counts right away.
+    /**
+     * Fetches facility data from API and updates the facility list, last updated timestamp, and current time reference.
+     */
     const fetchData = async () => {
       try {
         const facilities = await getFacilityCounts();
         setData(facilities);
-        setError("");
+        setCurrentTime(Date.now());
         setLastUpdated(new Date());
+        setError("");
       } catch (err) {
         console.error("Error fetching data:", err);
         setError("Unable to load live rec center data.");
@@ -32,6 +38,7 @@ function Home() {
       }
     };
 
+    //Initial fetch
     fetchData();
     // Keep the live counts reasonably fresh without hammering the API.
     const intervalId = window.setInterval(
@@ -45,6 +52,9 @@ function Home() {
     };
   }, []);
 
+  /**
+   * Loading state UI.
+   */
   if (loading) {
     return (
       <div className="p-6">
@@ -53,6 +63,10 @@ function Home() {
       </div>
     );
   }
+
+  /**
+   * Error state UI.
+   */
   if (error) {
     return (
       <div className="p-6">
@@ -64,6 +78,9 @@ function Home() {
     );
   }
 
+  /**
+   * Calculated summary statistics for dashboard.
+   */
   const openFacilities = data.filter((facility) => !facility.IsClosed).length;
   const totalPeople = data.reduce(
     (sum, facility) => sum + facility.LastCount,
@@ -80,6 +97,7 @@ function Home() {
   return (
     <main className="min-h-screen bg-gray-50 p-6">
       <div className="mx-auto max-w-7xl">
+        {/* Header and summary section */}
         <section className="mb-8 rounded-3xl bg-white p-6 shadow-sm">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
             <div>
@@ -89,6 +107,8 @@ function Home() {
               <p className="mt-2 text-gray-600">
                 Check how busy each area is before heading to the gym.
               </p>
+
+              {/** Last updated timestamp */}
               {lastUpdated && (
                 <p className="mt-2 text-sm text-gray-500">
                   Last updated: {lastUpdated.toLocaleTimeString()}
@@ -96,6 +116,7 @@ function Home() {
               )}
             </div>
 
+            {/* Summary cards */}
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
               <div className="rounded-2xl bg-blue-50 p-4">
                 <p className="text-sm text-blue-700">Open Facilities</p>
@@ -126,6 +147,7 @@ function Home() {
             <FacilityCard
               key={facility.LocationId ?? facility.LocationName}
               facility={facility}
+              currentTime={currentTime}
             />
           ))}
         </section>
