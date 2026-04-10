@@ -435,12 +435,12 @@ app.get("/api/leaderboards", async (_req, res) => {
         entry: { id: number; value: number; exercise: string },
         index: number,
       ) => ({
-      userID: entry.id,
-      streak: Math.round(entry.value),
-      totalWorkouts: Math.round(entry.value),
-      position: index + 1,
-      exercise: entry.exercise,
-      value: entry.value,
+        userID: entry.id,
+        streak: Math.round(entry.value),
+        totalWorkouts: Math.round(entry.value),
+        position: index + 1,
+        exercise: entry.exercise,
+        value: entry.value,
       }),
     );
 
