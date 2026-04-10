@@ -1,5 +1,5 @@
 # Backend container image for the Express + Prisma API.
-FROM node:20-alpine
+FROM node:22-alpine
 
 WORKDIR /app
 
