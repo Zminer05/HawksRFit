@@ -1,0 +1,50 @@
+name: Docker Build
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  frontend-image:
+    name: Frontend Docker Image
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build frontend image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: ./Dockerfile
+          push: false
+          tags: hawksrfit-frontend:ci
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+  backend-image:
+    name: Backend Docker Image
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build backend image
+        uses: docker/build-push-action@v6
+        with:
+          context: ./server
+          file: ./server/Dockerfile
+          push: false
+          tags: hawksrfit-backend:ci
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
