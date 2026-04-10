@@ -14,6 +14,7 @@ function Home() {
   const [data, setData] = useState<Facility[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [lastUpdated, setLastUpdated] = useState<Date | null>(null);
 
   useEffect(() => {
     // Load data immediately when the page mounts so the user sees current counts right away.
@@ -22,6 +23,7 @@ function Home() {
         const facilities = await getFacilityCounts();
         setData(facilities);
         setError("");
+        setLastUpdated(new Date());
       } catch (err) {
         console.error("Error fetching data:", err);
         setError("Unable to load live rec center data.");
@@ -43,21 +45,92 @@ function Home() {
     };
   }, []);
 
-  if (loading) return <p className="p-4">Loading gym data...</p>;
-  if (error) return <p className="p-4 text-red-600">{error}</p>;
+  if (loading) {
+    return (
+      <div className="p-6">
+        {" "}
+        <p className="text-gray-600">Loading live rec center data...</p>
+      </div>
+    );
+  }
+  if (error) {
+    return (
+      <div className="p-6">
+        {" "}
+        <p className="rounded-xl border border-red-200 bg-red-50 p-4 text-red-700">
+          {error}
+        </p>
+      </div>
+    );
+  }
+
+  const openFacilities = data.filter((facility) => !facility.IsClosed).length;
+  const totalPeople = data.reduce(
+    (sum, facility) => sum + facility.LastCount,
+    0,
+  );
+  const totalCapacity = data.reduce(
+    (sum, facility) => sum + facility.TotalCapacity,
+    0,
+  );
+  const overallPercent = totalCapacity
+    ? Math.round((totalPeople / totalCapacity) * 100)
+    : 0;
 
   return (
-    <div className="p-6">
-      <h1 className="text-2xl font-bold mb-4">🏋️ Live Rec Center Busyness</h1>
+    <main className="min-h-screen bg-gray-50 p-6">
+      <div className="mx-auto max-w-7xl">
+        <section className="mb-8 rounded-3xl bg-white p-6 shadow-sm">
+          <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+            <div>
+              <h1 className="text-3xl font-bold text-gray-900">
+                Live Rec Center Busyness
+              </h1>
+              <p className="mt-2 text-gray-600">
+                Check how busy each area is before heading to the gym.
+              </p>
+              {lastUpdated && (
+                <p className="mt-2 text-sm text-gray-500">
+                  Last updated: {lastUpdated.toLocaleTimeString()}
+                </p>
+              )}
+            </div>
 
-      {/* Render one card per live facility/location returned by the API. */}
-      {data.map((facility) => (
-        <FacilityCard
-          key={facility.LocationId ?? facility.LocationName}
-          facility={facility}
-        />
-      ))}
-    </div>
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+              <div className="rounded-2xl bg-blue-50 p-4">
+                <p className="text-sm text-blue-700">Open Facilities</p>
+                <p className="text-2xl font-bold text-blue-900">
+                  {openFacilities}
+                </p>
+              </div>
+
+              <div className="rounded-2xl bg-green-50 p-4">
+                <p className="text-sm text-green-700">People Inside</p>
+                <p className="text-2xl font-bold text-green-900">
+                  {totalPeople}
+                </p>
+              </div>
+
+              <div className="rounded-2xl bg-purple-50 p-4">
+                <p className="text-sm text-purple-700">Overall Occupancy</p>
+                <p className="text-2xl font-bold text-purple-900">
+                  {overallPercent}%
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
+          {data.map((facility) => (
+            <FacilityCard
+              key={facility.LocationId ?? facility.LocationName}
+              facility={facility}
+            />
+          ))}
+        </section>
+      </div>
+    </main>
   );
 }
 

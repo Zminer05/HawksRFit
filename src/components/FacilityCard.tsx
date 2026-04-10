@@ -9,34 +9,101 @@ export default function FacilityCard({ facility }: FacilityCardProps) {
     ? Math.round((facility.LastCount / facility.TotalCapacity) * 100)
     : 0;
 
+  const isStale = facility.LastUpdated
+    ? Date.now() - new Date(facility.LastUpdated).getTime() > 60 * 60 * 1000
+    : false;
+
+  const isClosed = facility.IsClosed || isStale;
+
   // Simple occupancy thresholds for the progress bar:
   // green = low usage, yellow = getting busy, red = very busy.
-  let color = "bg-green-500";
-  if (percent > 60) color = "bg-yellow-400";
-  if (percent > 85) color = "bg-red-500";
+  let barColor = "bg-green-500";
+  let statusLabel = "Not busy";
+  let statusPill = "bg-green-100 text-green-700";
+
+  if (percent > 50) {
+    barColor = "bg-yellow-400";
+    statusLabel = "Moderate";
+    statusPill = "bg-yellow-100 text-yellow-700";
+  }
+
+  if (percent > 75) {
+    barColor = "bg-orange-500";
+    statusLabel = "Busy";
+    statusPill = "bg-orange-100 text-orange-700";
+  }
+
+  if (percent > 90) {
+    barColor = "bg-red-500";
+    statusLabel = "Very busy";
+    statusPill = "bg-red-100 text-red-700";
+  }
 
   return (
-    <div className="mb-4 rounded-lg border p-4 shadow">
-      <h2 className="text-lg font-semibold">{facility.LocationName}</h2>
+    <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-md">
+      <div className="mb-4 flex items-start justify-between gap-3">
+        <div>
+          <h2 className="text-lg font-bold text-gray-900">
+            {facility.LocationName}
+          </h2>
+          <p className="mt-1 text-sm text-gray-500">
+            Live occupancy and facility status
+          </p>
+        </div>
 
-      <p>
-        Status:{" "}
-        {facility.IsClosed ? (
-          <span className="text-red-500">Closed</span>
+        {isClosed ? (
+          <span className="rounded-full bg-red-100 px-3 py-1 text-xs font-semibold text-red-700">
+            Closed
+          </span>
         ) : (
-          <span className="text-green-600">Open</span>
+          <span className="rounded-full bg-green-100 px-3 py-1 text-xs font-semibold text-green-700">
+            Open
+          </span>
         )}
-      </p>
+      </div>
 
-      <p>People: {facility.LastCount}</p>
-      <p>Capacity: {facility.TotalCapacity}</p>
-      <p>Usage: {percent}%</p>
+      <div className="mb-4 grid grid-cols-2 gap-3">
+        <div className="rounded-xl bg-gray-50 p-3">
+          <p className="text-xs font-medium uppercase tracking-wide text-gray-500">
+            Current Count
+          </p>
+          <p className="mt-1 text-2xl font-bold text-gray-900">
+            {facility.LastCount}
+          </p>
+        </div>
 
-      <div className="mt-2 h-3 w-full rounded bg-gray-200">
+        <div className="rounded-xl bg-gray-50 p-3">
+          <p className="text-xs font-medium uppercase tracking-wide text-gray-500">
+            Capacity
+          </p>
+          <p className="mt-1 text-2xl font-bold text-gray-900">
+            {facility.TotalCapacity}
+          </p>
+        </div>
+      </div>
+
+      <div className="mb-2 flex items-center justify-between">
+        <p className="text-sm font-medium text-gray-700">Occupancy</p>
+        <p className="text-sm font-semibold text-gray-900">{percent}%</p>
+      </div>
+
+      <div className="h-3 w-full overflow-hidden rounded-full bg-gray-200">
         <div
-          className={`${color} h-3 rounded`}
+          className={`${barColor} h-3 rounded-full transition-all duration-500`}
           style={{ width: `${Math.min(percent, 100)}%` }}
         />
+      </div>
+
+      <div className="mt-4 flex items-center justify-between">
+        <span
+          className={`rounded-full px-3 py-1 text-xs font-semibold ${statusPill}`}
+        >
+          {statusLabel}
+        </span>
+
+        <p className="text-sm text-gray-500">
+          {facility.LastCount} / {facility.TotalCapacity}
+        </p>
       </div>
     </div>
   );

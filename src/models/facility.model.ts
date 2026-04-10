@@ -5,4 +5,5 @@ export interface Facility {
   LastCount: number;
   TotalCapacity: number;
   IsClosed: boolean;
+  LastUpdated: string;
 }
