@@ -430,14 +430,19 @@ app.get("/api/leaderboards", async (_req, res) => {
       orderBy: { value: "desc" },
     });
 
-    const leaderboard = prs.map((entry, index) => ({
+    const leaderboard = prs.map(
+      (
+        entry: { id: number; value: number; exercise: string },
+        index: number,
+      ) => ({
       userID: entry.id,
       streak: Math.round(entry.value),
       totalWorkouts: Math.round(entry.value),
       position: index + 1,
       exercise: entry.exercise,
       value: entry.value,
-    }));
+      }),
+    );
 
     res.json(leaderboard);
   } catch (err) {
