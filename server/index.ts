@@ -430,14 +430,19 @@ app.get("/api/leaderboards", async (_req, res) => {
       orderBy: { value: "desc" },
     });
 
-    const leaderboard = prs.map((entry, index) => ({
-      userID: entry.id,
-      streak: Math.round(entry.value),
-      totalWorkouts: Math.round(entry.value),
-      position: index + 1,
-      exercise: entry.exercise,
-      value: entry.value,
-    }));
+    const leaderboard = prs.map(
+      (
+        entry: { id: number; value: number; exercise: string },
+        index: number,
+      ) => ({
+        userID: entry.id,
+        streak: Math.round(entry.value),
+        totalWorkouts: Math.round(entry.value),
+        position: index + 1,
+        exercise: entry.exercise,
+        value: entry.value,
+      }),
+    );
 
     res.json(leaderboard);
   } catch (err) {
@@ -547,10 +552,41 @@ app.get("/users", async (_req, res) => {
  * (public helper route; prefer `/api/auth/register` for new accounts)
  */
 app.post("/users", async (req, res) => {
-  const { email, name } = req.body; // get data from request body
+  const {
+    email,
+    name,
+    firstName,
+    lastName,
+    password,
+  }: {
+    email?: string;
+    name?: string;
+    firstName?: string;
+    lastName?: string;
+    password?: string;
+  } = req.body;
+
+  if (!email?.trim()) {
+    res.status(400).json({ error: "Email is required." });
+    return;
+  }
+
+  const fallbackName = name?.trim() || "User";
+  const derivedFirstName = firstName?.trim() || fallbackName;
+  const derivedLastName = lastName?.trim() || "User";
+  const passwordHash = await bcrypt.hash(
+    password ?? "temporary-password-placeholder",
+    SALT_ROUNDS,
+  );
 
   const user = await prisma.user.create({
-    data: { email, name }, // insert into database
+    data: {
+      email: email.trim().toLowerCase(),
+      name: fallbackName,
+      firstName: derivedFirstName,
+      lastName: derivedLastName,
+      passwordHash,
+    }, // insert into database
   });
 
   res.json(user); // return created user
