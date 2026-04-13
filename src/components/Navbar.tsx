@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
+import UNCWlogo from "../assets/NavbarImages/UNCWlogo.png";
 
 /**
  * Top-level app navigation with auth-aware right-side actions.
@@ -63,7 +64,14 @@ function Navbar() {
           className="uncw-skew-nav-link uncw-skew-nav-link-brand uncw-nav-endcap-left self-center"
           title="Go to HawksRFit home"
         >
-          <span className="uncw-nav-endcap-label">HawksRFit</span>
+          <span className="uncw-nav-endcap-label flex items-center font-bold text-xl">
+            <img
+              src={UNCWlogo}
+              alt="UNCW Logo"
+              className="h-12 w-auto"
+            />
+            HawksRFit
+          </span>
         </Link>
         {/* Center navigation links for primary app areas. */}
         <ul className="mx-auto flex h-full flex-wrap items-stretch justify-center text-sm">
