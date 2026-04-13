@@ -65,11 +65,7 @@ function Navbar() {
           title="Go to HawksRFit home"
         >
           <span className="uncw-nav-endcap-label flex items-center font-bold text-xl">
-            <img
-              src={UNCWlogo}
-              alt="UNCW Logo"
-              className="h-12 w-auto"
-            />
+            <img src={UNCWlogo} alt="UNCW Logo" className="h-12 w-auto" />
             HawksRFit
           </span>
         </Link>
