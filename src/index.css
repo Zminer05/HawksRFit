@@ -188,7 +188,9 @@
     transform: none;
   }
 
-  .uncw-skew-nav-link:not(.uncw-nav-endcap-left):not(.uncw-nav-endcap-right):hover {
+  .uncw-skew-nav-link:not(.uncw-nav-endcap-left):not(
+      .uncw-nav-endcap-right
+    ):hover {
     z-index: 2;
     transform: skewX(-24deg);
     color: var(--uncw-navy);
