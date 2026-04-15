@@ -105,6 +105,40 @@ const validatePassword = (password: string) => {
   return "";
 };
 
+const normalizeUncwEmail = (value: string) => {
+  const trimmed = value.toLowerCase().trim();
+  if (!trimmed) return null;
+  if (trimmed.includes("@")) {
+    if (!trimmed.endsWith("@uncw.edu")) return null;
+    const [localPart] = trimmed.split("@");
+    return localPart ? trimmed : null;
+  }
+  return `${trimmed}@uncw.edu`;
+};
+
+const toDateKey = (value: Date) => value.toISOString().slice(0, 10);
+
+const previousDateKey = (dateKey: string) => {
+  const date = new Date(`${dateKey}T00:00:00.000Z`);
+  date.setUTCDate(date.getUTCDate() - 1);
+  return toDateKey(date);
+};
+
+const computeCurrentStreak = (workoutDates: Date[]) => {
+  if (workoutDates.length === 0) return 0;
+
+  const uniqueDays = Array.from(new Set(workoutDates.map(toDateKey))).sort();
+  let streak = 1;
+  let cursor = uniqueDays[uniqueDays.length - 1];
+
+  while (uniqueDays.includes(previousDateKey(cursor))) {
+    streak += 1;
+    cursor = previousDateKey(cursor);
+  }
+
+  return streak;
+};
+
 /**
  * POST /api/auth/register
  * -----------------------
@@ -158,8 +192,8 @@ app.post("/api/auth/register", async (req, res) => {
     return;
   }
 
-  const normalizedEmail = email.toLowerCase().trim();
-  if (!normalizedEmail.endsWith("@uncw.edu")) {
+  const normalizedEmail = normalizeUncwEmail(email);
+  if (!normalizedEmail) {
     res.status(400).json({ error: "Email must end in @uncw.edu." });
     return;
   }
@@ -240,7 +274,11 @@ app.post("/api/auth/login", async (req, res) => {
     return;
   }
 
-  const normalizedEmail = email.toLowerCase().trim();
+  const normalizedEmail = normalizeUncwEmail(email);
+  if (!normalizedEmail) {
+    res.status(400).json({ error: "Email must end in @uncw.edu." });
+    return;
+  }
   const user = await prisma.user.findUnique({
     where: { email: normalizedEmail },
   });
@@ -420,29 +458,199 @@ app.get("/api/users/:id/profile-image", async (req, res) => {
 });
 
 /**
- * GET /api/leaderboards
- * ---------------------
- * Generates a leaderboard from PR values
+ * POST /api/friends
+ * -----------------
+ * Adds a friendship link using a UNCW username prefix or email.
  */
-app.get("/api/leaderboards", async (_req, res) => {
+app.post("/api/friends", async (req, res) => {
+  const { userId, friendUsername, friendEmail } = req.body as {
+    userId?: number;
+    friendUsername?: string;
+    friendEmail?: string;
+  };
+
+  const currentUserId = Number(userId);
+  if (!Number.isFinite(currentUserId)) {
+    res.status(400).json({ error: "Valid userId is required." });
+    return;
+  }
+
+  const friendInput = friendUsername ?? friendEmail ?? "";
+  const normalizedFriendEmail = normalizeUncwEmail(friendInput);
+  if (!normalizedFriendEmail) {
+    res
+      .status(400)
+      .json({ error: "Friend must be a valid UNCW username/email." });
+    return;
+  }
+
   try {
-    const prs = await prisma.pR.findMany({
-      orderBy: { value: "desc" },
+    const currentUser = await prisma.user.findUnique({
+      where: { id: currentUserId },
+      select: { id: true, email: true },
+    });
+    if (!currentUser) {
+      res.status(404).json({ error: "Current user not found." });
+      return;
+    }
+
+    const friend = await prisma.user.findUnique({
+      where: { email: normalizedFriendEmail },
+      select: { id: true, email: true, firstName: true, lastName: true },
+    });
+    if (!friend) {
+      res.status(404).json({ error: "No user found for that UNCW username." });
+      return;
+    }
+
+    if (friend.id === currentUser.id) {
+      res.status(400).json({ error: "You cannot add yourself as a friend." });
+      return;
+    }
+
+    const [leftId, rightId] =
+      currentUser.id < friend.id
+        ? [currentUser.id, friend.id]
+        : [friend.id, currentUser.id];
+
+    const friendship = await prisma.friendship.upsert({
+      where: {
+        userId_friendId: {
+          userId: leftId,
+          friendId: rightId,
+        },
+      },
+      update: {},
+      create: {
+        userId: leftId,
+        friendId: rightId,
+      },
+      include: {
+        user: {
+          select: { id: true, firstName: true, lastName: true, email: true },
+        },
+        friend: {
+          select: { id: true, firstName: true, lastName: true, email: true },
+        },
+      },
     });
 
-    const leaderboard = prs.map(
-      (
-        entry: { id: number; value: number; exercise: string },
-        index: number,
-      ) => ({
-        userID: entry.id,
-        streak: Math.round(entry.value),
-        totalWorkouts: Math.round(entry.value),
-        position: index + 1,
-        exercise: entry.exercise,
-        value: entry.value,
-      }),
+    res.status(201).json({
+      friendship,
+    });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: "Unable to add friend." });
+  }
+});
+
+/**
+ * GET /api/friends
+ * ----------------
+ * Lists friend users for a given user.
+ */
+app.get("/api/friends", async (req, res) => {
+  const userId = Number(req.query.userId);
+  if (!Number.isFinite(userId)) {
+    res
+      .status(400)
+      .json({ error: "Valid userId query parameter is required." });
+    return;
+  }
+
+  try {
+    const friendships = await prisma.friendship.findMany({
+      where: {
+        OR: [{ userId }, { friendId: userId }],
+      },
+      include: {
+        user: {
+          select: { id: true, firstName: true, lastName: true, email: true },
+        },
+        friend: {
+          select: { id: true, firstName: true, lastName: true, email: true },
+        },
+      },
+    });
+
+    const friends = friendships.map((link) =>
+      link.userId === userId ? link.friend : link.user,
     );
+
+    res.json(friends);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: "Unable to load friends." });
+  }
+});
+
+/**
+ * GET /api/leaderboards
+ * ---------------------
+ * Generates a leaderboard by consecutive-day workout streaks
+ * among the logged-in user and their friends.
+ */
+app.get("/api/leaderboards", async (req, res) => {
+  const userId = Number(req.query.userId);
+  if (!Number.isFinite(userId)) {
+    res
+      .status(400)
+      .json({ error: "Valid userId query parameter is required." });
+    return;
+  }
+
+  try {
+    const friendships = await prisma.friendship.findMany({
+      where: {
+        OR: [{ userId }, { friendId: userId }],
+      },
+      select: { userId: true, friendId: true },
+    });
+
+    const participantIds = new Set<number>([userId]);
+    friendships.forEach((link) => {
+      participantIds.add(link.userId === userId ? link.friendId : link.userId);
+    });
+
+    const users = await prisma.user.findMany({
+      where: { id: { in: Array.from(participantIds) } },
+      select: { id: true, firstName: true, lastName: true, email: true },
+    });
+
+    const workouts = await prisma.workout.findMany({
+      where: { userId: { in: Array.from(participantIds) } },
+      select: { userId: true, performedAt: true },
+      orderBy: { performedAt: "desc" },
+    });
+
+    const workoutsByUser = new Map<number, Date[]>();
+    for (const workout of workouts) {
+      const existing = workoutsByUser.get(workout.userId) ?? [];
+      existing.push(workout.performedAt);
+      workoutsByUser.set(workout.userId, existing);
+    }
+
+    const leaderboard = users
+      .map((user) => {
+        const dates = workoutsByUser.get(user.id) ?? [];
+        return {
+          userId: user.id,
+          name: `${user.firstName} ${user.lastName}`.trim(),
+          email: user.email,
+          streak: computeCurrentStreak(dates),
+          totalWorkouts: dates.length,
+        };
+      })
+      .sort(
+        (a, b) =>
+          b.streak - a.streak ||
+          b.totalWorkouts - a.totalWorkouts ||
+          a.name.localeCompare(b.name),
+      )
+      .map((entry, index) => ({
+        ...entry,
+        position: index + 1,
+      }));
 
     res.json(leaderboard);
   } catch (err) {
@@ -597,34 +805,41 @@ app.post("/users", async (req, res) => {
 // before full authentication/user selection is implemented.
 app.post("/api/workouts", async (req, res) => {
   try {
-    const { name, exercises } = req.body;
+    const { name, exercises, userId, performedAt } = req.body;
+    const normalizedUserId = Number(userId);
+
+    if (!Number.isFinite(normalizedUserId)) {
+      res.status(400).json({ error: "Valid userId is required." });
+      return;
+    }
 
     if (!name || !Array.isArray(exercises) || exercises.length === 0) {
       res.status(400).json({ error: "Missing required workout data." });
       return;
     }
 
-    let testUser = await prisma.user.findUnique({
-      where: { email: "demo.user@hawksrfit.com" },
+    const user = await prisma.user.findUnique({
+      where: { id: normalizedUserId },
+      select: { id: true },
     });
 
-    if (!testUser) {
-      testUser = await prisma.user.create({
-        data: {
-          email: "demo.user@hawksrfit.com",
-          name: "Demo User",
-          firstName: "Demo",
-          lastName: "User",
-          passwordHash: "demo-password-placeholder",
-        },
-      });
+    if (!user) {
+      res.status(404).json({ error: "User not found." });
+      return;
+    }
+
+    const parsedPerformedAt = performedAt ? new Date(performedAt) : new Date();
+    if (Number.isNaN(parsedPerformedAt.getTime())) {
+      res.status(400).json({ error: "Invalid performedAt date." });
+      return;
     }
 
     const workout = await prisma.workout.create({
       data: {
         name,
         muscleGroup: "Mixed",
-        userId: testUser.id,
+        userId: normalizedUserId,
+        performedAt: parsedPerformedAt,
         exercises: {
           create: exercises.map(
             (exercise: {
@@ -656,7 +871,9 @@ app.post("/api/workouts", async (req, res) => {
 // GET all workouts with exercises
 app.get("/api/workouts", async (req, res) => {
   try {
+    const userId = Number(req.query.userId);
     const workouts = await prisma.workout.findMany({
+      where: Number.isFinite(userId) ? { userId } : {},
       include: {
         exercises: true,
       },

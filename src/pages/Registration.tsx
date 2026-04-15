@@ -9,6 +9,12 @@ import { Link, useNavigate } from "react-router-dom";
  * @returns Registration page JSX for new users.
  */
 function Registration() {
+  const normalizeUncwEmailInput = (value: string) => {
+    const trimmed = value.toLowerCase().trim();
+    if (!trimmed) return "";
+    return trimmed.includes("@") ? trimmed : `${trimmed}@uncw.edu`;
+  };
+
   type AuthUser = {
     id: number;
     firstName: string;
@@ -79,7 +85,7 @@ function Registration() {
 
     if (!email.trim()) {
       nextErrors.push("UNCW email is required.");
-    } else if (!email.toLowerCase().endsWith("@uncw.edu")) {
+    } else if (!normalizeUncwEmailInput(email).endsWith("@uncw.edu")) {
       nextErrors.push("Email must end in @uncw.edu.");
     }
 
@@ -115,7 +121,7 @@ function Registration() {
       const response = await postAuth("register", {
         firstName: firstName.trim(),
         lastName: lastName.trim(),
-        email: email.toLowerCase().trim(),
+        email: normalizeUncwEmailInput(email),
         password,
         confirmPassword,
       });
@@ -215,11 +221,11 @@ function Registration() {
                 </label>
                 <input
                   id="email"
-                  type="email"
+                  type="text"
                   name="email"
                   value={email}
                   onChange={(event) => setEmail(event.target.value)}
-                  placeholder="student@uncw.edu"
+                  placeholder="UNCW username (example: ldr8238)"
                   className="uncw-input"
                   autoComplete="email"
                   inputMode="email"
