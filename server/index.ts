@@ -478,7 +478,9 @@ app.post("/api/friends", async (req, res) => {
   const friendInput = friendUsername ?? friendEmail ?? "";
   const normalizedFriendEmail = normalizeUncwEmail(friendInput);
   if (!normalizedFriendEmail) {
-    res.status(400).json({ error: "Friend must be a valid UNCW username/email." });
+    res
+      .status(400)
+      .json({ error: "Friend must be a valid UNCW username/email." });
     return;
   }
 
@@ -524,7 +526,9 @@ app.post("/api/friends", async (req, res) => {
         friendId: rightId,
       },
       include: {
-        user: { select: { id: true, firstName: true, lastName: true, email: true } },
+        user: {
+          select: { id: true, firstName: true, lastName: true, email: true },
+        },
         friend: {
           select: { id: true, firstName: true, lastName: true, email: true },
         },
@@ -548,7 +552,9 @@ app.post("/api/friends", async (req, res) => {
 app.get("/api/friends", async (req, res) => {
   const userId = Number(req.query.userId);
   if (!Number.isFinite(userId)) {
-    res.status(400).json({ error: "Valid userId query parameter is required." });
+    res
+      .status(400)
+      .json({ error: "Valid userId query parameter is required." });
     return;
   }
 
@@ -558,7 +564,9 @@ app.get("/api/friends", async (req, res) => {
         OR: [{ userId }, { friendId: userId }],
       },
       include: {
-        user: { select: { id: true, firstName: true, lastName: true, email: true } },
+        user: {
+          select: { id: true, firstName: true, lastName: true, email: true },
+        },
         friend: {
           select: { id: true, firstName: true, lastName: true, email: true },
         },
@@ -585,7 +593,9 @@ app.get("/api/friends", async (req, res) => {
 app.get("/api/leaderboards", async (req, res) => {
   const userId = Number(req.query.userId);
   if (!Number.isFinite(userId)) {
-    res.status(400).json({ error: "Valid userId query parameter is required." });
+    res
+      .status(400)
+      .json({ error: "Valid userId query parameter is required." });
     return;
   }
 

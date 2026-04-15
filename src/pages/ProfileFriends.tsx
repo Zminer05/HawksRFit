@@ -22,7 +22,9 @@ export default function ProfileFriendsPage() {
   const [message, setMessage] = useState("");
 
   const loadFriends = async (userId: number) => {
-    const response = await fetch(`http://localhost:3000/api/friends?userId=${userId}`);
+    const response = await fetch(
+      `http://localhost:3000/api/friends?userId=${userId}`,
+    );
     if (!response.ok) {
       throw new Error("Unable to load friends.");
     }
@@ -101,7 +103,11 @@ export default function ProfileFriendsPage() {
             placeholder="example: ldr8238"
             className="uncw-input max-w-xs"
           />
-          <button type="button" onClick={handleAddFriend} className="uncw-btn-primary">
+          <button
+            type="button"
+            onClick={handleAddFriend}
+            className="uncw-btn-primary"
+          >
             Add friend
           </button>
           <button
