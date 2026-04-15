@@ -1,7 +1,8 @@
 export interface LeaderboardEntry {
-  userID: number;
+  userId: number;
+  name: string;
+  email: string;
   streak: number;
-  // Not sure if we are going to calculate position on the backend or frontend
-  //   position: number;
   totalWorkouts: number;
+  position: number;
 }

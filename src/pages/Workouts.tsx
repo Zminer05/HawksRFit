@@ -64,7 +64,12 @@ function Workouts() {
   useEffect(() => {
     const fetchWorkouts = async () => {
       try {
-        const response = await fetch("http://localhost:3000/api/workouts");
+        const rawUserId = localStorage.getItem("userId");
+        const userId = rawUserId ? Number.parseInt(rawUserId, 10) : Number.NaN;
+        const query = Number.isFinite(userId) ? `?userId=${userId}` : "";
+        const response = await fetch(
+          `http://localhost:3000/api/workouts${query}`,
+        );
 
         if (!response.ok) {
           throw new Error("Failed to fetch workouts.");
@@ -104,7 +109,7 @@ function Workouts() {
                 key={workout.id}
                 className="rounded-xl border border-gray-300 bg-white p-6 shadow"
               >
-                <h3 className="text-2xl font-bold text-teal-600">
+                <h3 className="text-2xl font-bold text-[var(--uncw-teal)]">
                   {workout.name}
                 </h3>
 
