@@ -153,7 +153,7 @@ const AbsWorkoutPage: React.FC = () => {
         Back to Workout Selection
       </button>
 
-      <h1 className="text-3xl font-bold text-teal-600 text-center mb-2">
+      <h1 className="text-3xl font-bold text-[var(--uncw-teal)] text-center mb-2">
         Abs Workout
       </h1>
 
@@ -166,7 +166,7 @@ const AbsWorkoutPage: React.FC = () => {
         {exercises.map((exercise) => (
           <div
             key={exercise.id}
-            className="bg-teal-500 rounded-2xl shadow-lg 
+            className="rounded-2xl shadow-lg bg-[var(--uncw-teal)] 
                        hover:scale-105 hover:shadow-xl 
                        transition-all duration-200 
                        flex flex-col justify-between p-6
@@ -215,7 +215,7 @@ const AbsWorkoutPage: React.FC = () => {
             {/* Add exercise to current workout */}
             <button
               onClick={() => handleAddExercise(exercise)}
-              className="bg-white text-teal-600 font-semibold rounded-xl py-2 px-4 hover:bg-gray-100 transition"
+              className="uncw-btn-primary w-full"
             >
               Add to Workout
             </button>

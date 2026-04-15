@@ -30,6 +30,9 @@ const WorkoutSidebar = () => {
    * Tracks whether a save request is currently in progress.
    */
   const [isSaving, setIsSaving] = useState(false);
+  const [performedDate, setPerformedDate] = useState(
+    new Date().toISOString().slice(0, 10),
+  );
 
   /**
    * saveWorkout
@@ -65,6 +68,13 @@ const WorkoutSidebar = () => {
       return;
     }
 
+    const rawUserId = localStorage.getItem("userId");
+    const userId = rawUserId ? Number.parseInt(rawUserId, 10) : Number.NaN;
+    if (!Number.isFinite(userId)) {
+      alert("Please log in again before saving a workout.");
+      return;
+    }
+
     setIsSaving(true);
 
     try {
@@ -75,6 +85,8 @@ const WorkoutSidebar = () => {
         },
         body: JSON.stringify({
           name: workoutName,
+          userId,
+          performedAt: `${performedDate}T12:00:00.000Z`,
           exercises,
         }),
       });
@@ -85,6 +97,7 @@ const WorkoutSidebar = () => {
 
       alert("Workout saved!");
       clearWorkout();
+      setPerformedDate(new Date().toISOString().slice(0, 10));
     } catch (error) {
       console.error("Error saving workout:", error);
       alert("Failed to save workout");
@@ -95,7 +108,9 @@ const WorkoutSidebar = () => {
 
   return (
     <aside className="w-1/4 min-h-screen bg-gray-100 p-6 shadow-lg">
-      <h2 className="text-xl font-bold mb-4 text-teal-600">Current Workout</h2>
+      <h2 className="text-xl font-bold mb-4 text-[var(--uncw-teal)]">
+        Current Workout
+      </h2>
 
       <input
         type="text"
@@ -104,6 +119,21 @@ const WorkoutSidebar = () => {
         onChange={(e) => setWorkoutName(e.target.value)}
         className="w-full mb-4 p-2 rounded border border-gray-300 text-black"
       />
+      <div className="mb-4">
+        <label
+          htmlFor="performed-date"
+          className="mb-1 block text-sm font-medium text-gray-700"
+        >
+          Workout date
+        </label>
+        <input
+          id="performed-date"
+          type="date"
+          value={performedDate}
+          onChange={(event) => setPerformedDate(event.target.value)}
+          className="w-full rounded border border-gray-300 p-2 text-black"
+        />
+      </div>
 
       <div className="space-y-3">
         {exercises.length === 0 ? (
@@ -140,7 +170,7 @@ const WorkoutSidebar = () => {
       <button
         onClick={saveWorkout}
         disabled={isSaving}
-        className="w-full bg-teal-600 text-white py-2 rounded-lg hover:bg-teal-700 disabled:bg-gray-400"
+        className="uncw-btn-teal w-full disabled:bg-gray-400"
       >
         {isSaving ? "Saving..." : "Save Workout"}
       </button>
