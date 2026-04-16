@@ -163,7 +163,7 @@
   .uncw-skew-nav-link-brand {
     min-width: 12rem;
     color: var(--uncw-yellow);
-    margin-left: 0;
+    margin-left: -1.5rem;
   }
 
   .uncw-skew-nav-link-home {
@@ -177,13 +177,14 @@
 
   .uncw-nav-endcap-left {
     margin-left: 0;
-    transform: none;
-    clip-path: polygon(0 0, 100% 0, calc(100% - 1.1rem) 100%, 0% 100%);
+    transform: skewX(-24deg);
+    clip-path: none;
   }
 
   .uncw-nav-endcap-right {
-    transform: none;
-    clip-path: polygon(1.1rem 0, 100% 0, 100% 100%, 0% 100%);
+    margin-right: 0;
+    transform: skewX(-24deg);
+    clip-path: none;
   }
 
   .uncw-nav-endcap-left:hover,
