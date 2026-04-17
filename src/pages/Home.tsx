@@ -103,18 +103,15 @@ function Home() {
           <section className="uncw-card p-6">
             <div className="flex items-center justify-between">
               <div>
-                <h2 className="text-2xl font-bold text-[#003057]">
+                <h2 className="text-2xl font-bold text-[var(--uncw-text)]">
                   Leaderboards
                 </h2>
-                <p className="mt-1 text-sm text-slate-600">
+                <p className="mt-1 text-sm text-[var(--uncw-text-muted)]">
                   Top users ranked by workout streak.
                 </p>
               </div>
 
-              <Link
-                to="/leaderboards"
-                className="rounded-xl bg-[#003057] px-4 py-2 text-sm font-semibold text-white hover:bg-[#0A4A6B] hover:scale-105 hover:shadow-xl"
-              >
+              <Link to="/leaderboards" className="uncw-btn-primary">
                 View More
               </Link>
             </div>
@@ -131,20 +128,22 @@ function Home() {
                * Displays fallback message if no data is available.
                */}
               {!leaderboardError && topThree.length === 0 && (
-                <p className="text-slate-600">No leaderboard data yet.</p>
+                <p className="text-[var(--uncw-text-muted)]">
+                  No leaderboard data yet.
+                </p>
               )}
 
               {/**Displays top three leaderboard entries. */}
               {topThree.map((entry) => (
                 <div
                   key={entry.userId}
-                  className="flex items-center justify-between rounded-xl border border-slate-200 bg-white px-4 py-3 shadow-sm"
+                  className="flex items-center justify-between rounded-xl border border-[var(--uncw-border)] bg-[var(--uncw-surface-soft)] px-4 py-3 shadow-sm"
                 >
                   <div className="flex items-center gap-3">
                     {/**
                      * Displays ranking position.
                      */}
-                    <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#003057] text-sm font-bold text-white">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[var(--uncw-navy)] text-sm font-bold text-white">
                       #{entry.position}
                     </div>
 
@@ -152,8 +151,12 @@ function Home() {
                       {/**
                        * Displays user name and email.
                        */}
-                      <p className="font-medium text-[#003057]">{entry.name}</p>
-                      <p className="text-xs text-slate-500">{entry.email}</p>
+                      <p className="font-medium text-[var(--uncw-text)]">
+                        {entry.name}
+                      </p>
+                      <p className="text-xs text-[var(--uncw-text-muted)]">
+                        {entry.email}
+                      </p>
                     </div>
                   </div>
 
@@ -161,10 +164,10 @@ function Home() {
                     {/**
                      * Displays user stats.
                      */}
-                    <p className="text-sm font-semibold text-slate-900">
+                    <p className="text-sm font-semibold text-[var(--uncw-text)]">
                       {entry.streak} streak
                     </p>
-                    <p className="text-xs text-slate-500">
+                    <p className="text-xs text-[var(--uncw-text-muted)]">
                       {entry.totalWorkouts} workouts
                     </p>
                   </div>
@@ -176,38 +179,52 @@ function Home() {
           <section className="uncw-card p-6">
             <div className="flex items-center justify-between">
               <div>
-                <h2 className="text-2xl font-bold text-[#003057]">
+                <h2 className="text-2xl font-bold text-[var(--uncw-text)]">
                   Workout Split
                 </h2>
-                <p className="mt-1 text-sm text-slate-600">
+                <p className="mt-1 text-sm text-[var(--uncw-text-muted)]">
                   Plan and organize your weekly routine.
                 </p>
               </div>
 
-              <Link
-                to="/workout-split"
-                className="rounded-xl bg-[#003057] px-4 py-2 text-sm font-semibold text-white hover:bg-[#0A4A6B] hover:scale-105 hover:shadow-xl"
-              >
+              <Link to="/workout-split" className="uncw-btn-primary">
                 View More
               </Link>
             </div>
-            // Placeholder content for workout split preview
+
+            {/* Placeholder content for workout split preview */}
             <div className="mt-6 grid grid-cols-2 gap-3">
-              <div className="rounded-xl bg-[#F4F9FB] p-4 text-center">
-                <p className="text-sm font-semibold text-[#003057]">Day 1</p>
-                <p className="mt-1 text-lg font-bold text-slate-900">Push</p>
+              <div className="rounded-xl border border-[var(--uncw-border)] bg-[var(--uncw-surface-soft)] p-4 text-center">
+                <p className="text-sm font-semibold text-[var(--uncw-teal)]">
+                  Day 1
+                </p>
+                <p className="mt-1 text-lg font-bold text-[var(--uncw-text)]">
+                  Push
+                </p>
               </div>
-              <div className="rounded-xl bg-[#F4F9FB] p-4 text-center">
-                <p className="text-sm font-semibold text-[#003057]">Day 2</p>
-                <p className="mt-1 text-lg font-bold text-slate-900">Pull</p>
+              <div className="rounded-xl border border-[var(--uncw-border)] bg-[var(--uncw-surface-soft)] p-4 text-center">
+                <p className="text-sm font-semibold text-[var(--uncw-teal)]">
+                  Day 2
+                </p>
+                <p className="mt-1 text-lg font-bold text-[var(--uncw-text)]">
+                  Pull
+                </p>
               </div>
-              <div className="rounded-xl bg-[#F4F9FB] p-4 text-center">
-                <p className="text-sm font-semibold text-[#003057]">Day 3</p>
-                <p className="mt-1 text-lg font-bold text-slate-900">Legs</p>
+              <div className="rounded-xl border border-[var(--uncw-border)] bg-[var(--uncw-surface-soft)] p-4 text-center">
+                <p className="text-sm font-semibold text-[var(--uncw-teal)]">
+                  Day 3
+                </p>
+                <p className="mt-1 text-lg font-bold text-[var(--uncw-text)]">
+                  Legs
+                </p>
               </div>
-              <div className="rounded-xl bg-[#F4F9FB] p-4 text-center">
-                <p className="text-sm font-semibold text-[#003057]">Day 4</p>
-                <p className="mt-1 text-lg font-bold text-slate-900">Core</p>
+              <div className="rounded-xl border border-[var(--uncw-border)] bg-[var(--uncw-surface-soft)] p-4 text-center">
+                <p className="text-sm font-semibold text-[var(--uncw-teal)]">
+                  Day 4
+                </p>
+                <p className="mt-1 text-lg font-bold text-[var(--uncw-text)]">
+                  Core
+                </p>
               </div>
             </div>
           </section>
@@ -215,46 +232,43 @@ function Home() {
           <section className="uncw-card p-6">
             <div className="flex items-center justify-between">
               <div>
-                <h2 className="text-2xl font-bold text-[#003057]">
+                <h2 className="text-2xl font-bold text-[var(--uncw-text)]">
                   Rec Updates
                 </h2>
-                <p className="mt-1 text-sm text-slate-600">
+                <p className="mt-1 text-sm text-[var(--uncw-text-muted)]">
                   Quick look at important updates and announcements.
                 </p>
               </div>
 
-              <Link
-                to="/rec-updates"
-                className="rounded-xl bg-[#003057] px-4 py-2 text-sm font-semibold text-white hover:bg-[#0A4A6B] hover:scale-105 hover:shadow-xl"
-              >
+              <Link to="/rec-updates" className="uncw-btn-primary">
                 View More
               </Link>
             </div>
 
             <div className="mt-6 space-y-3">
-              <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
-                <p className="text-sm font-semibold text-[#003057]">
+              <div className="rounded-xl border border-[var(--uncw-border)] bg-[var(--uncw-surface-soft)] p-4 shadow-sm">
+                <p className="text-sm font-semibold text-[var(--uncw-text)]">
                   Facility Hours
                 </p>
-                <p className="mt-1 text-sm text-slate-600">
+                <p className="mt-1 text-sm text-[var(--uncw-text-muted)]">
                   Check adjusted hours for upcoming events and holidays.
                 </p>
               </div>
 
-              <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
-                <p className="text-sm font-semibold text-[#003057]">
+              <div className="rounded-xl border border-[var(--uncw-border)] bg-[var(--uncw-surface-soft)] p-4 shadow-sm">
+                <p className="text-sm font-semibold text-[var(--uncw-text)]">
                   Equipment Updates
                 </p>
-                <p className="mt-1 text-sm text-slate-600">
+                <p className="mt-1 text-sm text-[var(--uncw-text-muted)]">
                   Stay informed on maintenance and newly available equipment.
                 </p>
               </div>
 
-              <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
-                <p className="text-sm font-semibold text-[#003057]">
+              <div className="rounded-xl border border-[var(--uncw-border)] bg-[var(--uncw-surface-soft)] p-4 shadow-sm">
+                <p className="text-sm font-semibold text-[var(--uncw-text)]">
                   Upcoming Events
                 </p>
-                <p className="mt-1 text-sm text-slate-600">
+                <p className="mt-1 text-sm text-[var(--uncw-text-muted)]">
                   See featured programs, classes, and rec center activities.
                 </p>
               </div>

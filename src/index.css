@@ -183,7 +183,7 @@
   }
 
   .uncw-skew-nav-link {
-    @apply relative inline-flex h-full min-h-full min-w-[9.5rem] items-center justify-center overflow-hidden px-6 py-3 text-sm font-semibold transition-all duration-200 ease-out;
+    @apply relative inline-flex h-full min-h-full min-w-[8.25rem] items-center justify-center overflow-hidden px-[1.125rem] py-3 text-sm font-semibold transition-all duration-200 ease-out;
     margin-left: -0.7rem;
     color: color-mix(in srgb, white 86%, var(--uncw-navy));
     background: linear-gradient(
@@ -201,9 +201,9 @@
   }
 
   .uncw-skew-nav-link-brand {
-    min-width: 12rem;
+    min-width: 10.5rem;
     color: var(--uncw-yellow);
-    margin-left: -1.5rem;
+    margin-left: -0.75rem;
   }
 
   .uncw-skew-nav-link-home {
@@ -211,20 +211,20 @@
   }
 
   .uncw-skew-nav-link-login {
-    min-width: 8rem;
+    min-width: 7rem;
     color: color-mix(in srgb, white 92%, var(--uncw-navy));
   }
 
   .uncw-nav-endcap-left {
     margin-left: 0;
-    transform: skewX(-24deg);
-    clip-path: none;
+    transform: none;
+    clip-path: polygon(0 0, 100% 0, calc(100% - 1.1rem) 100%, 0 100%);
   }
 
   .uncw-nav-endcap-right {
     margin-right: 0;
-    transform: skewX(-24deg);
-    clip-path: none;
+    transform: none;
+    clip-path: polygon(1.1rem 0, 100% 0, 100% 100%, 0 100%);
   }
 
   .uncw-nav-endcap-left:hover,
@@ -248,9 +248,18 @@
     transform: none;
   }
 
+  .uncw-nav-straight {
+    transform: none;
+    margin-left: 0;
+  }
+
+  .uncw-nav-straight .uncw-skew-nav-link-label {
+    transform: none;
+  }
+
   .uncw-skew-nav-link:not(.uncw-nav-endcap-left):not(
       .uncw-nav-endcap-right
-    ):hover {
+    ):not(.uncw-nav-straight):hover {
     z-index: 2;
     transform: skewX(-24deg);
     color: var(--uncw-navy);
@@ -277,6 +286,24 @@
   .uncw-skew-nav-link-label {
     display: inline-block;
     transform: skewX(24deg);
+  }
+
+  @media (max-width: 1280px) {
+    .uncw-skew-nav-link {
+      min-width: 7.25rem;
+      padding-left: 0.85rem;
+      padding-right: 0.85rem;
+      font-size: 0.8rem;
+    }
+
+    .uncw-skew-nav-link-brand {
+      min-width: 9.5rem;
+      margin-left: -0.4rem;
+    }
+
+    .uncw-skew-nav-link-login {
+      min-width: 6.5rem;
+    }
   }
 
   .theme-switch {
@@ -340,8 +367,10 @@
     color: color-mix(in srgb, var(--uncw-yellow) 95%, white);
   }
 
-  :root[data-theme="dark"] .uncw-skew-nav-link-login,
-  :root[data-theme="dark"] .uncw-skew-nav-link-home {
+  :root[data-theme="dark"]
+    .uncw-skew-nav-link-login:not(.uncw-skew-nav-link-active),
+  :root[data-theme="dark"]
+    .uncw-skew-nav-link-home:not(.uncw-skew-nav-link-active) {
     color: color-mix(in srgb, white 92%, var(--uncw-navy));
   }
 

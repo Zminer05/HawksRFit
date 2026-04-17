@@ -58,11 +58,11 @@ function Navbar() {
       className="w-full border-b border-[#0A4A6B] bg-[#003057] shadow-sm"
       aria-label="Main navigation"
     >
-      <div className="flex h-20 w-full items-stretch gap-4">
+      <div className="flex h-20 w-full items-stretch gap-2 px-1">
         <Link
           to="/"
           className={
-            "uncw-skew-nav-link uncw-skew-nav-link-brand self-center !-ml-6"
+            "uncw-skew-nav-link uncw-skew-nav-link-brand uncw-nav-straight uncw-nav-endcap-left h-full"
           }
           title="Go to HawksRFit home"
         >
@@ -122,14 +122,14 @@ function Navbar() {
 
         {/* Right-side authenticated menu (profile icon + dropdown actions). */}
         {isLoggedIn && (
-          <div className="relative z-40 self-center" ref={menuRef}>
+          <div className="relative z-40 h-full self-stretch" ref={menuRef}>
             <button
               type="button"
               title="Open profile menu"
               aria-label="Open profile menu"
               aria-expanded={isMenuOpen}
               onClick={() => setIsMenuOpen((prev) => !prev)}
-              className={`uncw-skew-nav-link uncw-skew-nav-link-login self-center -mr-4 ${
+              className={`uncw-skew-nav-link uncw-skew-nav-link-login uncw-nav-straight uncw-nav-endcap-right h-full min-h-full ${
                 isOnProfileRoute ? "uncw-skew-nav-link-active" : ""
               }`}
             >
@@ -166,33 +166,33 @@ function Navbar() {
 
             {/* Profile dropdown actions for account-related pages. */}
             {isMenuOpen && (
-              <div className="absolute right-0 z-50 mt-2 w-56 rounded-xl border border-[#B9DDE0] bg-white p-2 text-sm shadow-xl">
+              <div className="absolute right-0 z-50 mt-2 w-56 rounded-xl border border-[var(--uncw-card-border)] bg-[var(--uncw-card-bg)] p-2 text-sm shadow-xl backdrop-blur">
                 <Link
                   to="/profile/info"
                   onClick={() => setIsMenuOpen(false)}
-                  className="block rounded-lg px-3 py-2 text-slate-700 transition hover:bg-[#F4F9FB] hover:text-[#003057]"
+                  className="block rounded-lg px-3 py-2 text-[var(--uncw-text)] transition hover:bg-[var(--uncw-surface-soft)] hover:text-[var(--uncw-teal)]"
                 >
                   Edit profile
                 </Link>
                 <Link
                   to="/profile/friends"
                   onClick={() => setIsMenuOpen(false)}
-                  className="block rounded-lg px-3 py-2 text-slate-700 transition hover:bg-[#F4F9FB] hover:text-[#003057]"
+                  className="block rounded-lg px-3 py-2 text-[var(--uncw-text)] transition hover:bg-[var(--uncw-surface-soft)] hover:text-[var(--uncw-teal)]"
                 >
                   Friends list
                 </Link>
                 <Link
                   to="/profile/pr"
                   onClick={() => setIsMenuOpen(false)}
-                  className="block rounded-lg px-3 py-2 text-slate-700 transition hover:bg-[#F4F9FB] hover:text-[#003057]"
+                  className="block rounded-lg px-3 py-2 text-[var(--uncw-text)] transition hover:bg-[var(--uncw-surface-soft)] hover:text-[var(--uncw-teal)]"
                 >
                   Personal records
                 </Link>
-                <div className="my-2 h-px bg-slate-200" />
+                <div className="my-2 h-px bg-white/15" />
                 <button
                   type="button"
                   onClick={handleLogout}
-                  className="block w-full rounded-lg px-3 py-2 text-left text-red-600 transition hover:bg-red-50"
+                  className="block w-full rounded-lg px-3 py-2 text-left text-red-400 transition hover:bg-red-500/10"
                 >
                   Log out
                 </button>
@@ -205,7 +205,7 @@ function Navbar() {
         {!isLoggedIn && (
           <Link
             to="/login"
-            className={`uncw-skew-nav-link uncw-skew-nav-link-login self-center -mr-4 ${isActive("/login") ? "uncw-skew-nav-link-active" : ""}`}
+            className={`uncw-skew-nav-link uncw-skew-nav-link-login uncw-nav-endcap-right h-full min-h-full ${isActive("/login") ? "uncw-skew-nav-link-active" : ""}`}
             title="Log in to HawksRFit"
           >
             <span className="uncw-skew-nav-link-label">Login</span>
