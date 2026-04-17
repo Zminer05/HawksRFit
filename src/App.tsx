@@ -7,6 +7,7 @@ import { WorkoutProvider } from "./context/WorkoutContext";
 import WorkoutLayout from "./components/WorkoutLayout";
 
 //Page imports
+import LiveRecData from "./pages/LiveRecData";
 import Leaderboards from "./pages/Leaderboards";
 import Login from "./pages/Login";
 import RecUpdates from "./pages/RecUpdates";
@@ -46,6 +47,7 @@ function App() {
         <main className="flex-1">
           <Routes>
             {/* Main navigation routes */}
+            <Route path="/live-rec-data" element={<LiveRecData />} />
             <Route path="/leaderboards" element={<Leaderboards />} />
             <Route path="/login" element={<Login />} />
             <Route path="/" element={<Home />} />
