@@ -58,8 +58,9 @@ function Home() {
   if (loading) {
     return (
       <div className="p-6">
-        {" "}
-        <p className="text-gray-600">Loading live rec center data...</p>
+        <p className="text-[var(--uncw-text-muted)]">
+          Loading live rec center data...
+        </p>
       </div>
     );
   }
@@ -70,7 +71,6 @@ function Home() {
   if (error) {
     return (
       <div className="p-6">
-        {" "}
         <p className="rounded-xl border border-red-200 bg-red-50 p-4 text-red-700">
           {error}
         </p>
@@ -95,22 +95,22 @@ function Home() {
     : 0;
 
   return (
-    <main className="min-h-screen bg-gray-50 p-6">
+    <main className="app-shell px-6 py-6">
       <div className="mx-auto max-w-7xl">
         {/* Header and summary section */}
-        <section className="mb-8 rounded-3xl bg-white p-6 shadow-sm">
+        <section className="uncw-card mb-8 rounded-3xl p-6 shadow-sm">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
             <div>
-              <h1 className="text-3xl font-bold text-gray-900">
+              <h1 className="text-3xl font-bold text-[var(--uncw-text)]">
                 Live Rec Center Busyness
               </h1>
-              <p className="mt-2 text-gray-600">
+              <p className="mt-2 text-[var(--uncw-text-muted)]">
                 Check how busy each area is before heading to the gym.
               </p>
 
               {/** Last updated timestamp */}
               {lastUpdated && (
-                <p className="mt-2 text-sm text-gray-500">
+                <p className="mt-2 text-sm text-[var(--uncw-text-muted)]">
                   Last updated: {lastUpdated.toLocaleTimeString()}
                 </p>
               )}
@@ -118,23 +118,29 @@ function Home() {
 
             {/* Summary cards */}
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-              <div className="rounded-2xl bg-blue-50 p-4">
-                <p className="text-sm text-blue-700">Open Facilities</p>
-                <p className="text-2xl font-bold text-blue-900">
+              <div className="rounded-2xl bg-[var(--uncw-surface-soft)] p-4">
+                <p className="text-sm text-[var(--uncw-text-muted)]">
+                  Open Facilities
+                </p>
+                <p className="text-2xl font-bold text-[var(--uncw-text)]">
                   {openFacilities}
                 </p>
               </div>
 
-              <div className="rounded-2xl bg-green-50 p-4">
-                <p className="text-sm text-green-700">People Inside</p>
-                <p className="text-2xl font-bold text-green-900">
+              <div className="rounded-2xl bg-[var(--uncw-surface-soft)] p-4">
+                <p className="text-sm text-[var(--uncw-text-muted)]">
+                  People Inside
+                </p>
+                <p className="text-2xl font-bold text-[var(--uncw-text)]">
                   {totalPeople}
                 </p>
               </div>
 
-              <div className="rounded-2xl bg-purple-50 p-4">
-                <p className="text-sm text-purple-700">Overall Occupancy</p>
-                <p className="text-2xl font-bold text-purple-900">
+              <div className="rounded-2xl bg-[var(--uncw-surface-soft)] p-4">
+                <p className="text-sm text-[var(--uncw-text-muted)]">
+                  Overall Occupancy
+                </p>
+                <p className="text-2xl font-bold text-[var(--uncw-text)]">
                   {overallPercent}%
                 </p>
               </div>

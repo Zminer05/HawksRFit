@@ -9,7 +9,7 @@ function ReportMachine() {
       <div className="app-container">
         <div className="mx-auto w-full max-w-2xl uncw-card p-8">
           <h1 className="app-title">Report a Broken Machine</h1>
-          <p className="mb-8 text-sm text-slate-600">
+          <p className="mb-8 text-sm text-[var(--uncw-text-muted)]">
             Let us know what equipment is broken so we can fix it quickly.
           </p>
 
@@ -83,7 +83,7 @@ function ReportMachine() {
           </form>
 
           {isSubmitted && (
-            <p className="mt-6 rounded-lg bg-[#E7F6F8] px-4 py-3 text-[#0A4A6B]">
+            <p className="mt-6 rounded-lg border border-[var(--uncw-border)] bg-[var(--uncw-surface-soft)] px-4 py-3 text-[var(--uncw-text)]">
               Thanks. Your report has been submitted.
             </p>
           )}

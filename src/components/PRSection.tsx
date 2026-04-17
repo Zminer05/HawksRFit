@@ -104,24 +104,35 @@ export default function PRSection({ exercises, userId }: PRSectionProps) {
 
   return (
     <div className="space-y-6">
-      <h2 className="text-xl font-semibold text-[#003057]">Personal Record</h2>
+      <h2 className="text-xl font-semibold text-[var(--uncw-text)]">
+        Personal Record
+      </h2>
 
       {/* Form for submitting a new PR */}
       <PRForm exercises={exercises} userId={userId} onPRSaved={handlePRSaved} />
 
       {/* Display saved PR values */}
-      <div className="rounded-xl border border-[#B9DDE0] bg-white p-4">
-        <p className="font-semibold text-[#003057]">Current PR:</p>
+      <div className="rounded-xl border border-[var(--uncw-card-border)] bg-[var(--uncw-card-bg)] p-4">
+        <p className="font-semibold text-[var(--uncw-text)]">Current PR:</p>
 
-        {loading && <p className="mt-2 text-sm text-slate-600">Loading...</p>}
+        {loading && (
+          <p className="mt-2 text-sm text-[var(--uncw-text-muted)]">
+            Loading...
+          </p>
+        )}
 
         {!loading && Object.keys(prValues).length === 0 && (
-          <p className="mt-2 text-sm text-slate-600">No record set.</p>
+          <p className="mt-2 text-sm text-[var(--uncw-text-muted)]">
+            No record set.
+          </p>
         )}
 
         {!loading &&
           Object.entries(prValues).map(([exercise, value]) => (
-            <p key={exercise} className="mt-1 text-sm text-slate-700">
+            <p
+              key={exercise}
+              className="mt-1 text-sm text-[var(--uncw-text-muted)]"
+            >
               {exercise}: {value}
             </p>
           ))}

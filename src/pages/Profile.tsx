@@ -31,11 +31,13 @@ export default function ProfilePage() {
           Use the profile menu icon in the navbar to edit your information, view
           friends, and manage personal records.
         </p>
-        <p className="mt-2 text-sm font-medium text-[#0A4A6B]">
+        <p className="mt-2 text-sm font-medium text-[var(--uncw-text-muted)]">
           {fullName ? `Welcome, ${fullName}.` : "Welcome."}
         </p>
         {email && (
-          <p className="mt-2 text-sm text-slate-600">Signed in as: {email}</p>
+          <p className="mt-2 text-sm text-[var(--uncw-text-muted)]">
+            Signed in as: {email}
+          </p>
         )}
       </div>
     </main>

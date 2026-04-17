@@ -113,27 +113,35 @@ export default function ProfileFriendsPage() {
           <button
             type="button"
             onClick={handleRefreshFriends}
-            className="rounded-md border border-[#003057] px-4 py-2 text-sm font-semibold text-[#003057]"
+            className="rounded-md border border-[var(--uncw-border)] bg-[var(--uncw-surface-soft)] px-4 py-2 text-sm font-semibold text-[var(--uncw-text)]"
           >
             Refresh list
           </button>
         </div>
 
-        {message && <p className="mt-3 text-sm text-[#0A4A6B]">{message}</p>}
+        {message && (
+          <p className="mt-3 text-sm text-[var(--uncw-text-muted)]">
+            {message}
+          </p>
+        )}
 
         <div className="mt-6 space-y-3">
           {friends.length === 0 && (
-            <p className="text-sm text-slate-600">No friends added yet.</p>
+            <p className="text-sm text-[var(--uncw-text-muted)]">
+              No friends added yet.
+            </p>
           )}
           {friends.map((friend) => (
             <div
               key={friend.id}
-              className="rounded-xl border border-[#B9DDE0] bg-white px-4 py-3"
+              className="rounded-xl border border-[var(--uncw-card-border)] bg-[var(--uncw-card-bg)] px-4 py-3"
             >
-              <p className="font-medium text-[#003057]">
+              <p className="font-medium text-[var(--uncw-text)]">
                 {friend.firstName} {friend.lastName}
               </p>
-              <p className="mt-1 text-sm text-slate-600">{friend.email}</p>
+              <p className="mt-1 text-sm text-[var(--uncw-text-muted)]">
+                {friend.email}
+              </p>
             </div>
           ))}
         </div>

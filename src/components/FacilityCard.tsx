@@ -62,13 +62,13 @@ export default function FacilityCard({
   }
 
   return (
-    <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-md">
+    <div className="uncw-card p-5 transition hover:-translate-y-1 hover:shadow-md">
       <div className="mb-4 flex items-start justify-between gap-3">
         <div>
-          <h2 className="text-lg font-bold text-gray-900">
+          <h2 className="text-lg font-bold text-[var(--uncw-text)]">
             {facility.LocationName}
           </h2>
-          <p className="mt-1 text-sm text-gray-500">
+          <p className="mt-1 text-sm text-[var(--uncw-text-muted)]">
             Live occupancy and facility status
           </p>
         </div>
@@ -85,31 +85,35 @@ export default function FacilityCard({
       </div>
 
       <div className="mb-4 grid grid-cols-2 gap-3">
-        <div className="rounded-xl bg-gray-50 p-3">
-          <p className="text-xs font-medium uppercase tracking-wide text-gray-500">
+        <div className="rounded-xl bg-[var(--uncw-surface-soft)] p-3">
+          <p className="text-xs font-medium uppercase tracking-wide text-[var(--uncw-text-muted)]">
             Current Count
           </p>
-          <p className="mt-1 text-2xl font-bold text-gray-900">
+          <p className="mt-1 text-2xl font-bold text-[var(--uncw-text)]">
             {facility.LastCount}
           </p>
         </div>
 
-        <div className="rounded-xl bg-gray-50 p-3">
-          <p className="text-xs font-medium uppercase tracking-wide text-gray-500">
+        <div className="rounded-xl bg-[var(--uncw-surface-soft)] p-3">
+          <p className="text-xs font-medium uppercase tracking-wide text-[var(--uncw-text-muted)]">
             Capacity
           </p>
-          <p className="mt-1 text-2xl font-bold text-gray-900">
+          <p className="mt-1 text-2xl font-bold text-[var(--uncw-text)]">
             {facility.TotalCapacity}
           </p>
         </div>
       </div>
 
       <div className="mb-2 flex items-center justify-between">
-        <p className="text-sm font-medium text-gray-700">Occupancy</p>
-        <p className="text-sm font-semibold text-gray-900">{percent}%</p>
+        <p className="text-sm font-medium text-[var(--uncw-text-muted)]">
+          Occupancy
+        </p>
+        <p className="text-sm font-semibold text-[var(--uncw-text)]">
+          {percent}%
+        </p>
       </div>
 
-      <div className="h-3 w-full overflow-hidden rounded-full bg-gray-200">
+      <div className="h-3 w-full overflow-hidden rounded-full bg-black/20">
         <div
           className={`${barColor} h-3 rounded-full transition-all duration-500`}
           style={{ width: `${Math.min(percent, 100)}%` }}
@@ -123,7 +127,7 @@ export default function FacilityCard({
           {statusLabel}
         </span>
 
-        <p className="text-sm text-gray-500">
+        <p className="text-sm text-[var(--uncw-text-muted)]">
           {facility.LastCount} / {facility.TotalCapacity}
         </p>
       </div>

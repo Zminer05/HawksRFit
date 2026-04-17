@@ -82,10 +82,10 @@ const WorkoutCreatorSelectionScreen: React.FC = () => {
             key={item.id}
             onClick={() => clicked(item.id)}
             className="h-40 w-40
-                      rounded-xl border border-[#0A4A6B]
-                      bg-[#003057] text-[#FFD166]
+                      rounded-xl border border-[var(--uncw-card-border)]
+                      bg-[var(--uncw-navy)] text-[var(--uncw-yellow)]
                      shadow-md
-                     hover:bg-[#0A4A6B] hover:scale-105 hover:shadow-xl
+                     hover:bg-[color-mix(in_srgb,var(--uncw-navy)_85%,black)] hover:scale-105 hover:shadow-xl
                      active:scale-95
                      transition-all duration-200
                      flex flex-col items-center justify-between p-4"

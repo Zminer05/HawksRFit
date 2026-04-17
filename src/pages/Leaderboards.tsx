@@ -36,7 +36,7 @@ function Leaderboards() {
         <h2 className="app-title">Leaderboards</h2>
         <p className="app-subtitle">Top users ranked by workout streak.</p>
 
-        <div className="mt-6 overflow-x-auto rounded-xl border border-[#B9DDE0]">
+        <div className="mt-6 overflow-x-auto rounded-xl border border-[var(--uncw-border)]">
           <table className="min-w-full table-auto border-collapse text-sm">
             <thead className="bg-[#003057] text-white">
               <tr className="text-left">
@@ -56,7 +56,10 @@ function Leaderboards() {
               )}
               {!error && rankedEntries.length === 0 && (
                 <tr>
-                  <td colSpan={4} className="px-3 py-4 text-slate-600">
+                  <td
+                    colSpan={4}
+                    className="px-3 py-4 text-[var(--uncw-text-muted)]"
+                  >
                     No leaderboard data yet. Add friends and log workouts.
                   </td>
                 </tr>
@@ -64,12 +67,16 @@ function Leaderboards() {
               {rankedEntries.map((entry) => (
                 <tr
                   key={entry.userId}
-                  className="odd:bg-[#F4F9FB] even:bg-white hover:bg-[#FFF7DC]"
+                  className="odd:bg-[var(--uncw-surface-soft)] even:bg-[var(--uncw-card-bg)] hover:bg-[color-mix(in_srgb,var(--uncw-yellow)_18%,var(--uncw-surface-soft))]"
                 >
                   <td className="px-3 py-2">{entry.position}</td>
                   <td className="px-3 py-2">
-                    <p className="font-medium text-[#003057]">{entry.name}</p>
-                    <p className="text-xs text-slate-500">{entry.email}</p>
+                    <p className="font-medium text-[var(--uncw-text)]">
+                      {entry.name}
+                    </p>
+                    <p className="text-xs text-[var(--uncw-text-muted)]">
+                      {entry.email}
+                    </p>
                   </td>
                   <td className="px-3 py-2">{entry.streak}</td>
                   <td className="px-3 py-2">{entry.totalWorkouts}</td>

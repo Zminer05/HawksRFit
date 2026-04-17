@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { useTheme } from "../context/useTheme";
 
 /**
  * Profile info editor.
@@ -9,6 +10,7 @@ import { useNavigate } from "react-router-dom";
  */
 export default function ProfileInfoPage() {
   const navigate = useNavigate();
+  const { mode, toggleMode } = useTheme();
   const [firstName, setFirstName] = useState(
     localStorage.getItem("firstName") ?? "",
   );
@@ -41,15 +43,37 @@ export default function ProfileInfoPage() {
   return (
     <main className="app-shell">
       <div className="app-container uncw-card p-8">
-        <h2 className="app-title">Edit Profile Info</h2>
+        <h2 className="app-title">Edit Profile</h2>
         <p className="app-subtitle">Update your first and last name.</p>
 
         {/* Editable profile identity fields. */}
         <form onSubmit={handleSave} className="mt-6 max-w-xl space-y-4">
+          <div className="mb-2 flex items-center justify-between rounded-xl border border-[var(--uncw-border)] bg-[var(--uncw-surface-soft)] px-4 py-3">
+            <p className="text-sm font-semibold text-[var(--uncw-text)]">
+              Theme preference
+            </p>
+            <button
+              type="button"
+              onClick={toggleMode}
+              role="switch"
+              aria-checked={mode === "dark"}
+              className={`theme-switch ${mode === "dark" ? "theme-switch-on" : "theme-switch-off"}`}
+              title={`Switch to ${mode === "dark" ? "light" : "dark"} mode`}
+              aria-label={`Switch to ${mode === "dark" ? "light" : "dark"} mode`}
+            >
+              <span className="theme-switch-track">
+                <span className="theme-switch-thumb" />
+              </span>
+              <span className="theme-switch-label">
+                {mode === "dark" ? "Dark" : "Light"}
+              </span>
+            </button>
+          </div>
+
           <div>
             <label
               htmlFor="firstName"
-              className="block text-sm font-medium text-[#003057]"
+              className="block text-sm font-medium text-[var(--uncw-text)]"
             >
               First name
             </label>
@@ -66,7 +90,7 @@ export default function ProfileInfoPage() {
           <div>
             <label
               htmlFor="lastName"
-              className="block text-sm font-medium text-[#003057]"
+              className="block text-sm font-medium text-[var(--uncw-text)]"
             >
               Last name
             </label>
@@ -85,7 +109,7 @@ export default function ProfileInfoPage() {
           </button>
 
           {message && (
-            <p className="rounded-lg border border-[#B9DDE0] bg-[#F4F9FB] px-3 py-2 text-sm text-[#0A4A6B]">
+            <p className="rounded-lg border border-[var(--uncw-border)] bg-[var(--uncw-surface-soft)] px-3 py-2 text-sm text-[var(--uncw-text)]">
               {message}
             </p>
           )}

@@ -105,12 +105,16 @@ function Navbar() {
           </li>
         </ul>
 
-        {/* Right-side authenticated menu (profile icon + dropdown actions). */}
-        {isLoggedIn && (
-          <div className="z-40 flex items-center gap-2">
+        {/* Right-side controls (auth menu). */}
+        <div className="z-40 ml-auto flex items-center gap-2 pr-2">
+          {isLoggedIn && (
             <span className="max-w-56 truncate text-sm text-slate-100/90">
               {welcomeName ? `Welcome ${welcomeName}` : "Welcome"}
             </span>
+          )}
+        </div>
+        {isLoggedIn && (
+          <div className="z-40 flex items-center gap-2">
             <div className="relative" ref={menuRef}>
               <button
                 type="button"
@@ -149,33 +153,33 @@ function Navbar() {
 
               {/* Profile dropdown actions for account-related pages. */}
               {isMenuOpen && (
-                <div className="absolute right-1/2 z-50 mt-2 w-56 translate-x-1/2 rounded-xl border border-[#B9DDE0] bg-white p-2 text-sm shadow-xl">
+                <div className="absolute right-1/2 z-50 mt-2 w-56 translate-x-1/2 rounded-xl border border-[var(--uncw-card-border)] bg-[var(--uncw-card-bg)] p-2 text-sm shadow-xl backdrop-blur">
                   <Link
                     to="/profile/info"
                     onClick={() => setIsMenuOpen(false)}
-                    className="block rounded-lg px-3 py-2 text-slate-700 transition hover:bg-[#F4F9FB] hover:text-[#003057]"
+                    className="block rounded-lg px-3 py-2 text-[var(--uncw-text)] transition hover:bg-[var(--uncw-surface-soft)] hover:text-[var(--uncw-teal)]"
                   >
-                    Edit profile info
+                    Edit profile
                   </Link>
                   <Link
                     to="/profile/friends"
                     onClick={() => setIsMenuOpen(false)}
-                    className="block rounded-lg px-3 py-2 text-slate-700 transition hover:bg-[#F4F9FB] hover:text-[#003057]"
+                    className="block rounded-lg px-3 py-2 text-[var(--uncw-text)] transition hover:bg-[var(--uncw-surface-soft)] hover:text-[var(--uncw-teal)]"
                   >
                     Friends list
                   </Link>
                   <Link
                     to="/profile/pr"
                     onClick={() => setIsMenuOpen(false)}
-                    className="block rounded-lg px-3 py-2 text-slate-700 transition hover:bg-[#F4F9FB] hover:text-[#003057]"
+                    className="block rounded-lg px-3 py-2 text-[var(--uncw-text)] transition hover:bg-[var(--uncw-surface-soft)] hover:text-[var(--uncw-teal)]"
                   >
                     Personal records
                   </Link>
-                  <div className="my-2 h-px bg-slate-200" />
+                  <div className="my-2 h-px bg-white/15" />
                   <button
                     type="button"
                     onClick={handleLogout}
-                    className="block w-full rounded-lg px-3 py-2 text-left text-red-600 transition hover:bg-red-50"
+                    className="block w-full rounded-lg px-3 py-2 text-left text-red-400 transition hover:bg-red-500/10"
                   >
                     Log out
                   </button>

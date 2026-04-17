@@ -107,7 +107,7 @@ const WorkoutSidebar = () => {
   };
 
   return (
-    <aside className="w-1/4 min-h-screen bg-gray-100 p-6 shadow-lg">
+    <aside className="w-1/4 min-h-screen border-l border-[var(--uncw-card-border)] bg-[var(--uncw-card-bg)] p-6 shadow-lg">
       <h2 className="text-xl font-bold mb-4 text-[var(--uncw-teal)]">
         Current Workout
       </h2>
@@ -117,12 +117,12 @@ const WorkoutSidebar = () => {
         placeholder="Workout name"
         value={workoutName}
         onChange={(e) => setWorkoutName(e.target.value)}
-        className="w-full mb-4 p-2 rounded border border-gray-300 text-black"
+        className="uncw-input mb-4 p-2"
       />
       <div className="mb-4">
         <label
           htmlFor="performed-date"
-          className="mb-1 block text-sm font-medium text-gray-700"
+          className="mb-1 block text-sm font-medium text-[var(--uncw-text)]"
         >
           Workout date
         </label>
@@ -131,33 +131,37 @@ const WorkoutSidebar = () => {
           type="date"
           value={performedDate}
           onChange={(event) => setPerformedDate(event.target.value)}
-          className="w-full rounded border border-gray-300 p-2 text-black"
+          className="uncw-input p-2"
         />
       </div>
 
       <div className="space-y-3">
         {exercises.length === 0 ? (
-          <p className="text-gray-500">No exercises yet</p>
+          <p className="text-[var(--uncw-text-muted)]">No exercises yet</p>
         ) : (
           exercises.map((exercise, index) => (
             <div
               key={index}
-              className="bg-white rounded-lg p-3 shadow flex justify-between items-start gap-3"
+              className="flex items-start justify-between gap-3 rounded-lg border border-[var(--uncw-card-border)] bg-[var(--uncw-surface-soft)] p-3 shadow"
             >
               <div>
-                <p className="font-semibold text-black">
+                <p className="font-semibold text-[var(--uncw-text)]">
                   {exercise.exerciseName}
                 </p>
-                <p className="text-sm text-gray-500">{exercise.muscleGroup}</p>
-                <p className="text-sm text-gray-500">{exercise.equipment}</p>
-                <p className="text-sm text-gray-700 mt-1">
+                <p className="text-sm text-[var(--uncw-text-muted)]">
+                  {exercise.muscleGroup}
+                </p>
+                <p className="text-sm text-[var(--uncw-text-muted)]">
+                  {exercise.equipment}
+                </p>
+                <p className="mt-1 text-sm text-[var(--uncw-text)]">
                   {exercise.sets} sets x {exercise.reps} reps
                 </p>
               </div>
 
               <button
                 onClick={() => removeExercise(index)}
-                className="text-red-500 hover:text-red-700 font-bold"
+                className="rounded-md px-2 py-1 font-bold text-red-400 transition hover:bg-red-500/10 hover:text-red-300"
               >
                 ✕
               </button>
@@ -166,11 +170,11 @@ const WorkoutSidebar = () => {
         )}
       </div>
 
-      <div className="pt-4 border-t mt-4"></div>
+      <div className="mt-4 border-t border-[var(--uncw-border)] pt-4"></div>
       <button
         onClick={saveWorkout}
         disabled={isSaving}
-        className="uncw-btn-teal w-full disabled:bg-gray-400"
+        className="uncw-btn-teal w-full disabled:opacity-60"
       >
         {isSaving ? "Saving..." : "Save Workout"}
       </button>
