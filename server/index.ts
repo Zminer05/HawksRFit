@@ -26,6 +26,7 @@ import path from "path";
 import fs from "fs";
 import { fileURLToPath } from "url";
 import { PrismaClient } from "@prisma/client";
+import { profile } from "console";
 
 /**
  * Fix for __dirname in ES modules
@@ -527,10 +528,10 @@ app.post("/api/friends", async (req, res) => {
       },
       include: {
         user: {
-          select: { id: true, firstName: true, lastName: true, email: true },
+          select: { id: true, firstName: true, lastName: true, email: true, profileImage: true },
         },
         friend: {
-          select: { id: true, firstName: true, lastName: true, email: true },
+          select: { id: true, firstName: true, lastName: true, email: true, profileImage: true },
         },
       },
     });
@@ -551,6 +552,7 @@ app.post("/api/friends", async (req, res) => {
  */
 app.get("/api/friends", async (req, res) => {
   const userId = Number(req.query.userId);
+
   if (!Number.isFinite(userId)) {
     res
       .status(400)
@@ -565,14 +567,27 @@ app.get("/api/friends", async (req, res) => {
       },
       include: {
         user: {
-          select: { id: true, firstName: true, lastName: true, email: true },
+          select: {
+            id: true,
+            firstName: true,
+            lastName: true,
+            email: true,
+            profileImage: true,
+          },
         },
         friend: {
-          select: { id: true, firstName: true, lastName: true, email: true },
+          select: {
+            id: true,
+            firstName: true,
+            lastName: true,
+            email: true,
+            profileImage: true,
+          },
         },
       },
     });
 
+    // Return the "other" user in each friendship
     const friends = friendships.map((link) =>
       link.userId === userId ? link.friend : link.user,
     );

@@ -6,6 +6,7 @@ type FriendUser = {
   firstName: string;
   lastName: string;
   email: string;
+  profileImage: string | null;
 };
 
 /**
@@ -125,17 +126,37 @@ export default function ProfileFriendsPage() {
           {friends.length === 0 && (
             <p className="text-sm text-slate-600">No friends added yet.</p>
           )}
-          {friends.map((friend) => (
-            <div
-              key={friend.id}
-              className="rounded-xl border border-[#B9DDE0] bg-white px-4 py-3"
-            >
-              <p className="font-medium text-[#003057]">
-                {friend.firstName} {friend.lastName}
-              </p>
-              <p className="mt-1 text-sm text-slate-600">{friend.email}</p>
-            </div>
-          ))}
+          {friends.map((friend) => {
+            const friendImage = friend.profileImage
+              ? `http://localhost:3000${friend.profileImage}`
+              : null;
+
+            return (
+              <div
+                key={friend.id}
+                className="flex items-center gap-4 rounded-xl border border-[#B9DDE0] bg-white px-4 py-3"
+              >
+                {friendImage ? (
+                  <img
+                    src={friendImage}
+                    alt={`${friend.firstName} ${friend.lastName}`}
+                    className="h-16 w-16 rounded-full object-cover"
+                  />
+                ) : (
+                  <div className="flex h-16 w-16 items-center justify-center rounded-full bg-gray-200 text-xs text-gray-500">
+                    No photo
+                  </div>
+                )}
+
+                <div>
+                  <p className="font-medium text-[#003057]">
+                    {friend.firstName} {friend.lastName}
+                  </p>
+                  <p className="mt-1 text-sm text-slate-600">{friend.email}</p>
+                </div>
+              </div>
+            );
+          })}
         </div>
       </div>
     </main>
