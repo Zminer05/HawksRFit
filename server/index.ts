@@ -26,7 +26,6 @@ import path from "path";
 import fs from "fs";
 import { fileURLToPath } from "url";
 import { PrismaClient } from "@prisma/client";
-import { profile } from "console";
 
 /**
  * Fix for __dirname in ES modules
