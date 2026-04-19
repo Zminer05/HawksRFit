@@ -10,7 +10,8 @@ RUN npm install
 # Copy the remaining frontend source after dependencies are installed.
 COPY . .
 
+RUN npm run build
+
 EXPOSE 5173
 
-# Start the Vite dev server and bind to 0.0.0.0 so it is reachable from Docker.
-CMD ["npm", "run", "dev", "--", "--host", "0.0.0.0"]
+CMD ["npm", "run", "preview", "--", "--host", "0.0.0.0", "--port", "5173"]
