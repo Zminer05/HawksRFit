@@ -4,8 +4,10 @@ import HeroSlideshow from "../components/HeroSlideshow.tsx";
 import HomeLiveRecPreview from "../pages/LiveRecPreview.tsx";
 import { getFacilityCounts } from "../services/facility.service.ts";
 import { fetchLeaderboard } from "../services/leaderboard.service.ts";
+import { fetchRecEvents } from "../services/rec-events.service.ts";
 import type { Facility } from "../models/facility.model.ts";
 import type { LeaderboardEntry } from "../models/leaderboard.model.ts";
+import type { RecEvent } from "../models/rec-events.model.ts";
 
 /**
  * Home page dashboard showing feature previews in a 2x2 layout.
@@ -35,6 +37,8 @@ function Home() {
    * @type {string}
    */
   const [leaderboardError, setLeaderboardError] = useState("");
+  const [recEvents, setRecEvents] = useState<RecEvent[]>([]);
+  const [updatesError, setUpdatesError] = useState("");
 
   useEffect(() => {
     /**
@@ -50,6 +54,13 @@ function Home() {
         console.error("Error loading facility preview:", error);
       } finally {
         setLoadingFacilities(false);
+      }
+
+      try {
+        const recEventData = await fetchRecEvents(0);
+        setRecEvents(recEventData.events);
+      } catch {
+        setUpdatesError("Unable to load weekly rec updates.");
       }
 
       /**
@@ -85,6 +96,7 @@ function Home() {
    * @type {LeaderboardEntry[]}
    */
   const topThree = rankedEntries.slice(0, 3);
+  const upcomingUpdates = recEvents.slice(0, 3);
 
   return (
     <main className="app-shell">
@@ -246,32 +258,41 @@ function Home() {
             </div>
 
             <div className="mt-6 space-y-3">
-              <div className="rounded-xl border border-[var(--uncw-border)] bg-[var(--uncw-surface-soft)] p-4 shadow-sm">
-                <p className="text-sm font-semibold text-[var(--uncw-text)]">
-                  Facility Hours
-                </p>
-                <p className="mt-1 text-sm text-[var(--uncw-text-muted)]">
-                  Check adjusted hours for upcoming events and holidays.
-                </p>
-              </div>
+              {updatesError && (
+                <p className="text-sm text-red-400">{updatesError}</p>
+              )}
 
-              <div className="rounded-xl border border-[var(--uncw-border)] bg-[var(--uncw-surface-soft)] p-4 shadow-sm">
-                <p className="text-sm font-semibold text-[var(--uncw-text)]">
-                  Equipment Updates
+              {!updatesError && upcomingUpdates.length === 0 && (
+                <p className="text-sm text-[var(--uncw-text-muted)]">
+                  No weekly events posted yet.
                 </p>
-                <p className="mt-1 text-sm text-[var(--uncw-text-muted)]">
-                  Stay informed on maintenance and newly available equipment.
-                </p>
-              </div>
+              )}
 
-              <div className="rounded-xl border border-[var(--uncw-border)] bg-[var(--uncw-surface-soft)] p-4 shadow-sm">
-                <p className="text-sm font-semibold text-[var(--uncw-text)]">
-                  Upcoming Events
-                </p>
-                <p className="mt-1 text-sm text-[var(--uncw-text-muted)]">
-                  See featured programs, classes, and rec center activities.
-                </p>
-              </div>
+              {upcomingUpdates.map((event) => (
+                <div
+                  key={event.id}
+                  className="rounded-xl border border-[var(--uncw-border)] bg-[var(--uncw-surface-soft)] p-4 shadow-sm"
+                >
+                  <p className="text-sm font-semibold text-[var(--uncw-text)]">
+                    {event.title}
+                  </p>
+                  <p className="mt-1 text-xs text-[var(--uncw-text-muted)]">
+                    {new Date(event.start).toLocaleDateString(undefined, {
+                      weekday: "short",
+                      month: "short",
+                      day: "numeric",
+                    })}{" "}
+                    at{" "}
+                    {new Date(event.start).toLocaleTimeString(undefined, {
+                      hour: "numeric",
+                      minute: "2-digit",
+                    })}
+                  </p>
+                  <p className="mt-2 text-sm text-[var(--uncw-text-muted)]">
+                    {event.description}
+                  </p>
+                </div>
+              ))}
             </div>
           </section>
         </div>

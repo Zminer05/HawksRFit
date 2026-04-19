@@ -150,12 +150,38 @@
   }
 
   .uncw-footer-inner {
-    @apply flex flex-col gap-4 md:flex-row md:items-center;
+    @apply grid gap-6 md:grid-cols-2 xl:grid-cols-4;
+  }
+
+  .uncw-footer-column {
+    @apply min-w-0;
   }
 
   /* Footer text stays grouped while the GitHub link is pushed to the outer edge. */
   .uncw-footer-copy-block {
     @apply flex flex-col gap-1;
+  }
+
+  .uncw-footer-contact {
+    @apply flex flex-1 min-w-[260px] flex-col gap-1;
+  }
+
+  .uncw-footer-contact-title {
+    @apply text-sm font-semibold uppercase tracking-wide;
+    color: var(--uncw-yellow);
+  }
+
+  .uncw-footer-contact-line {
+    @apply text-sm;
+    color: rgb(226 232 240 / 0.9);
+  }
+
+  .uncw-footer-contact-line a {
+    color: var(--uncw-yellow);
+  }
+
+  .uncw-footer-actions {
+    @apply flex flex-col gap-3;
   }
 
   .uncw-footer-brand {
@@ -170,7 +196,7 @@
   }
 
   .uncw-footer-icon-link {
-    @apply inline-flex h-11 w-11 items-center justify-center rounded-full border transition md:ml-auto;
+    @apply inline-flex h-11 w-11 items-center justify-center rounded-full border transition;
     color: rgb(226 232 240 / 0.92);
     border-color: color-mix(in srgb, var(--uncw-teal) 32%, white);
     background-color: color-mix(in srgb, var(--uncw-navy) 68%, white);
@@ -203,7 +229,7 @@
   .uncw-skew-nav-link-brand {
     min-width: 10.5rem;
     color: var(--uncw-yellow);
-    margin-left: -0.75rem;
+    margin-left: 0;
   }
 
   .uncw-skew-nav-link-home {
@@ -217,20 +243,20 @@
 
   .uncw-nav-endcap-left {
     margin-left: 0;
-    transform: none;
+    transform: skewX(-24deg);
     clip-path: polygon(0 0, 100% 0, calc(100% - 1.1rem) 100%, 0 100%);
   }
 
   .uncw-nav-endcap-right {
     margin-right: 0;
-    transform: none;
+    transform: skewX(-24deg);
     clip-path: polygon(1.1rem 0, 100% 0, 100% 100%, 0 100%);
   }
 
   .uncw-nav-endcap-left:hover,
   .uncw-nav-endcap-right:hover {
     z-index: 2;
-    transform: none;
+    transform: skewX(-24deg);
 
     color: var(--uncw-navy);
     background: linear-gradient(
@@ -248,18 +274,20 @@
     transform: none;
   }
 
-  .uncw-nav-straight {
-    transform: none;
-    margin-left: 0;
+  .uncw-nav-banner-brand {
+    min-width: 12rem;
+    padding-right: 1.6rem;
   }
 
-  .uncw-nav-straight .uncw-skew-nav-link-label {
-    transform: none;
+  .uncw-nav-banner-profile {
+    min-width: 10.75rem;
+    padding-left: 1.6rem;
+    padding-right: 1.05rem;
   }
 
   .uncw-skew-nav-link:not(.uncw-nav-endcap-left):not(
       .uncw-nav-endcap-right
-    ):not(.uncw-nav-straight):hover {
+    ):hover {
     z-index: 2;
     transform: skewX(-24deg);
     color: var(--uncw-navy);
@@ -298,11 +326,21 @@
 
     .uncw-skew-nav-link-brand {
       min-width: 9.5rem;
-      margin-left: -0.4rem;
+      margin-left: 0;
     }
 
     .uncw-skew-nav-link-login {
       min-width: 6.5rem;
+    }
+
+    .uncw-nav-banner-brand {
+      min-width: 10.5rem;
+      padding-right: 1.25rem;
+    }
+
+    .uncw-nav-banner-profile {
+      min-width: 9.5rem;
+      padding-left: 1.25rem;
     }
   }
 
@@ -339,7 +377,8 @@
   }
 
   :root[data-theme="dark"] .uncw-footer-copy,
-  :root[data-theme="dark"] .uncw-footer-meta {
+  :root[data-theme="dark"] .uncw-footer-meta,
+  :root[data-theme="dark"] .uncw-footer-contact-line {
     color: rgb(226 232 240 / 0.88);
   }
 

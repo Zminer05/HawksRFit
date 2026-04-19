@@ -10,52 +10,56 @@ datasource db {
 }
 
 model User {
-  id           Int       @id @default(autoincrement())
-  email        String    @unique
+  id           Int           @id @default(autoincrement())
+  email        String        @unique
   name         String?
   firstName    String
   lastName     String
+  displayName  String?
+  bio          String?
   passwordHash String
-  role         Role      @default(USER)
+  role         Role          @default(USER)
   workouts     Workout[]
   prs          pR[]
-  friendships  Friendship[] @relation("UserFriendships")
-  friendOf     Friendship[] @relation("UserFriendOf")
+  friendships  Friendship[]  @relation("UserFriendships")
+  friendOf     Friendship[]  @relation("UserFriendOf")
   profileImage String?
+  settings     UserSettings?
 }
+
 model Workout {
-  id        Int              @id @default(autoincrement())
-  name      String
+  id          Int               @id @default(autoincrement())
+  name        String
   muscleGroup String
-  userId    Int
-  user      User             @relation(fields: [userId], references: [id])
-  exercises WorkoutExercise[]
-  performedAt DateTime       @default(now())
-  createdAt DateTime         @default(now())
+  userId      Int
+  user        User              @relation(fields: [userId], references: [id])
+  exercises   WorkoutExercise[]
+  performedAt DateTime          @default(now())
+  createdAt   DateTime          @default(now())
 }
 
 model WorkoutExercise {
-  id Int @id @default(autoincrement())
-  workoutId Int
-  workout Workout @relation(fields: [workoutId], references: [id], onDelete: Cascade)
+  id           Int     @id @default(autoincrement())
+  workoutId    Int
+  workout      Workout @relation(fields: [workoutId], references: [id], onDelete: Cascade)
   exerciseName String
-  equipment String
-  sets String
-  reps String
+  equipment    String
+  sets         String
+  reps         String
 }
 
 model pR {
-  id Int @id @default(autoincrement())
+  id       Int    @id @default(autoincrement())
   exercise String
-  value Float
-  userId Int
-  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  value    Float
+  userId   Int
+  user     User   @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
 
 model Friendship {
-  id       Int      @id @default(autoincrement())
-  userId   Int
-  friendId Int
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  friendId  Int
   createdAt DateTime @default(now())
 
   user   User @relation("UserFriendships", fields: [userId], references: [id], onDelete: Cascade)
@@ -64,7 +68,41 @@ model Friendship {
   @@unique([userId, friendId])
 }
 
+model UserSettings {
+  id                     Int               @id @default(autoincrement())
+  userId                 Int               @unique
+  user                   User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  themeMode              ThemeMode         @default(DARK)
+  notificationsEmail     Boolean           @default(true)
+  notificationsInApp     Boolean           @default(true)
+  quietHoursEnabled      Boolean           @default(false)
+  units                  WorkoutUnit       @default(IMPERIAL)
+  defaultWorkoutSplit    String            @default("Push/Pull/Legs")
+  profileVisibility      ProfileVisibility @default(FRIENDS)
+  allowFriendRequests    Boolean           @default(true)
+  showEmailOnLeaderboard Boolean           @default(false)
+  createdAt              DateTime          @default(now())
+  updatedAt              DateTime          @updatedAt
+}
+
 enum Role {
   USER
   ADMIN
+}
+
+enum ThemeMode {
+  LIGHT
+  DARK
+  SYSTEM
+}
+
+enum WorkoutUnit {
+  IMPERIAL
+  METRIC
+}
+
+enum ProfileVisibility {
+  PUBLIC
+  FRIENDS
+  PRIVATE
 }

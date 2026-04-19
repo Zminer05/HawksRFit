@@ -12,9 +12,13 @@ function Navbar() {
   const navigate = useNavigate();
   const location = useLocation();
   const isLoggedIn = localStorage.getItem("isLoggedIn") === "true";
-  const firstName = localStorage.getItem("firstName") ?? "";
-  const lastName = localStorage.getItem("lastName") ?? "";
-  const fullName = `${firstName} ${lastName}`.trim();
+  const rawUserId = localStorage.getItem("userId");
+  const userId = rawUserId ? Number.parseInt(rawUserId, 10) : Number.NaN;
+  const [fullName, setFullName] = useState(() => {
+    const firstName = localStorage.getItem("firstName") ?? "";
+    const lastName = localStorage.getItem("lastName") ?? "";
+    return `${firstName} ${lastName}`.trim();
+  });
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement | null>(null);
 
@@ -30,6 +34,30 @@ function Navbar() {
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
+
+  useEffect(() => {
+    if (!isLoggedIn || !Number.isFinite(userId)) return;
+
+    const loadIdentity = async () => {
+      try {
+        const response = await fetch(`/api/users/${userId}/profile`);
+        if (!response.ok) return;
+        const payload = (await response.json()) as {
+          user: { firstName: string; lastName: string; email: string };
+        };
+        const resolvedName =
+          `${payload.user.firstName} ${payload.user.lastName}`.trim();
+        setFullName(resolvedName);
+        localStorage.setItem("firstName", payload.user.firstName);
+        localStorage.setItem("lastName", payload.user.lastName);
+        localStorage.setItem("loggedInEmail", payload.user.email);
+      } catch {
+        // Keep the localStorage-derived fallback if profile request fails.
+      }
+    };
+
+    loadIdentity();
+  }, [isLoggedIn, userId]);
 
   /**
    * Clears temporary local auth state after user confirmation.
@@ -58,11 +86,11 @@ function Navbar() {
       className="w-full border-b border-[#0A4A6B] bg-[#003057] shadow-sm"
       aria-label="Main navigation"
     >
-      <div className="flex h-20 w-full items-stretch gap-2 px-1">
+      <div className="flex h-20 w-full items-stretch gap-0 overflow-visible">
         <Link
           to="/"
           className={
-            "uncw-skew-nav-link uncw-skew-nav-link-brand uncw-nav-straight uncw-nav-endcap-left h-full"
+            "uncw-skew-nav-link uncw-skew-nav-link-brand uncw-nav-endcap-left uncw-nav-banner-brand h-full"
           }
           title="Go to HawksRFit home"
         >
@@ -122,19 +150,22 @@ function Navbar() {
 
         {/* Right-side authenticated menu (profile icon + dropdown actions). */}
         {isLoggedIn && (
-          <div className="relative z-40 h-full self-stretch" ref={menuRef}>
+          <div
+            className="relative z-50 h-full shrink-0 self-stretch"
+            ref={menuRef}
+          >
             <button
               type="button"
               title="Open profile menu"
               aria-label="Open profile menu"
               aria-expanded={isMenuOpen}
               onClick={() => setIsMenuOpen((prev) => !prev)}
-              className={`uncw-skew-nav-link uncw-skew-nav-link-login uncw-nav-straight uncw-nav-endcap-right h-full min-h-full ${
+              className={`uncw-skew-nav-link uncw-skew-nav-link-login uncw-nav-endcap-right uncw-nav-banner-profile h-full min-h-full ${
                 isOnProfileRoute ? "uncw-skew-nav-link-active" : ""
               }`}
             >
               <span className="uncw-skew-nav-link-label flex items-center gap-2">
-                <span className="max-w-56 truncate">
+                <span className="max-w-64 truncate">
                   {welcomeName ? `Welcome ${welcomeName}` : "Welcome"}
                 </span>
 
@@ -168,7 +199,7 @@ function Navbar() {
             {isMenuOpen && (
               <div className="absolute right-0 z-50 mt-2 w-56 rounded-xl border border-[var(--uncw-card-border)] bg-[var(--uncw-card-bg)] p-2 text-sm shadow-xl backdrop-blur">
                 <Link
-                  to="/profile/info"
+                  to="/profile/settings"
                   onClick={() => setIsMenuOpen(false)}
                   className="block rounded-lg px-3 py-2 text-[var(--uncw-text)] transition hover:bg-[var(--uncw-surface-soft)] hover:text-[var(--uncw-teal)]"
                 >
@@ -205,7 +236,7 @@ function Navbar() {
         {!isLoggedIn && (
           <Link
             to="/login"
-            className={`uncw-skew-nav-link uncw-skew-nav-link-login uncw-nav-endcap-right h-full min-h-full ${isActive("/login") ? "uncw-skew-nav-link-active" : ""}`}
+            className={`uncw-skew-nav-link uncw-skew-nav-link-login uncw-nav-endcap-right uncw-nav-banner-profile h-full min-h-full ${isActive("/login") ? "uncw-skew-nav-link-active" : ""}`}
             title="Log in to HawksRFit"
           >
             <span className="uncw-skew-nav-link-label">Login</span>
