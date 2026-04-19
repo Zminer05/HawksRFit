@@ -1,6 +1,6 @@
 /**
  * ForearmsWorkoutPage Component
- * -------------------------
+ * -----------------------------
  * Displays a list of forearm exercises that users can configure and add
  * to their current workout.
  *
@@ -16,80 +16,53 @@
 import React, { useState } from "react";
 import { useWorkout } from "../context/useWorkout";
 import { useNavigate } from "react-router-dom";
+import cableWristCurlImg from "../assets/SpecificWorkoutImages/cable-wrist-curl.jpg";
+import reverseCableWristCurlImg from "../assets/SpecificWorkoutImages/rever-cable-wrist-curl.webp";
+import dualCableWristCurlImg from "../assets/SpecificWorkoutImages/dual-cable-wrist-curl.jpg";
+import platePinchHoldImg from "../assets/SpecificWorkoutImages/plate-pinch-hold.webp";
 
-/**
- * Exercise
- * --------
- * Represents a selectable exercise shown on this page.
- *
- * Properties:
- * - id: number
- *   Unique identifier for the exercise
- * - name: string
- *   Display name of the exercise
- * - equipment: string
- *   Equipment required for the exercise
- */
 type Exercise = {
   id: number;
   name: string;
   equipment: string;
+  image: string;
 };
 
 const ForearmsWorkoutPage: React.FC = () => {
-  /**
-   * Navigation function for routing between pages.
-   */
   const navigate = useNavigate();
-
-  /**
-   * Shared workout action used to add exercises to the current workout.
-   */
   const { addExercise } = useWorkout();
 
-  /**
-   * Static list of available forearm exercises.
-   */
   const exercises: Exercise[] = [
-    { id: 1, name: "Wrist Curl", equipment: "Dumbbell" },
-    { id: 2, name: "Reverse Wrist Curl", equipment: "Dumbbell" },
-    { id: 3, name: "Farmer’s Carry", equipment: "Dumbbells" },
-    { id: 4, name: "Hammer Curl", equipment: "Dumbbells" },
-    { id: 5, name: "Reverse Barbell Curl", equipment: "Barbell" },
-    { id: 6, name: "Plate Pinch Hold", equipment: "Weight Plates" },
-    { id: 7, name: "Cable Wrist Curl", equipment: "Cable Machine" },
-    { id: 8, name: "Dead Hang", equipment: "Pull-Up Bar" },
+    {
+      id: 1,
+      name: "Cable Wrist Curl",
+      equipment: "Precor Cable Machine",
+      image: cableWristCurlImg,
+    },
+    {
+      id: 2,
+      name: "Reverse Cable Wrist Curl",
+      equipment: "Functional Trainer",
+      image: reverseCableWristCurlImg,
+    },
+    {
+      id: 3,
+      name: "Dual Cable Wrist Curl",
+      equipment: "Dual Cable Cross",
+      image: dualCableWristCurlImg,
+    },
+    {
+      id: 4,
+      name: "Plate Pinch Hold",
+      equipment: "Hammer Deluxe Weight Tree",
+      image: platePinchHoldImg,
+    },
   ];
 
-  /**
-   * State: formData
-   * ---------------
-   * Stores sets and reps entered by the user for each exercise,
-   * keyed by exercise id.
-   */
   const [formData, setFormData] = useState<
     Record<number, { sets: string; reps: string }>
   >({});
 
-  /**
-   * handleChange
-   * ------------
-   * Updates the sets or reps value for a specific exercise.
-   *
-   * Parameters:
-   * - id: number
-   *   The unique identifier of the exercise being updated
-   * - field: "sets" | "reps"
-   *   Indicates which field should be updated
-   * - value: string
-   *   The new input value entered by the user
-   *
-   * Returns:
-   * - void
-   *
-   * Exceptions:
-   * - None
-   */
   const handleChange = (id: number, field: "sets" | "reps", value: string) => {
     setFormData((prev) => ({
       ...prev,
@@ -100,34 +73,11 @@ const ForearmsWorkoutPage: React.FC = () => {
     }));
   };
 
-  /**
-   * handleAddExercise
-   * -----------------
-   * Adds a selected back exercise to the current workout using the
-   * sets and reps entered by the user.
-   *
-   * Behavior:
-   * - Retrieves saved input for the selected exercise
-   * - Validates that both sets and reps are present
-   * - Adds the exercise to the shared workout context
-   * - Clears the input fields for that exercise after adding
-   *
-   * Parameters:
-   * - exercise: Exercise
-   *   The exercise to add to the workout
-   *
-   * Returns:
-   * - void
-   *
-   * Exceptions:
-   * - None directly thrown
-   * - Displays an alert if sets or reps are missing
-   */
   const handleAddExercise = (exercise: Exercise) => {
     const data = formData[exercise.id] || { sets: "", reps: "" };
 
     if (!data.sets || !data.reps) {
-      console.log("Please enter sets and reps first.");
+      alert("Please enter sets and reps first.");
       return;
     }
 
@@ -139,7 +89,6 @@ const ForearmsWorkoutPage: React.FC = () => {
       reps: data.reps,
     });
 
-    //Clears input after adding an exercise
     setFormData((prev) => ({
       ...prev,
       [exercise.id]: { sets: "", reps: "" },
@@ -163,35 +112,30 @@ const ForearmsWorkoutPage: React.FC = () => {
         Enter sets and reps, then add exercises
       </p>
 
-      {/* Grid layout displaying three exercise cards per row */}
       <div className="grid grid-cols-3 gap-8 w-full">
         {exercises.map((exercise) => (
           <div
             key={exercise.id}
-            className="rounded-2xl shadow-lg bg-[var(--uncw-teal)]
-                       hover:scale-105 hover:shadow-xl
-                       transition-all duration-200
-                       flex flex-col justify-between p-6
-                       aspect-square"
+            className="rounded-2xl shadow-lg bg-[var(--uncw-teal)] hover:scale-105 hover:shadow-xl transition-all duration-200 flex flex-col justify-between p-6 aspect-square"
           >
             <div>
-              {/* Placeholder for future exercise image */}
               <div className="w-full flex justify-center mb-4">
-                <div className="w-24 h-24 bg-white rounded-lg" />
+                <img
+                  src={exercise.image}
+                  alt={exercise.name}
+                  className="w-full h-52 object-cover rounded-lg border-2 border-gray-300"
+                />
               </div>
 
-              {/* Exercise name */}
               <h2 className="text-white font-semibold text-xl text-center mb-2">
                 {exercise.name}
               </h2>
 
-              {/* Equipment information */}
               <p className="text-white text-sm text-center mb-4">
                 <span className="font-semibold">Equipment:</span>{" "}
                 {exercise.equipment}
               </p>
 
-              {/* Input for sets */}
               <input
                 type="text"
                 placeholder="Sets"
@@ -202,7 +146,6 @@ const ForearmsWorkoutPage: React.FC = () => {
                 className="w-full mb-3 p-2 rounded bg-white text-black"
               />
 
-              {/* Input for reps */}
               <input
                 type="text"
                 placeholder="Reps"
@@ -214,7 +157,6 @@ const ForearmsWorkoutPage: React.FC = () => {
               />
             </div>
 
-            {/* Button to add exercise to workout */}
             <button
               onClick={() => handleAddExercise(exercise)}
               className="uncw-btn-primary w-full"

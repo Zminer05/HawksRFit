@@ -1,6 +1,6 @@
 /**
  * ChestWorkoutPage Component
- * -------------------------
+ * --------------------------
  * Displays a list of chest exercises that users can configure and add
  * to their current workout.
  *
@@ -16,78 +16,88 @@
 import React, { useState } from "react";
 import { useWorkout } from "../context/useWorkout";
 import { useNavigate } from "react-router-dom";
+import convergingChestPressImg from "../assets/SpecificWorkoutImages/converging-chest-press.webp";
+import inclinePressImg from "../assets/SpecificWorkoutImages/incline-press.jpg";
+import declinePressImg from "../assets/SpecificWorkoutImages/decline-press.jpg";
+import pecFlyImg from "../assets/SpecificWorkoutImages/pec-fly.png";
+import cableFlyImg from "../assets/SpecificWorkoutImages/cable-fly.webp";
+import singleArmCableFlyImg from "../assets/SpecificWorkoutImages/single-arm-cable-fly.webp";
+import smithMachineBenchPressImg from "../assets/SpecificWorkoutImages/smith-machine-bench-press.webp";
+import cableChestPressImg from "../assets/SpecificWorkoutImages/cable-chest-press.png";
+import standingCablePressImg from "../assets/SpecificWorkoutImages/standing-cable-press.webp";
 
-/**
- * Exercise
- * --------
- * Represents a selectable exercise shown on this page.
- *
- * Properties:
- * - id: number
- *   Unique identifier for the exercise
- * - name: string
- *   Display name of the exercise
- * - equipment: string
- *   Equipment required for the exercise
- */
 type Exercise = {
   id: number;
   name: string;
   equipment: string;
+  image: string;
 };
 
 const ChestWorkoutPage: React.FC = () => {
-  /**
-   * Navigation function for routing between pages.
-   */
   const navigate = useNavigate();
-
-  /**
-   * Shared workout action used to add exercises to the current workout.
-   */
   const { addExercise } = useWorkout();
 
-  /**
-   * Static list of available chest exercises.
-   */
   const exercises: Exercise[] = [
-    { id: 1, name: "Chest Press", equipment: "Chest Press Machine" },
-    { id: 2, name: "Incline Chest Press", equipment: "Incline Press Machine" },
-    { id: 3, name: "Pec Deck Fly", equipment: "Pec Deck Machine" },
-    { id: 4, name: "Cable Crossover", equipment: "Cable Machine" },
-    { id: 5, name: "Smith Machine Bench Press", equipment: "Smith Machine" },
-    { id: 6, name: "Incline Dumbbell Press", equipment: "Adjustable Bench" },
+    {
+      id: 1,
+      name: "Converging Chest Press",
+      equipment: "Precor Converging Chest Press",
+      image: convergingChestPressImg,
+    },
+    {
+      id: 2,
+      name: "Incline Press",
+      equipment: "Plate Loaded Incline",
+      image: inclinePressImg,
+    },
+    {
+      id: 3,
+      name: "Decline Press",
+      equipment: "Plate Loaded Decline",
+      image: declinePressImg,
+    },
+    {
+      id: 4,
+      name: "Pec Fly",
+      equipment: "Precor Rear Delt / Pec Fly",
+      image: pecFlyImg,
+    },
+    {
+      id: 5,
+      name: "Cable Fly",
+      equipment: "Dual Cable Cross",
+      image: cableFlyImg,
+    },
+    {
+      id: 6,
+      name: "Single-Arm Cable Fly",
+      equipment: "Functional Trainer",
+      image: singleArmCableFlyImg,
+    },
+    {
+      id: 7,
+      name: "Smith Machine Bench Press",
+      equipment: "Precor Smith Machine",
+      image: smithMachineBenchPressImg,
+    },
+    {
+      id: 8,
+      name: "Cable Chest Press",
+      equipment: "Precor Cable Machine",
+      image: cableChestPressImg,
+    },
+    {
+      id: 9,
+      name: "Standing Cable Press",
+      equipment: "Powerlift Cable Machine",
+      image: standingCablePressImg,
+    },
   ];
 
-  /**
-   * State: formData
-   * ---------------
-   * Stores sets and reps entered by the user for each exercise,
-   * keyed by exercise id.
-   */
   const [formData, setFormData] = useState<
     Record<number, { sets: string; reps: string }>
   >({});
 
-  /**
-   * handleChange
-   * ------------
-   * Updates the sets or reps value for a specific exercise.
-   *
-   * Parameters:
-   * - id: number
-   *   The unique identifier of the exercise being updated
-   * - field: "sets" | "reps"
-   *   Indicates which field should be updated
-   * - value: string
-   *   The new input value entered by the user
-   *
-   * Returns:
-   * - void
-   *
-   * Exceptions:
-   * - None
-   */
   const handleChange = (id: number, field: "sets" | "reps", value: string) => {
     setFormData((prev) => ({
       ...prev,
@@ -98,29 +108,6 @@ const ChestWorkoutPage: React.FC = () => {
     }));
   };
 
-  /**
-   * handleAddExercise
-   * -----------------
-   * Adds a selected chest exercise to the current workout using the
-   * sets and reps entered by the user.
-   *
-   * Behavior:
-   * - Retrieves saved input for the selected exercise
-   * - Validates that both sets and reps are present
-   * - Adds the exercise to the shared workout context
-   * - Clears the input fields for that exercise after adding
-   *
-   * Parameters:
-   * - exercise: Exercise
-   *   The exercise to add to the workout
-   *
-   * Returns:
-   * - void
-   *
-   * Exceptions:
-   * - None directly thrown
-   * - Displays an alert if sets or reps are missing
-   */
   const handleAddExercise = (exercise: Exercise) => {
     const data = formData[exercise.id] || { sets: "", reps: "" };
 
@@ -137,7 +124,6 @@ const ChestWorkoutPage: React.FC = () => {
       reps: data.reps,
     });
 
-    // Clears input after adding an exercise
     setFormData((prev) => ({
       ...prev,
       [exercise.id]: { sets: "", reps: "" },
@@ -161,7 +147,6 @@ const ChestWorkoutPage: React.FC = () => {
         Enter sets and reps, then add exercises
       </p>
 
-      {/* Grid layout displaying three exercise cards per row */}
       <div className="grid grid-cols-3 gap-8 w-full">
         {exercises.map((exercise) => (
           <div
@@ -173,23 +158,23 @@ const ChestWorkoutPage: React.FC = () => {
                        aspect-square"
           >
             <div>
-              {/* Placeholder for future exercise image */}
               <div className="w-full flex justify-center mb-4">
-                <div className="w-24 h-24 bg-white rounded-lg" />
+                <img
+                  src={exercise.image}
+                  alt={exercise.name}
+                  className="w-full h-52 object-cover rounded-lg border-2 border-gray-300"
+                />
               </div>
 
-              {/* Exercise name */}
               <h2 className="text-white font-semibold text-xl text-center mb-2">
                 {exercise.name}
               </h2>
 
-              {/* Equipment information */}
               <p className="text-white text-sm text-center mb-4">
                 <span className="font-semibold">Equipment:</span>{" "}
                 {exercise.equipment}
               </p>
 
-              {/* Sets input */}
               <input
                 type="text"
                 placeholder="Sets"
@@ -200,7 +185,6 @@ const ChestWorkoutPage: React.FC = () => {
                 className="w-full mb-3 p-2 rounded bg-white text-black"
               />
 
-              {/* Reps input */}
               <input
                 type="text"
                 placeholder="Reps"
@@ -212,7 +196,6 @@ const ChestWorkoutPage: React.FC = () => {
               />
             </div>
 
-            {/* Add exercise to current workout */}
             <button
               onClick={() => handleAddExercise(exercise)}
               className="uncw-btn-primary w-full"
