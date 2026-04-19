@@ -16,6 +16,9 @@ export default function ProfilePage() {
     return `${firstName} ${lastName}`.trim();
   });
 
+  // NEW: profile image state
+  const [profileImage, setProfileImage] = useState<string | null>(null);
+
   useEffect(() => {
     // Guard this page for logged-in users only.
     const isLoggedIn = localStorage.getItem("isLoggedIn") === "true";
@@ -33,12 +36,22 @@ export default function ProfilePage() {
         const response = await fetch(`/api/users/${userId}/profile`);
         if (!response.ok) return;
         const payload = (await response.json()) as {
-          user: { firstName: string; lastName: string; email: string };
+          user: {
+            firstName: string;
+            lastName: string;
+            email: string;
+            profileImage: string | null;
+          };
         };
         const resolvedName =
           `${payload.user.firstName} ${payload.user.lastName}`.trim();
         setFullName(resolvedName);
         setEmail(payload.user.email);
+        setProfileImage(
+          payload.user.profileImage
+            ? `http://localhost:3000${payload.user.profileImage}`
+            : null,
+        );
         localStorage.setItem("firstName", payload.user.firstName);
         localStorage.setItem("lastName", payload.user.lastName);
         localStorage.setItem("loggedInEmail", payload.user.email);
@@ -59,14 +72,30 @@ export default function ProfilePage() {
           Use profile settings to manage account, privacy, notifications, theme,
           and workout preferences.
         </p>
-        <p className="mt-2 text-sm font-medium text-[var(--uncw-text-muted)]">
-          {fullName ? `Welcome, ${fullName}.` : "Welcome."}
-        </p>
-        {email && (
-          <p className="mt-2 text-sm text-[var(--uncw-text-muted)]">
-            Signed in as: {email}
-          </p>
-        )}
+        <div className="mt-6 flex items-center gap-4">
+          {profileImage ? (
+            <img
+              src={profileImage}
+              alt="Profile"
+              className="h-28 w-28 rounded-full object-cover"
+            />
+          ) : (
+            <div className="flex h-28 w-28 items-center justify-center rounded-full bg-gray-200 text-sm text-gray-500">
+              No photo
+            </div>
+          )}
+
+          <div>
+            <p className="mt-2 text-sm font-medium text-[var(--uncw-text)]">
+              {fullName ? `Welcome, ${fullName}.` : "Welcome."}
+            </p>
+            {email && (
+              <p className="mt-2 text-sm text-[var(--uncw-text-muted)]">
+                Signed in as: {email}
+              </p>
+            )}
+          </div>
+        </div>
       </div>
     </main>
   );

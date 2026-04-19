@@ -18,6 +18,8 @@ export default function ProfileInfoPage() {
     localStorage.getItem("lastName") ?? "",
   );
   const [message, setMessage] = useState("");
+  const [selectedImage, setSelectedImage] = useState<File | null>(null);
+  const [uploadMessage, setUploadMessage] = useState("");
 
   useEffect(() => {
     // Guard this page for logged-in users only.
@@ -38,6 +40,43 @@ export default function ProfileInfoPage() {
     localStorage.setItem("firstName", firstName.trim());
     localStorage.setItem("lastName", lastName.trim());
     setMessage("Profile info updated.");
+  };
+
+  const handleProfileImageUpload = async () => {
+    const rawUserId = localStorage.getItem("userId");
+    const userId = rawUserId ? Number.parseInt(rawUserId, 10) : Number.NaN;
+
+    if (!Number.isFinite(userId)) {
+      setUploadMessage("Please log in again.");
+      return;
+    }
+
+    if (!selectedImage) {
+      setUploadMessage("Please choose an image first.");
+      return;
+    }
+
+    try {
+      const formData = new FormData();
+      formData.append("profileImage", selectedImage);
+
+      const response = await fetch(
+        `http://localhost:3000/api/users/${userId}/profile-image`,
+        {
+          method: "POST",
+          body: formData,
+        },
+      );
+
+      if (!response.ok) {
+        setUploadMessage("Failed to upload image.");
+        return;
+      }
+
+      setUploadMessage("Profile image updated.");
+    } catch {
+      setUploadMessage("Failed to upload image.");
+    }
   };
 
   return (
@@ -104,13 +143,47 @@ export default function ProfileInfoPage() {
             />
           </div>
 
-          <button type="submit" className="uncw-btn-primary">
-            Save changes
-          </button>
+          <div>
+            <label
+              htmlFor="profileImage"
+              className="block text-sm font-medium text-[#003057]"
+            >
+              Change profile image
+            </label>
+            <input
+              id="profileImage"
+              type="file"
+              accept="image/*"
+              className="mt-1 block w-full text-sm text-slate-600"
+              onChange={(event) =>
+                setSelectedImage(event.target.files?.[0] ?? null)
+              }
+            />
+          </div>
+
+          <div className="flex flex-wrap gap-3">
+            <button type="submit" className="uncw-btn-primary">
+              Save changes
+            </button>
+
+            <button
+              type="button"
+              className="uncw-btn-primary"
+              onClick={handleProfileImageUpload}
+            >
+              Upload image
+            </button>
+          </div>
 
           {message && (
             <p className="rounded-lg border border-[var(--uncw-border)] bg-[var(--uncw-surface-soft)] px-3 py-2 text-sm text-[var(--uncw-text)]">
               {message}
+            </p>
+          )}
+
+          {uploadMessage && (
+            <p className="rounded-lg border border-[#B9DDE0] bg-[#F4F9FB] px-3 py-2 text-sm text-[#0A4A6B]">
+              {uploadMessage}
             </p>
           )}
         </form>
