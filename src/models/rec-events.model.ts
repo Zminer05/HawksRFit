@@ -1,3 +1,11 @@
+/**
+ * Rec events model module.
+ * Defines the frontend contracts used by the Rec Updates screens.
+ */
+
+/**
+ * Represents one recreation event entry for a specific time window.
+ */
 export interface RecEvent {
   id: string;
   title: string;
@@ -8,6 +16,9 @@ export interface RecEvent {
   sourceUrl: string;
 }
 
+/**
+ * Represents the backend response envelope for weekly rec events.
+ */
 export interface RecEventsResponse {
   events: RecEvent[];
   stale: boolean;

@@ -1,7 +1,16 @@
+/**
+ * Settings model module.
+ * Defines shared frontend types for account settings,
+ * profile data, and social relationships.
+ */
+
 export type ThemeModeSetting = "LIGHT" | "DARK" | "SYSTEM";
 export type WorkoutUnitSetting = "IMPERIAL" | "METRIC";
 export type ProfileVisibilitySetting = "PUBLIC" | "FRIENDS" | "PRIVATE";
 
+/**
+ * Persisted user settings fields returned by the backend.
+ */
 export interface UserSettings {
   id: number;
   userId: number;
@@ -18,6 +27,9 @@ export interface UserSettings {
   updatedAt: string;
 }
 
+/**
+ * Editable user profile payload used in profile/settings flows.
+ */
 export interface UserProfile {
   id: number;
   firstName: string;
@@ -29,6 +41,9 @@ export interface UserProfile {
   bio: string | null;
 }
 
+/**
+ * Friend row used across settings and friends pages.
+ */
 export interface FriendUser {
   id: number;
   firstName: string;

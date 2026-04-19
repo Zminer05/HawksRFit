@@ -2,6 +2,13 @@ import { useEffect, useMemo, useState } from "react";
 import { fetchRecEvents } from "../services/rec-events.service";
 import type { RecEvent, RecEventsResponse } from "../models/rec-events.model";
 
+/**
+ * Rec updates page.
+ * Displays weekly recreation events with per-day grouping and
+ * expandable day sections for dense schedules.
+ *
+ * @returns Weekly rec-events page JSX.
+ */
 function RecUpdates() {
   const MAX_EVENTS_PER_DAY = 3;
   const [weekOffset, setWeekOffset] = useState(0);
@@ -89,6 +96,13 @@ function RecUpdates() {
     setExpandedDays({});
   }, [weekOffset, data?.weekStart]);
 
+  /**
+   * Formats event start/end timestamps into compact user-facing text.
+   *
+   * @param startIso - ISO timestamp for event start.
+   * @param endIso - Optional ISO timestamp for event end.
+   * @returns Human-readable date/time label for cards.
+   */
   const formatEventDate = (startIso: string, endIso: string | null) => {
     const start = new Date(startIso);
     const end = endIso ? new Date(endIso) : null;
@@ -240,20 +254,21 @@ function RecUpdates() {
                             </button>
                           )}
 
-                          {dayEvents.length > MAX_EVENTS_PER_DAY && isExpanded && (
-                            <button
-                              type="button"
-                              className="uncw-link text-sm"
-                              onClick={() =>
-                                setExpandedDays((prev) => ({
-                                  ...prev,
-                                  [key]: false,
-                                }))
-                              }
-                            >
-                              Show less
-                            </button>
-                          )}
+                          {dayEvents.length > MAX_EVENTS_PER_DAY &&
+                            isExpanded && (
+                              <button
+                                type="button"
+                                className="uncw-link text-sm"
+                                onClick={() =>
+                                  setExpandedDays((prev) => ({
+                                    ...prev,
+                                    [key]: false,
+                                  }))
+                                }
+                              >
+                                Show less
+                              </button>
+                            )}
                         </div>
                       )}
                     </article>
