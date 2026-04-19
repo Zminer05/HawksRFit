@@ -83,7 +83,9 @@ export default function ProfilePage() {
               {fullName ? `Welcome, ${fullName}.` : "Welcome."}
             </p>
             {email && (
-              <p className="mt-2 text-sm text-slate-600">Signed in as: {email}</p>
+              <p className="mt-2 text-sm text-slate-600">
+                Signed in as: {email}
+              </p>
             )}
           </div>
         </div>

@@ -9,7 +9,10 @@ import UNCWlogo from "../assets/NavbarImages/UNCWlogo.png";
  */
 const buildProfileImageUrl = (profileImage: string | null) => {
   if (!profileImage) return null;
-  if (profileImage.startsWith("http://") || profileImage.startsWith("https://")) {
+  if (
+    profileImage.startsWith("http://") ||
+    profileImage.startsWith("https://")
+  ) {
     return profileImage;
   }
   return `http://localhost:3000${profileImage}`;
@@ -66,7 +69,9 @@ function Navbar() {
           throw new Error("Failed to load profile image.");
         }
 
-        const result = (await response.json()) as { profileImage: string | null };
+        const result = (await response.json()) as {
+          profileImage: string | null;
+        };
         setProfileImage(result.profileImage);
         setImageLoadFailed(false);
       } catch {

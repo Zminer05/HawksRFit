@@ -121,9 +121,7 @@ export default function ProfileFriendsPage() {
         | { friendship: unknown };
 
       if (!response.ok) {
-        setMessage(
-          "error" in result ? result.error : "Unable to add friend.",
-        );
+        setMessage("error" in result ? result.error : "Unable to add friend.");
         return;
       }
 
@@ -158,9 +156,7 @@ export default function ProfileFriendsPage() {
     <main className="app-shell">
       <div className="app-container uncw-card p-8">
         <h2 className="app-title">Friends List</h2>
-        <p className="app-subtitle">
-          Add friends by UNCW username prefix.
-        </p>
+        <p className="app-subtitle">Add friends by UNCW username prefix.</p>
 
         {/* Input + buttons */}
         <div className="mt-4 flex flex-wrap items-center gap-3">
@@ -190,22 +186,16 @@ export default function ProfileFriendsPage() {
         </div>
 
         {/* Message display */}
-        {message && (
-          <p className="mt-3 text-sm text-[#0A4A6B]">{message}</p>
-        )}
+        {message && <p className="mt-3 text-sm text-[#0A4A6B]">{message}</p>}
 
         {/* Friends list */}
         <div className="mt-6 space-y-3">
           {friends.length === 0 && (
-            <p className="text-sm text-slate-600">
-              No friends added yet.
-            </p>
+            <p className="text-sm text-slate-600">No friends added yet.</p>
           )}
 
           {friends.map((friend) => {
-            const friendImage = buildProfileImageUrl(
-              friend.profileImage,
-            );
+            const friendImage = buildProfileImageUrl(friend.profileImage);
 
             return (
               <div
@@ -234,9 +224,7 @@ export default function ProfileFriendsPage() {
                     <p className="font-medium text-[#003057]">
                       {friend.firstName} {friend.lastName}
                     </p>
-                    <p className="text-sm text-slate-600">
-                      {friend.email}
-                    </p>
+                    <p className="text-sm text-slate-600">{friend.email}</p>
                   </div>
                 </div>
               </div>
