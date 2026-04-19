@@ -3,6 +3,22 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import UNCWlogo from "../assets/NavbarImages/UNCWlogo.png";
 
 /**
+ * Builds a usable image URL for profile images coming from the backend.
+ * - If the DB already stores a full URL, use it as-is
+ * - If the DB stores a relative uploads path, prefix the backend host
+ */
+const buildProfileImageUrl = (profileImage: string | null) => {
+  if (!profileImage) return null;
+  if (
+    profileImage.startsWith("http://") ||
+    profileImage.startsWith("https://")
+  ) {
+    return profileImage;
+  }
+  return `http://localhost:3000${profileImage}`;
+};
+
+/**
  * Top-level app navigation with auth-aware right-side actions.
  * Shows a profile dropdown when logged in and a Login link when logged out.
  *
@@ -14,8 +30,13 @@ function Navbar() {
   const isLoggedIn = localStorage.getItem("isLoggedIn") === "true";
   const firstName = localStorage.getItem("firstName") ?? "";
   const lastName = localStorage.getItem("lastName") ?? "";
+  const rawUserId = localStorage.getItem("userId");
+  const userId = rawUserId ? Number.parseInt(rawUserId, 10) : Number.NaN;
   const fullName = `${firstName} ${lastName}`.trim();
+
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [profileImage, setProfileImage] = useState<string | null>(null);
+  const [imageLoadFailed, setImageLoadFailed] = useState(false);
   const menuRef = useRef<HTMLDivElement | null>(null);
 
   const isActive = (path: string) => location.pathname === path;
@@ -30,6 +51,37 @@ function Navbar() {
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
+
+  useEffect(() => {
+    const fetchProfileImage = async () => {
+      if (!isLoggedIn || !Number.isFinite(userId)) {
+        setProfileImage(null);
+        setImageLoadFailed(false);
+        return;
+      }
+
+      try {
+        const response = await fetch(
+          `http://localhost:3000/api/users/${userId}/profile-image`,
+        );
+
+        if (!response.ok) {
+          throw new Error("Failed to load profile image.");
+        }
+
+        const result = (await response.json()) as {
+          profileImage: string | null;
+        };
+        setProfileImage(result.profileImage);
+        setImageLoadFailed(false);
+      } catch {
+        setProfileImage(null);
+        setImageLoadFailed(false);
+      }
+    };
+
+    void fetchProfileImage();
+  }, [isLoggedIn, userId, location.pathname]);
 
   /**
    * Clears temporary local auth state after user confirmation.
@@ -47,11 +99,14 @@ function Navbar() {
     localStorage.removeItem("firstName");
     localStorage.removeItem("lastName");
     setIsMenuOpen(false);
+    setProfileImage(null);
+    setImageLoadFailed(false);
     navigate("/login");
   };
 
   const isOnProfileRoute = location.pathname.startsWith("/profile");
   const welcomeName = fullName;
+  const profileImageUrl = buildProfileImageUrl(profileImage);
 
   return (
     <nav
@@ -71,6 +126,7 @@ function Navbar() {
             HawksRFit
           </span>
         </Link>
+
         {/* Center navigation links for primary app areas. */}
         <ul className="mx-auto flex h-full flex-wrap items-stretch justify-center text-sm">
           <li>
@@ -133,34 +189,23 @@ function Navbar() {
                 isOnProfileRoute ? "uncw-skew-nav-link-active" : ""
               }`}
             >
-              <span className="uncw-skew-nav-link-label flex items-center gap-2">
+              <span className="uncw-skew-nav-link-label flex items-center gap-3">
+                {!imageLoadFailed && profileImageUrl ? (
+                  <img
+                    src={profileImageUrl}
+                    alt="Your profile"
+                    className="h-10 w-10 rounded-full object-cover border border-white"
+                    onError={() => setImageLoadFailed(true)}
+                  />
+                ) : (
+                  <div className="flex h-10 w-10 items-center justify-center rounded-full border border-white bg-white/20 text-xs font-bold text-white">
+                    {firstName ? firstName.charAt(0).toUpperCase() : "U"}
+                  </div>
+                )}
+
                 <span className="max-w-56 truncate">
                   {welcomeName ? `Welcome ${welcomeName}` : "Welcome"}
                 </span>
-
-                <svg
-                  width="20"
-                  height="20"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M12 12.75C14.4853 12.75 16.5 10.7353 16.5 8.25C16.5 5.76472 14.4853 3.75 12 3.75C9.51472 3.75 7.5 5.76472 7.5 8.25C7.5 10.7353 9.51472 12.75 12 12.75Z"
-                    stroke="currentColor"
-                    strokeWidth="1.8"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                  <path
-                    d="M4.5 20.25C4.5 17.3505 7.8505 15 12 15C16.1495 15 19.5 17.3505 19.5 20.25"
-                    stroke="currentColor"
-                    strokeWidth="1.8"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
               </span>
             </button>
 

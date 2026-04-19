@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 /**
@@ -14,12 +14,44 @@ export default function ProfilePage() {
   const lastName = localStorage.getItem("lastName") ?? "";
   const fullName = `${firstName} ${lastName}`.trim();
 
+  // NEW: profile image state
+  const [profileImage, setProfileImage] = useState<string | null>(null);
+
   useEffect(() => {
     // Guard this page for logged-in users only.
     const isLoggedIn = localStorage.getItem("isLoggedIn") === "true";
     if (!isLoggedIn) {
       navigate("/login");
+      return;
     }
+
+    // NEW: fetch profile image
+    async function loadProfileImage() {
+      const rawUserId = localStorage.getItem("userId");
+      const userId = rawUserId ? Number.parseInt(rawUserId, 10) : Number.NaN;
+
+      if (!Number.isFinite(userId)) return;
+
+      try {
+        const response = await fetch(
+          `http://localhost:3000/api/users/${userId}/profile-image`,
+        );
+
+        if (!response.ok) return;
+
+        const data = await response.json();
+
+        if (data.profileImage) {
+          setProfileImage(`http://localhost:3000${data.profileImage}`);
+        } else {
+          setProfileImage(null);
+        }
+      } catch {
+        setProfileImage(null);
+      }
+    }
+
+    void loadProfileImage();
   }, [navigate]);
 
   return (
@@ -31,12 +63,32 @@ export default function ProfilePage() {
           Use the profile menu icon in the navbar to edit your information, view
           friends, and manage personal records.
         </p>
-        <p className="mt-2 text-sm font-medium text-[#0A4A6B]">
-          {fullName ? `Welcome, ${fullName}.` : "Welcome."}
-        </p>
-        {email && (
-          <p className="mt-2 text-sm text-slate-600">Signed in as: {email}</p>
-        )}
+
+        {/* NEW: profile image display */}
+        <div className="mt-6 flex items-center gap-4">
+          {profileImage ? (
+            <img
+              src={profileImage}
+              alt="Profile"
+              className="h-28 w-28 rounded-full object-cover"
+            />
+          ) : (
+            <div className="flex h-28 w-28 items-center justify-center rounded-full bg-gray-200 text-sm text-gray-500">
+              No photo
+            </div>
+          )}
+
+          <div>
+            <p className="mt-2 text-sm font-medium text-[#0A4A6B]">
+              {fullName ? `Welcome, ${fullName}.` : "Welcome."}
+            </p>
+            {email && (
+              <p className="mt-2 text-sm text-slate-600">
+                Signed in as: {email}
+              </p>
+            )}
+          </div>
+        </div>
       </div>
     </main>
   );
