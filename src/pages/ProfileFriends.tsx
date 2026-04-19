@@ -10,6 +10,19 @@ type FriendUser = {
 };
 
 /**
+ * Builds a usable image URL for profile images coming from the backend.
+ * - If the DB already stores a full URL, use it as-is
+ * - If the DB stores a relative uploads path, prefix the backend host
+ */
+const buildProfileImageUrl = (profileImage: string | null) => {
+  if (!profileImage) return null;
+  if (profileImage.startsWith("http://") || profileImage.startsWith("https://")) {
+    return profileImage;
+  }
+  return `http://localhost:3000${profileImage}`;
+};
+
+/**
  * Friends list page.
  * Lets users add friends by UNCW username prefix and view current friends.
  */
@@ -22,9 +35,9 @@ export default function ProfileFriendsPage() {
   const [friends, setFriends] = useState<FriendUser[]>([]);
   const [message, setMessage] = useState("");
 
-  const loadFriends = async (userId: number) => {
+  const loadFriends = async (currentUserId: number) => {
     const response = await fetch(
-      `http://localhost:3000/api/friends?userId=${userId}`,
+      `http://localhost:3000/api/friends?userId=${currentUserId}`,
     );
     if (!response.ok) {
       throw new Error("Unable to load friends.");
@@ -36,7 +49,12 @@ export default function ProfileFriendsPage() {
   useEffect(() => {
     if (!isLoggedIn || !Number.isFinite(userId)) {
       navigate("/login");
+      return;
     }
+
+    void loadFriends(userId).catch(() => {
+      setMessage("Unable to load friends right now.");
+    });
   }, [isLoggedIn, navigate, userId]);
 
   const handleAddFriend = async () => {
@@ -82,6 +100,7 @@ export default function ProfileFriendsPage() {
       setMessage("Please log in again.");
       return;
     }
+
     try {
       await loadFriends(userId);
       setMessage("");
@@ -126,33 +145,37 @@ export default function ProfileFriendsPage() {
           {friends.length === 0 && (
             <p className="text-sm text-slate-600">No friends added yet.</p>
           )}
+
           {friends.map((friend) => {
-            const friendImage = friend.profileImage
-              ? `http://localhost:3000${friend.profileImage}`
-              : null;
+            const friendImage = buildProfileImageUrl(friend.profileImage);
 
             return (
               <div
                 key={friend.id}
-                className="flex items-center gap-4 rounded-xl border border-[#B9DDE0] bg-white px-4 py-3"
+                className="rounded-xl border border-[#B9DDE0] bg-white px-4 py-3"
               >
-                {friendImage ? (
-                  <img
-                    src={friendImage}
-                    alt={`${friend.firstName} ${friend.lastName}`}
-                    className="h-16 w-16 rounded-full object-cover"
-                  />
-                ) : (
-                  <div className="flex h-16 w-16 items-center justify-center rounded-full bg-gray-200 text-xs text-gray-500">
-                    No photo
-                  </div>
-                )}
+                <div className="flex items-center gap-4">
+                  {friendImage ? (
+                    <img
+                      src={friendImage}
+                      alt={`${friend.firstName} ${friend.lastName}`}
+                      className="h-14 w-14 rounded-full object-cover"
+                      onError={(event) => {
+                        event.currentTarget.style.display = "none";
+                      }}
+                    />
+                  ) : (
+                    <div className="flex h-14 w-14 items-center justify-center rounded-full bg-gray-300 text-xs text-gray-600">
+                      No Photo
+                    </div>
+                  )}
 
-                <div>
-                  <p className="font-medium text-[#003057]">
-                    {friend.firstName} {friend.lastName}
-                  </p>
-                  <p className="mt-1 text-sm text-slate-600">{friend.email}</p>
+                  <div>
+                    <p className="font-medium text-[#003057]">
+                      {friend.firstName} {friend.lastName}
+                    </p>
+                    <p className="text-sm text-slate-600">{friend.email}</p>
+                  </div>
                 </div>
               </div>
             );

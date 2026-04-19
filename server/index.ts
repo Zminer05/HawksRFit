@@ -497,7 +497,13 @@ app.post("/api/friends", async (req, res) => {
 
     const friend = await prisma.user.findUnique({
       where: { email: normalizedFriendEmail },
-      select: { id: true, email: true, firstName: true, lastName: true },
+      select: {
+        id: true,
+        email: true,
+        firstName: true,
+        lastName: true,
+        profileImage: true,
+      },
     });
     if (!friend) {
       res.status(404).json({ error: "No user found for that UNCW username." });
@@ -528,10 +534,22 @@ app.post("/api/friends", async (req, res) => {
       },
       include: {
         user: {
-          select: { id: true, firstName: true, lastName: true, email: true, profileImage: true },
+          select: {
+            id: true,
+            firstName: true,
+            lastName: true,
+            email: true,
+            profileImage: true,
+          },
         },
         friend: {
-          select: { id: true, firstName: true, lastName: true, email: true, profileImage: true },
+          select: {
+            id: true,
+            firstName: true,
+            lastName: true,
+            email: true,
+            profileImage: true,
+          },
         },
       },
     });
@@ -552,7 +570,6 @@ app.post("/api/friends", async (req, res) => {
  */
 app.get("/api/friends", async (req, res) => {
   const userId = Number(req.query.userId);
-
   if (!Number.isFinite(userId)) {
     res
       .status(400)
@@ -587,7 +604,6 @@ app.get("/api/friends", async (req, res) => {
       },
     });
 
-    // Return the "other" user in each friendship
     const friends = friendships.map((link) =>
       link.userId === userId ? link.friend : link.user,
     );
