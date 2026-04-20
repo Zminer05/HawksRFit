@@ -1,14 +1,9 @@
 name: Build Project
 
 on:
-  push:
-    branches:
-      - "**"
   pull_request:
-
-concurrency:
-  group: ci-${{ github.event.pull_request.number || github.head_ref || github.ref_name }}
-  cancel-in-progress: true
+    branches:
+      - main
 
 permissions:
   contents: read
