@@ -1,11 +1,11 @@
 /**
  * TricepsWorkoutPage Component
- * -------------------------
- * Displays a list of tricep exercises that users can configure and add
+ * ----------------------------
+ * Displays a list of triceps exercises that users can configure and add
  * to their current workout.
  *
  * Responsibilities:
- * - Shows available tricep exercises
+ * - Shows available triceps exercises
  * - Collects sets and reps for each exercise
  * - Adds selected exercises to the shared workout context
  * - Allows navigation back to the workout selection page
@@ -16,79 +16,74 @@
 import React, { useState } from "react";
 import { useWorkout } from "../context/useWorkout";
 import { useNavigate } from "react-router-dom";
+import seatedDipImg from "../assets/SpecificWorkoutImages/seated-dp.webp";
+import plateLoadedSeatedDipImg from "../assets/SpecificWorkoutImages/plate-loaded-seated-dip.jpg";
+import assistedDipImg from "../assets/SpecificWorkoutImages/assisted-dip.jpg";
+import cablePushdownImg from "../assets/SpecificWorkoutImages/cable-pushdown.webp";
+import straightBarPushdownImg from "../assets/SpecificWorkoutImages/straight-bar-pushdown.jpg";
+import overheadCableExtensionImg from "../assets/SpecificWorkoutImages/overhead-cable-extension.webp";
+import singleArmCableExtensionImg from "../assets/SpecificWorkoutImages/single-arm-cable-extension.jpg";
 
-/**
- * Exercise
- * --------
- * Represents a selectable exercise shown on this page.
- *
- * Properties:
- * - id: number
- *   Unique identifier for the exercise
- * - name: string
- *   Display name of the exercise
- * - equipment: string
- *   Equipment required for the exercise
- */
 type Exercise = {
   id: number;
   name: string;
   equipment: string;
+  image: string;
 };
 
 const TricepsWorkoutPage: React.FC = () => {
-  /**
-   * Navigation function for routing between pages.
-   */
   const navigate = useNavigate();
-
-  /**
-   * Shared workout action used to add exercises to the current workout.
-   */
   const { addExercise } = useWorkout();
 
-  /**
-   * Static list of available tricep exercises.
-   */
   const exercises: Exercise[] = [
-    { id: 1, name: "Tricep Pushdown", equipment: "Cable Machine" },
-    { id: 2, name: "Overhead Tricep Extension", equipment: "Dumbbell" },
-    { id: 3, name: "Close-Grip Bench Press", equipment: "Barbell" },
-    { id: 4, name: "Skull Crushers", equipment: "EZ Bar" },
-    { id: 5, name: "Dips", equipment: "Dip Bars" },
-    { id: 6, name: "Rope Pushdown", equipment: "Cable Machine" },
-    { id: 7, name: "Machine Tricep Extension", equipment: "Machine" },
+    {
+      id: 1,
+      name: "Seated Dip",
+      equipment: "Precor Seated Dip",
+      image: seatedDipImg,
+    },
+    {
+      id: 2,
+      name: "Plate Loaded Seated Dip",
+      equipment: "Plate Loaded Seated Dip",
+      image: plateLoadedSeatedDipImg,
+    },
+    {
+      id: 3,
+      name: "Assisted Dip",
+      equipment: "Precor Dip-Chin Assist",
+      image: assistedDipImg,
+    },
+    {
+      id: 4,
+      name: "Cable Pushdown",
+      equipment: "Precor Resolute Multi-Station Pulley",
+      image: cablePushdownImg,
+    },
+    {
+      id: 5,
+      name: "Straight-Bar Pushdown",
+      equipment: "Precor Cable Machine",
+      image: straightBarPushdownImg,
+    },
+    {
+      id: 6,
+      name: "Overhead Cable Extension",
+      equipment: "Dual Cable Cross",
+      image: overheadCableExtensionImg,
+    },
+    {
+      id: 7,
+      name: "Single-Arm Cable Extension",
+      equipment: "Functional Trainer",
+      image: singleArmCableExtensionImg,
+    },
   ];
 
-  /**
-   * State: formData
-   * ---------------
-   * Stores sets and reps entered by the user for each exercise,
-   * keyed by exercise id.
-   */
   const [formData, setFormData] = useState<
     Record<number, { sets: string; reps: string }>
   >({});
 
-  /**
-   * handleChange
-   * ------------
-   * Updates the sets or reps value for a specific exercise.
-   *
-   * Parameters:
-   * - id: number
-   *   The unique identifier of the exercise being updated
-   * - field: "sets" | "reps"
-   *   Indicates which field should be updated
-   * - value: string
-   *   The new input value entered by the user
-   *
-   * Returns:
-   * - void
-   *
-   * Exceptions:
-   * - None
-   */
   const handleChange = (id: number, field: "sets" | "reps", value: string) => {
     setFormData((prev) => ({
       ...prev,
@@ -99,29 +94,6 @@ const TricepsWorkoutPage: React.FC = () => {
     }));
   };
 
-  /**
-   * handleAddExercise
-   * -----------------
-   * Adds a selected back exercise to the current workout using the
-   * sets and reps entered by the user.
-   *
-   * Behavior:
-   * - Retrieves saved input for the selected exercise
-   * - Validates that both sets and reps are present
-   * - Adds the exercise to the shared workout context
-   * - Clears the input fields for that exercise after adding
-   *
-   * Parameters:
-   * - exercise: Exercise
-   *   The exercise to add to the workout
-   *
-   * Returns:
-   * - void
-   *
-   * Exceptions:
-   * - None directly thrown
-   * - Displays an alert if sets or reps are missing
-   */
   const handleAddExercise = (exercise: Exercise) => {
     const data = formData[exercise.id] || { sets: "", reps: "" };
 
@@ -138,7 +110,6 @@ const TricepsWorkoutPage: React.FC = () => {
       reps: data.reps,
     });
 
-    //Clears input after adding an exercise
     setFormData((prev) => ({
       ...prev,
       [exercise.id]: { sets: "", reps: "" },
@@ -146,10 +117,10 @@ const TricepsWorkoutPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen px-10 py-10">
+    <div className="min-h-screen bg-white px-10 py-10">
       <button
         onClick={() => navigate("/workout-creation")}
-        className="mb-6 bg-gray-200 text-gray-700 px-4 py-2 rounded hover:bg-gray-300 transition"
+        className="mb-6 bg-gray-200 text-gray-800 px-4 py-2 rounded-lg hover:bg-gray-300 transition"
       >
         Back to Workout Selection
       </button>
@@ -158,39 +129,38 @@ const TricepsWorkoutPage: React.FC = () => {
         Triceps Workout
       </h1>
 
-      <p className="mb-10 text-center text-[var(--uncw-text-muted)]">
+      <p className="text-gray-600 text-center mb-10">
         Enter sets and reps, then add exercises
       </p>
 
-      {/* Grid layout displaying three exercise cards per row */}
       <div className="grid grid-cols-3 gap-8 w-full">
         {exercises.map((exercise) => (
           <div
             key={exercise.id}
-            className="rounded-2xl shadow-lg bg-[var(--uncw-teal)]
-                       hover:scale-105 hover:shadow-xl
-                       transition-all duration-200
+            className="rounded-2xl shadow-lg bg-[var(--uncw-teal)] 
+                       hover:scale-105 hover:shadow-xl 
+                       transition-all duration-200 
                        flex flex-col justify-between p-6
                        aspect-square"
           >
             <div>
-              {/* Placeholder for future exercise image */}
               <div className="w-full flex justify-center mb-4">
-                <div className="h-24 w-24 rounded-lg border border-[var(--uncw-border)] bg-[var(--uncw-surface-soft)]" />
+                <img
+                  src={exercise.image}
+                  alt={exercise.name}
+                  className="w-full h-52 object-cover rounded-lg border-2 border-gray-300"
+                />
               </div>
 
-              {/* Exercise name */}
               <h2 className="text-white font-semibold text-xl text-center mb-2">
                 {exercise.name}
               </h2>
 
-              {/* Equipment information */}
               <p className="text-white text-sm text-center mb-4">
                 <span className="font-semibold">Equipment:</span>{" "}
                 {exercise.equipment}
               </p>
 
-              {/* Input for sets */}
               <input
                 type="text"
                 placeholder="Sets"
@@ -198,10 +168,9 @@ const TricepsWorkoutPage: React.FC = () => {
                 onChange={(e) =>
                   handleChange(exercise.id, "sets", e.target.value)
                 }
-                className="uncw-input w-full mb-3 p-2 text-sm"
+                className="w-full mb-3 p-2 rounded bg-white text-black"
               />
 
-              {/* Input for reps */}
               <input
                 type="text"
                 placeholder="Reps"
@@ -209,11 +178,10 @@ const TricepsWorkoutPage: React.FC = () => {
                 onChange={(e) =>
                   handleChange(exercise.id, "reps", e.target.value)
                 }
-                className="uncw-input w-full mb-4 p-2 text-sm"
+                className="w-full mb-4 p-2 rounded bg-white text-black"
               />
             </div>
 
-            {/* Button to add exercise to workout */}
             <button
               onClick={() => handleAddExercise(exercise)}
               className="uncw-btn-primary w-full"

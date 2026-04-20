@@ -16,78 +16,69 @@
 import React, { useState } from "react";
 import { useWorkout } from "../context/useWorkout";
 import { useNavigate } from "react-router-dom";
+import abdominalCrunchImg from "../assets/SpecificWorkoutImages/abdominal-crunch.jpg";
+import obliqueCrunchImg from "../assets/SpecificWorkoutImages/oblique-crunch.webp";
+import abCoasterImg from "../assets/SpecificWorkoutImages/ab-coaster.webp";
+import hangingLegRaiseImg from "../assets/SpecificWorkoutImages/hanging-leg-raise.jpg";
+import dipChairKneeRaiseImg from "../assets/SpecificWorkoutImages/dip-chari-knee-raise.jpg";
+import cableCrunchImg from "../assets/SpecificWorkoutImages/cable-crunch.webp";
+import rotaryTorsoImg from "../assets/SpecificWorkoutImages/rotary-torso.jpg";
 
-/**
- * Exercise
- * --------
- * Represents a selectable exercise shown on this page.
- *
- * Properties:
- * - id: number
- *   Unique identifier for the exercise
- * - name: string
- *   Display name of the exercise
- * - equipment: string
- *   Equipment required for the exercise
- */
 type Exercise = {
   id: number;
   name: string;
   equipment: string;
+  image: string;
 };
 
 const AbsWorkoutPage: React.FC = () => {
-  /**
-   * Navigation function for routing between pages.
-   */
   const navigate = useNavigate();
-
-  /**
-   * Shared workout action used to add exercises to the current workout.
-   */
   const { addExercise } = useWorkout();
 
-  /**
-   * Static list of available ab exercises.
-   */
   const exercises: Exercise[] = [
-    { id: 1, name: "Cable Crunch", equipment: "Cable Machine" },
-    { id: 2, name: "Hanging Leg Raise", equipment: "Pull-Up Bar" },
-    { id: 3, name: "Decline Sit-Up", equipment: "Decline Bench" },
-    { id: 4, name: "Ab Wheel Rollout", equipment: "Ab Wheel" },
-    { id: 5, name: "Plank", equipment: "Bodyweight" },
-    { id: 6, name: "Russian Twist", equipment: "Medicine Ball" },
+    {
+      id: 1,
+      name: "Abdominal Crunch",
+      equipment: "Precor Abdominal Crunch",
+      image: abdominalCrunchImg,
+    },
+    {
+      id: 2,
+      name: "Oblique Crunch",
+      equipment: "Hammer Plate Loaded Abdom Obl Crunch",
+      image: obliqueCrunchImg,
+    },
+    { id: 3, name: "Ab Coaster", equipment: "Ab Coaster", image: abCoasterImg },
+    {
+      id: 4,
+      name: "Hanging Leg Raise",
+      equipment: "Chip/Dip/Leg Raise",
+      image: hangingLegRaiseImg,
+    },
+    {
+      id: 5,
+      name: "Dip Chair Knee Raise",
+      equipment: "Dip Chair",
+      image: dipChairKneeRaiseImg,
+    },
+    {
+      id: 6,
+      name: "Cable Crunch",
+      equipment: "Dual Cable Cross",
+      image: cableCrunchImg,
+    },
+    {
+      id: 7,
+      name: "Rotary Torso",
+      equipment: "Precor Rotary Torso",
+      image: rotaryTorsoImg,
+    },
   ];
 
-  /**
-   * State: formData
-   * ---------------
-   * Stores sets and reps entered by the user for each exercise,
-   * keyed by exercise id.
-   */
   const [formData, setFormData] = useState<
     Record<number, { sets: string; reps: string }>
   >({});
 
-  /**
-   * handleChange
-   * ------------
-   * Updates the sets or reps value for a specific exercise.
-   *
-   * Parameters:
-   * - id: number
-   *   The unique identifier of the exercise being updated
-   * - field: "sets" | "reps"
-   *   Indicates which field should be updated
-   * - value: string
-   *   The new input value entered by the user
-   *
-   * Returns:
-   * - void
-   *
-   * Exceptions:
-   * - None
-   */
   const handleChange = (id: number, field: "sets" | "reps", value: string) => {
     setFormData((prev) => ({
       ...prev,
@@ -98,29 +89,6 @@ const AbsWorkoutPage: React.FC = () => {
     }));
   };
 
-  /**
-   * handleAddExercise
-   * -----------------
-   * Adds a selected back exercise to the current workout using the
-   * sets and reps entered by the user.
-   *
-   * Behavior:
-   * - Retrieves saved input for the selected exercise
-   * - Validates that both sets and reps are present
-   * - Adds the exercise to the shared workout context
-   * - Clears the input fields for that exercise after adding
-   *
-   * Parameters:
-   * - exercise: Exercise
-   *   The exercise to add to the workout
-   *
-   * Returns:
-   * - void
-   *
-   * Exceptions:
-   * - None directly thrown
-   * - Displays an alert if sets or reps are missing
-   */
   const handleAddExercise = (exercise: Exercise) => {
     const data = formData[exercise.id] || { sets: "", reps: "" };
 
@@ -137,7 +105,6 @@ const AbsWorkoutPage: React.FC = () => {
       reps: data.reps,
     });
 
-    //Clears input after adding an exercise
     setFormData((prev) => ({
       ...prev,
       [exercise.id]: { sets: "", reps: "" },
@@ -145,10 +112,10 @@ const AbsWorkoutPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen px-10 py-10">
+    <div className="min-h-screen bg-white px-10 py-10">
       <button
         onClick={() => navigate("/workout-creation")}
-        className="rounded-lg border border-[var(--uncw-border)] bg-[var(--uncw-surface-soft)] px-4 py-2 text-[var(--uncw-text)] transition hover:bg-[var(--uncw-card-bg)]"
+        className="mb-6 bg-gray-200 text-gray-800 px-4 py-2 rounded-lg hover:bg-gray-300 transition"
       >
         Back to Workout Selection
       </button>
@@ -157,39 +124,34 @@ const AbsWorkoutPage: React.FC = () => {
         Abs Workout
       </h1>
 
-      <p className="mb-10 text-center text-[var(--uncw-text-muted)]">
+      <p className="text-gray-600 text-center mb-10">
         Enter sets and reps, then add exercises
       </p>
 
-      {/* Grid layout displaying three exercise cards per row */}
       <div className="grid grid-cols-3 gap-8 w-full">
         {exercises.map((exercise) => (
           <div
             key={exercise.id}
-            className="rounded-2xl shadow-lg bg-[var(--uncw-teal)] 
-                       hover:scale-105 hover:shadow-xl 
-                       transition-all duration-200 
-                       flex flex-col justify-between p-6
-                       aspect-square"
+            className="rounded-2xl shadow-lg bg-[var(--uncw-teal)] hover:scale-105 hover:shadow-xl transition-all duration-200 flex flex-col justify-between p-6 aspect-square"
           >
             <div>
-              {/* Placeholder for future exercise image */}
               <div className="w-full flex justify-center mb-4">
-                <div className="h-24 w-24 rounded-lg border border-[var(--uncw-border)] bg-[var(--uncw-surface-soft)]" />
+                <img
+                  src={exercise.image}
+                  alt={exercise.name}
+                  className="w-full h-52 object-cover rounded-lg border-2 border-gray-300"
+                />
               </div>
 
-              {/* Exercise name */}
               <h2 className="text-white font-semibold text-xl text-center mb-2">
                 {exercise.name}
               </h2>
 
-              {/* Equipment information */}
               <p className="text-white text-sm text-center mb-4">
                 <span className="font-semibold">Equipment:</span>{" "}
                 {exercise.equipment}
               </p>
 
-              {/* Sets input */}
               <input
                 type="text"
                 placeholder="Sets"
@@ -197,10 +159,9 @@ const AbsWorkoutPage: React.FC = () => {
                 onChange={(e) =>
                   handleChange(exercise.id, "sets", e.target.value)
                 }
-                className="uncw-input w-full mb-3 p-2 text-sm"
+                className="w-full mb-3 p-2 rounded bg-white text-black"
               />
 
-              {/* Reps input */}
               <input
                 type="text"
                 placeholder="Reps"
@@ -208,11 +169,10 @@ const AbsWorkoutPage: React.FC = () => {
                 onChange={(e) =>
                   handleChange(exercise.id, "reps", e.target.value)
                 }
-                className="uncw-input w-full mb-4 p-2 text-sm"
+                className="w-full mb-4 p-2 rounded bg-white text-black"
               />
             </div>
 
-            {/* Add exercise to current workout */}
             <button
               onClick={() => handleAddExercise(exercise)}
               className="uncw-btn-primary w-full"
