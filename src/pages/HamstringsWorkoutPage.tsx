@@ -1,6 +1,6 @@
 /**
  * HamstringsWorkoutPage Component
- * -------------------------
+ * -------------------------------
  * Displays a list of hamstring exercises that users can configure and add
  * to their current workout.
  *
@@ -16,80 +16,74 @@
 import React, { useState } from "react";
 import { useWorkout } from "../context/useWorkout";
 import { useNavigate } from "react-router-dom";
+import proneLegCurlImg from "../assets/SpecificWorkoutImages/prone-leg-curl.webp";
+import legCurlImg from "../assets/SpecificWorkoutImages/leg-curl.jpg";
+import hamstringCurlImg from "../assets/SpecificWorkoutImages/hamstring-curl.jpg";
+import gluteHamRaiseImg from "../assets/SpecificWorkoutImages/glute-ham-raise.jpg";
+import romanianDeadliftImg from "../assets/SpecificWorkoutImages/romanian-deadlift.webp";
+import cableHamstringCurlImg from "../assets/SpecificWorkoutImages/cable-hamstring-curl.webp";
+import backsideExtensionImg from "../assets/SpecificWorkoutImages/backside-extension.jpg";
 
-/**
- * Exercise
- * --------
- * Represents a selectable exercise shown on this page.
- *
- * Properties:
- * - id: number
- *   Unique identifier for the exercise
- * - name: string
- *   Display name of the exercise
- * - equipment: string
- *   Equipment required for the exercise
- */
 type Exercise = {
   id: number;
   name: string;
   equipment: string;
+  image: string;
 };
 
 const HamstringsWorkoutPage: React.FC = () => {
-  /**
-   * Navigation function for routing between pages.
-   */
   const navigate = useNavigate();
-
-  /**
-   * Shared workout action used to add exercises to the current workout.
-   */
   const { addExercise } = useWorkout();
 
-  /**
-   * Static list of available hamstring exercises.
-   */
   const exercises: Exercise[] = [
-    { id: 1, name: "Romanian Deadlift", equipment: "Barbell" },
-    { id: 2, name: "Lying Leg Curl", equipment: "Machine" },
-    { id: 3, name: "Seated Leg Curl", equipment: "Machine" },
-    { id: 4, name: "Stiff-Leg Deadlift", equipment: "Barbell" },
-    { id: 5, name: "Glute Bridge", equipment: "Barbell" },
-    { id: 6, name: "Nordic Hamstring Curl", equipment: "Bodyweight" },
-    { id: 7, name: "Single-Leg Deadlift", equipment: "Dumbbell" },
-    { id: 8, name: "Cable Pull-Through", equipment: "Cable Machine" },
+    {
+      id: 1,
+      name: "Prone Leg Curl",
+      equipment: "Precor Prone Leg Curl",
+      image: proneLegCurlImg,
+    },
+    {
+      id: 2,
+      name: "Leg Curl",
+      equipment: "Precor Leg Curl",
+      image: legCurlImg,
+    },
+    {
+      id: 3,
+      name: "Hamstring Curl",
+      equipment: "Hamstring",
+      image: hamstringCurlImg,
+    },
+    {
+      id: 4,
+      name: "Glute-Ham Raise",
+      equipment: "Glute-Hamstring Developer",
+      image: gluteHamRaiseImg,
+    },
+    {
+      id: 5,
+      name: "Romanian Deadlift",
+      equipment: "Precor Smith Machine",
+      image: romanianDeadliftImg,
+    },
+    {
+      id: 6,
+      name: "Cable Hamstring Curl",
+      equipment: "Functional Trainer",
+      image: cableHamstringCurlImg,
+    },
+    {
+      id: 7,
+      name: "Backside Extension",
+      equipment: "Precor Back Extension",
+      image: backsideExtensionImg,
+    },
   ];
 
-  /**
-   * State: formData
-   * ---------------
-   * Stores sets and reps entered by the user for each exercise,
-   * keyed by exercise id.
-   */
   const [formData, setFormData] = useState<
     Record<number, { sets: string; reps: string }>
   >({});
 
-  /**
-   * handleChange
-   * ------------
-   * Updates the sets or reps value for a specific exercise.
-   *
-   * Parameters:
-   * - id: number
-   *   The unique identifier of the exercise being updated
-   * - field: "sets" | "reps"
-   *   Indicates which field should be updated
-   * - value: string
-   *   The new input value entered by the user
-   *
-   * Returns:
-   * - void
-   *
-   * Exceptions:
-   * - None
-   */
   const handleChange = (id: number, field: "sets" | "reps", value: string) => {
     setFormData((prev) => ({
       ...prev,
@@ -100,29 +94,6 @@ const HamstringsWorkoutPage: React.FC = () => {
     }));
   };
 
-  /**
-   * handleAddExercise
-   * -----------------
-   * Adds a selected back exercise to the current workout using the
-   * sets and reps entered by the user.
-   *
-   * Behavior:
-   * - Retrieves saved input for the selected exercise
-   * - Validates that both sets and reps are present
-   * - Adds the exercise to the shared workout context
-   * - Clears the input fields for that exercise after adding
-   *
-   * Parameters:
-   * - exercise: Exercise
-   *   The exercise to add to the workout
-   *
-   * Returns:
-   * - void
-   *
-   * Exceptions:
-   * - None directly thrown
-   * - Displays an alert if sets or reps are missing
-   */
   const handleAddExercise = (exercise: Exercise) => {
     const data = formData[exercise.id] || { sets: "", reps: "" };
 
@@ -139,7 +110,6 @@ const HamstringsWorkoutPage: React.FC = () => {
       reps: data.reps,
     });
 
-    // Clears input after adding an exercise
     setFormData((prev) => ({
       ...prev,
       [exercise.id]: { sets: "", reps: "" },
@@ -163,35 +133,30 @@ const HamstringsWorkoutPage: React.FC = () => {
         Enter sets and reps, then add exercises
       </p>
 
-      {/* Grid layout displaying three exercise cards per row */}
       <div className="grid grid-cols-3 gap-8 w-full">
         {exercises.map((exercise) => (
           <div
             key={exercise.id}
-            className="rounded-2xl shadow-lg bg-[var(--uncw-teal)]
-                       hover:scale-105 hover:shadow-xl
-                       transition-all duration-200
-                       flex flex-col justify-between p-6
-                       aspect-square"
+            className="rounded-2xl shadow-lg bg-[var(--uncw-teal)] hover:scale-105 hover:shadow-xl transition-all duration-200 flex flex-col justify-between p-6 aspect-square"
           >
             <div>
-              {/* Placeholder for future exercise image */}
               <div className="w-full flex justify-center mb-4">
-                <div className="w-24 h-24 bg-white rounded-lg" />
+                <img
+                  src={exercise.image}
+                  alt={exercise.name}
+                  className="w-full h-52 object-cover rounded-lg border-2 border-gray-300"
+                />
               </div>
 
-              {/* Exercise name */}
               <h2 className="text-white font-semibold text-xl text-center mb-2">
                 {exercise.name}
               </h2>
 
-              {/* Equipment information */}
               <p className="text-white text-sm text-center mb-4">
                 <span className="font-semibold">Equipment:</span>{" "}
                 {exercise.equipment}
               </p>
 
-              {/* Input for sets */}
               <input
                 type="text"
                 placeholder="Sets"
@@ -202,7 +167,6 @@ const HamstringsWorkoutPage: React.FC = () => {
                 className="w-full mb-3 p-2 rounded bg-white text-black"
               />
 
-              {/* Input for reps */}
               <input
                 type="text"
                 placeholder="Reps"
@@ -214,7 +178,6 @@ const HamstringsWorkoutPage: React.FC = () => {
               />
             </div>
 
-            {/* Button to add exercise to workout */}
             <button
               onClick={() => handleAddExercise(exercise)}
               className="uncw-btn-primary w-full"

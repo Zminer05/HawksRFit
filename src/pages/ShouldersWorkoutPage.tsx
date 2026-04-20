@@ -16,64 +16,81 @@
 import React, { useState } from "react";
 import { useWorkout } from "../context/useWorkout";
 import { useNavigate } from "react-router-dom";
+import convergingShoulderPressImg from "../assets/SpecificWorkoutImages/converging-shoulder-press.jpg";
+import machineLateralRaiseImg from "../assets/SpecificWorkoutImages/machine-lateral-raise.jpeg";
+import rearDeltFlyImg from "../assets/SpecificWorkoutImages/rear-delt-fly.webp";
+import plateLoadedShoulderPressImg from "../assets/SpecificWorkoutImages/plate-loaded-shoulder-press.webp";
+import cableLateralRaiseImg from "../assets/SpecificWorkoutImages/cable-lateral-raise.jpg";
+import singleArmCableLateralRaiseImg from "../assets/SpecificWorkoutImages/single-arm-cable-lateral-raise.webp";
+import cableFrontRaiseImg from "../assets/SpecificWorkoutImages/cable-front-raise.jpg";
+import powerCableFrontRaiseImg from "../assets/SpecificWorkoutImages/power-cable-front-raise.jpg";
 
-/**
- * Exercise
- * --------
- * Represents a selectable exercise shown on this page.
- *
- * Properties:
- * - id: number
- *   Unique identifier for the exercise
- * - name: string
- *   Display name of the exercise
- * - equipment: string
- *   Equipment required for the exercise
- */
 type Exercise = {
   id: number;
   name: string;
   equipment: string;
+  image: string;
 };
 
 const ShouldersWorkoutPage: React.FC = () => {
-  /**
-   * Navigation function for routing between pages.
-   */
   const navigate = useNavigate();
-
-  /**
-   * Shared workout action used to add exercises to the current workout.
-   */
   const { addExercise } = useWorkout();
 
-  /**
-   * Static list of available shoulder exercises.
-   */
   const exercises: Exercise[] = [
-    { id: 1, name: "Shoulder Press", equipment: "Shoulder Press Machine" },
-    { id: 2, name: "Dumbbell Shoulder Press", equipment: "Dumbbells" },
-    { id: 3, name: "Lateral Raise", equipment: "Dumbbells" },
-    { id: 4, name: "Cable Lateral Raise", equipment: "Cable Machine" },
-    { id: 5, name: "Rear Delt Fly", equipment: "Pec Deck Machine" },
-    { id: 6, name: "Front Raise", equipment: "Plate or Dumbbells" },
+    {
+      id: 1,
+      name: "Converging Shoulder Press",
+      equipment: "Precor Converging Shoulder Press",
+      image: convergingShoulderPressImg,
+    },
+    {
+      id: 2,
+      name: "Machine Lateral Raise",
+      equipment: "Precor Lateral Raise",
+      image: machineLateralRaiseImg,
+    },
+    {
+      id: 3,
+      name: "Rear Delt Fly",
+      equipment: "Precor Rear Delt / Pec Fly",
+      image: rearDeltFlyImg,
+    },
+    {
+      id: 4,
+      name: "Plate Loaded Shoulder Press",
+      equipment: "Plate Loaded Shoulder",
+      image: plateLoadedShoulderPressImg,
+    },
+    {
+      id: 5,
+      name: "Cable Lateral Raise",
+      equipment: "Dual Cable Cross",
+      image: cableLateralRaiseImg,
+    },
+    {
+      id: 6,
+      name: "Single-Arm Cable Lateral Raise",
+      equipment: "Functional Trainer",
+      image: singleArmCableLateralRaiseImg,
+    },
+    {
+      id: 7,
+      name: "Cable Front Raise",
+      equipment: "Precor Cable Machine",
+      image: cableFrontRaiseImg,
+    },
+    {
+      id: 8,
+      name: "Power Cable Front Raise",
+      equipment: "Powerlift Cable Machine",
+      image: powerCableFrontRaiseImg,
+    },
   ];
 
-  /**
-   * State: formData
-   * ---------------
-   * Stores sets and reps entered by the user for each exercise,
-   * keyed by exercise id.
-   */
   const [formData, setFormData] = useState<
     Record<number, { sets: string; reps: string }>
   >({});
 
-  /**
-   * handleChange
-   * ------------
-   * Updates the sets or reps value for a specific exercise.
-   */
   const handleChange = (id: number, field: "sets" | "reps", value: string) => {
     setFormData((prev) => ({
       ...prev,
@@ -84,11 +101,6 @@ const ShouldersWorkoutPage: React.FC = () => {
     }));
   };
 
-  /**
-   * handleAddExercise
-   * -----------------
-   * Adds a selected shoulder exercise to the current workout.
-   */
   const handleAddExercise = (exercise: Exercise) => {
     const data = formData[exercise.id] || { sets: "", reps: "" };
 
@@ -105,7 +117,6 @@ const ShouldersWorkoutPage: React.FC = () => {
       reps: data.reps,
     });
 
-    // Clears input after adding an exercise
     setFormData((prev) => ({
       ...prev,
       [exercise.id]: { sets: "", reps: "" },
@@ -129,7 +140,6 @@ const ShouldersWorkoutPage: React.FC = () => {
         Enter sets and reps, then add exercises
       </p>
 
-      {/* Grid layout displaying three exercise cards per row */}
       <div className="grid grid-cols-3 gap-8 w-full">
         {exercises.map((exercise) => (
           <div
@@ -141,23 +151,23 @@ const ShouldersWorkoutPage: React.FC = () => {
                        aspect-square"
           >
             <div>
-              {/* Placeholder for future exercise image */}
               <div className="w-full flex justify-center mb-4">
-                <div className="w-24 h-24 bg-white rounded-lg" />
+                <img
+                  src={exercise.image}
+                  alt={exercise.name}
+                  className="w-full h-52 object-cover rounded-lg border-2 border-gray-300"
+                />
               </div>
 
-              {/* Exercise name */}
               <h2 className="text-white font-semibold text-xl text-center mb-2">
                 {exercise.name}
               </h2>
 
-              {/* Equipment information */}
               <p className="text-white text-sm text-center mb-4">
                 <span className="font-semibold">Equipment:</span>{" "}
                 {exercise.equipment}
               </p>
 
-              {/* Sets input */}
               <input
                 type="text"
                 placeholder="Sets"
@@ -168,7 +178,6 @@ const ShouldersWorkoutPage: React.FC = () => {
                 className="w-full mb-3 p-2 rounded bg-white text-black"
               />
 
-              {/* Reps input */}
               <input
                 type="text"
                 placeholder="Reps"
@@ -180,7 +189,6 @@ const ShouldersWorkoutPage: React.FC = () => {
               />
             </div>
 
-            {/* Add exercise to current workout */}
             <button
               onClick={() => handleAddExercise(exercise)}
               className="uncw-btn-primary w-full"
