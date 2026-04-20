@@ -12,11 +12,12 @@ jobs:
       - name: Deploy to EC2
         uses: appleboy/ssh-action@v1.0.3
         with:
-          host: 35.172.179.74
+          host: 67.202.12.100
           username: ec2-user
           key: ${{ secrets.EC2_SSH_KEY }}
           script: |
             cd ~/hawksrfit
             git pull origin main
             sudo /usr/local/bin/docker-compose down
+            sudo docker system prune -f
             sudo /usr/local/bin/docker-compose up -d --build
