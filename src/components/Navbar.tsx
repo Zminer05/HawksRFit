@@ -28,12 +28,13 @@ function Navbar() {
   const navigate = useNavigate();
   const location = useLocation();
   const isLoggedIn = localStorage.getItem("isLoggedIn") === "true";
-  const firstName = localStorage.getItem("firstName") ?? "";
-  const lastName = localStorage.getItem("lastName") ?? "";
   const rawUserId = localStorage.getItem("userId");
   const userId = rawUserId ? Number.parseInt(rawUserId, 10) : Number.NaN;
-  const fullName = `${firstName} ${lastName}`.trim();
-
+  const [fullName, setFullName] = useState(() => {
+    const firstName = localStorage.getItem("firstName") ?? "";
+    const lastName = localStorage.getItem("lastName") ?? "";
+    return `${firstName} ${lastName}`.trim();
+  });
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [profileImage, setProfileImage] = useState<string | null>(null);
   const [imageLoadFailed, setImageLoadFailed] = useState(false);
@@ -51,6 +52,30 @@ function Navbar() {
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
+
+  useEffect(() => {
+    if (!isLoggedIn || !Number.isFinite(userId)) return;
+
+    const loadIdentity = async () => {
+      try {
+        const response = await fetch(`/api/users/${userId}/profile`);
+        if (!response.ok) return;
+        const payload = (await response.json()) as {
+          user: { firstName: string; lastName: string; email: string };
+        };
+        const resolvedName =
+          `${payload.user.firstName} ${payload.user.lastName}`.trim();
+        setFullName(resolvedName);
+        localStorage.setItem("firstName", payload.user.firstName);
+        localStorage.setItem("lastName", payload.user.lastName);
+        localStorage.setItem("loggedInEmail", payload.user.email);
+      } catch {
+        // Keep the localStorage-derived fallback if profile request fails.
+      }
+    };
+
+    loadIdentity();
+  }, [isLoggedIn, userId]);
 
   useEffect(() => {
     const fetchProfileImage = async () => {
@@ -113,11 +138,11 @@ function Navbar() {
       className="w-full border-b border-[#0A4A6B] bg-[#003057] shadow-sm"
       aria-label="Main navigation"
     >
-      <div className="flex h-20 w-full items-stretch gap-4">
+      <div className="flex h-20 w-full items-stretch gap-0 overflow-visible">
         <Link
           to="/"
           className={
-            "uncw-skew-nav-link uncw-skew-nav-link-brand self-center !-ml-6"
+            "uncw-skew-nav-link uncw-skew-nav-link-brand uncw-nav-endcap-left uncw-nav-banner-brand h-full"
           }
           title="Go to HawksRFit home"
         >
@@ -178,14 +203,17 @@ function Navbar() {
 
         {/* Right-side authenticated menu (profile icon + dropdown actions). */}
         {isLoggedIn && (
-          <div className="relative z-40 self-center" ref={menuRef}>
+          <div
+            className="relative z-50 h-full shrink-0 self-stretch"
+            ref={menuRef}
+          >
             <button
               type="button"
               title="Open profile menu"
               aria-label="Open profile menu"
               aria-expanded={isMenuOpen}
               onClick={() => setIsMenuOpen((prev) => !prev)}
-              className={`uncw-skew-nav-link uncw-skew-nav-link-login self-center -mr-4 ${
+              className={`uncw-skew-nav-link uncw-skew-nav-link-login uncw-nav-endcap-right uncw-nav-banner-profile h-full min-h-full ${
                 isOnProfileRoute ? "uncw-skew-nav-link-active" : ""
               }`}
             >
@@ -199,7 +227,7 @@ function Navbar() {
                   />
                 ) : (
                   <div className="flex h-10 w-10 items-center justify-center rounded-full border border-white bg-white/20 text-xs font-bold text-white">
-                    {firstName ? firstName.charAt(0).toUpperCase() : "U"}
+                    {fullName ? fullName.charAt(0).toUpperCase() : "U"}
                   </div>
                 )}
 
@@ -211,33 +239,33 @@ function Navbar() {
 
             {/* Profile dropdown actions for account-related pages. */}
             {isMenuOpen && (
-              <div className="absolute right-0 z-50 mt-2 w-56 rounded-xl border border-[#B9DDE0] bg-white p-2 text-sm shadow-xl">
+              <div className="absolute right-0 z-50 mt-2 w-56 rounded-xl border border-[var(--uncw-card-border)] bg-[var(--uncw-card-bg)] p-2 text-sm shadow-xl backdrop-blur">
                 <Link
-                  to="/profile/info"
+                  to="/profile/settings"
                   onClick={() => setIsMenuOpen(false)}
-                  className="block rounded-lg px-3 py-2 text-slate-700 transition hover:bg-[#F4F9FB] hover:text-[#003057]"
+                  className="block rounded-lg px-3 py-2 text-[var(--uncw-text)] transition hover:bg-[var(--uncw-surface-soft)] hover:text-[var(--uncw-teal)]"
                 >
-                  Edit profile info
+                  Edit profile
                 </Link>
                 <Link
                   to="/profile/friends"
                   onClick={() => setIsMenuOpen(false)}
-                  className="block rounded-lg px-3 py-2 text-slate-700 transition hover:bg-[#F4F9FB] hover:text-[#003057]"
+                  className="block rounded-lg px-3 py-2 text-[var(--uncw-text)] transition hover:bg-[var(--uncw-surface-soft)] hover:text-[var(--uncw-teal)]"
                 >
                   Friends list
                 </Link>
                 <Link
                   to="/profile/pr"
                   onClick={() => setIsMenuOpen(false)}
-                  className="block rounded-lg px-3 py-2 text-slate-700 transition hover:bg-[#F4F9FB] hover:text-[#003057]"
+                  className="block rounded-lg px-3 py-2 text-[var(--uncw-text)] transition hover:bg-[var(--uncw-surface-soft)] hover:text-[var(--uncw-teal)]"
                 >
                   Personal records
                 </Link>
-                <div className="my-2 h-px bg-slate-200" />
+                <div className="my-2 h-px bg-white/15" />
                 <button
                   type="button"
                   onClick={handleLogout}
-                  className="block w-full rounded-lg px-3 py-2 text-left text-red-600 transition hover:bg-red-50"
+                  className="block w-full rounded-lg px-3 py-2 text-left text-red-400 transition hover:bg-red-500/10"
                 >
                   Log out
                 </button>
@@ -250,7 +278,7 @@ function Navbar() {
         {!isLoggedIn && (
           <Link
             to="/login"
-            className={`uncw-skew-nav-link uncw-skew-nav-link-login self-center -mr-4 ${isActive("/login") ? "uncw-skew-nav-link-active" : ""}`}
+            className={`uncw-skew-nav-link uncw-skew-nav-link-login uncw-nav-endcap-right uncw-nav-banner-profile h-full min-h-full ${isActive("/login") ? "uncw-skew-nav-link-active" : ""}`}
             title="Log in to HawksRFit"
           >
             <span className="uncw-skew-nav-link-label">Login</span>

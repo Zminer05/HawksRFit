@@ -9,10 +9,14 @@ import { useNavigate } from "react-router-dom";
  */
 export default function ProfilePage() {
   const navigate = useNavigate();
-  const email = localStorage.getItem("loggedInEmail") ?? "";
-  const firstName = localStorage.getItem("firstName") ?? "";
-  const lastName = localStorage.getItem("lastName") ?? "";
-  const fullName = `${firstName} ${lastName}`.trim();
+  const [email, setEmail] = useState(
+    localStorage.getItem("loggedInEmail") ?? "",
+  );
+  const [fullName, setFullName] = useState(() => {
+    const firstName = localStorage.getItem("firstName") ?? "";
+    const lastName = localStorage.getItem("lastName") ?? "";
+    return `${firstName} ${lastName}`.trim();
+  });
 
   // NEW: profile image state
   const [profileImage, setProfileImage] = useState<string | null>(null);
@@ -25,33 +29,40 @@ export default function ProfilePage() {
       return;
     }
 
-    // NEW: fetch profile image
-    async function loadProfileImage() {
-      const rawUserId = localStorage.getItem("userId");
-      const userId = rawUserId ? Number.parseInt(rawUserId, 10) : Number.NaN;
+    const rawUserId = localStorage.getItem("userId");
+    const userId = rawUserId ? Number.parseInt(rawUserId, 10) : Number.NaN;
+    if (!Number.isFinite(userId)) return;
 
-      if (!Number.isFinite(userId)) return;
-
+    const loadProfileIdentity = async () => {
       try {
-        const response = await fetch(
-          `http://localhost:3000/api/users/${userId}/profile-image`,
-        );
-
+        const response = await fetch(`/api/users/${userId}/profile`);
         if (!response.ok) return;
-
-        const data = await response.json();
-
-        if (data.profileImage) {
-          setProfileImage(`http://localhost:3000${data.profileImage}`);
-        } else {
-          setProfileImage(null);
-        }
+        const payload = (await response.json()) as {
+          user: {
+            firstName: string;
+            lastName: string;
+            email: string;
+            profileImage: string | null;
+          };
+        };
+        const resolvedName =
+          `${payload.user.firstName} ${payload.user.lastName}`.trim();
+        setFullName(resolvedName);
+        setEmail(payload.user.email);
+        setProfileImage(
+          payload.user.profileImage
+            ? `http://localhost:3000${payload.user.profileImage}`
+            : null,
+        );
+        localStorage.setItem("firstName", payload.user.firstName);
+        localStorage.setItem("lastName", payload.user.lastName);
+        localStorage.setItem("loggedInEmail", payload.user.email);
       } catch {
-        setProfileImage(null);
+        // Keep local fallback values if profile fetch fails.
       }
-    }
+    };
 
-    void loadProfileImage();
+    loadProfileIdentity();
   }, [navigate]);
 
   return (
@@ -60,11 +71,9 @@ export default function ProfilePage() {
         {/* Profile landing copy; detailed actions live in navbar dropdown. */}
         <h2 className="app-title">Profile</h2>
         <p className="app-subtitle">
-          Use the profile menu icon in the navbar to edit your information, view
-          friends, and manage personal records.
+          Use profile settings to manage account, privacy, notifications, theme,
+          and workout preferences.
         </p>
-
-        {/* NEW: profile image display */}
         <div className="mt-6 flex items-center gap-4">
           {profileImage ? (
             <img
@@ -79,11 +88,11 @@ export default function ProfilePage() {
           )}
 
           <div>
-            <p className="mt-2 text-sm font-medium text-[#0A4A6B]">
+            <p className="mt-2 text-sm font-medium text-[var(--uncw-text)]">
               {fullName ? `Welcome, ${fullName}.` : "Welcome."}
             </p>
             {email && (
-              <p className="mt-2 text-sm text-slate-600">
+              <p className="mt-2 text-sm text-[var(--uncw-text-muted)]">
                 Signed in as: {email}
               </p>
             )}

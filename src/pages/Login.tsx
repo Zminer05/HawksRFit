@@ -129,7 +129,7 @@ function Login() {
   return (
     <main className="relative overflow-hidden app-shell">
       <div
-        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#E7F6F8] via-white to-white"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[color-mix(in_srgb,var(--uncw-teal)_12%,transparent)] via-transparent to-transparent"
         aria-hidden="true"
       />
 
@@ -138,10 +138,10 @@ function Login() {
           <form onSubmit={handleSubmit} className="uncw-card p-6">
             {/* Login heading and helper copy. */}
             <div className="text-center">
-              <h2 className="text-2xl font-bold tracking-tight text-[#003057]">
+              <h2 className="text-2xl font-bold tracking-tight text-[var(--uncw-text)]">
                 Welcome back
               </h2>
-              <p className="mt-2 text-sm text-slate-700">
+              <p className="mt-2 text-sm text-[var(--uncw-text-muted)]">
                 Sign in with your UNCW email and password.
               </p>
             </div>
@@ -151,7 +151,7 @@ function Login() {
               <div>
                 <label
                   htmlFor="email"
-                  className="block text-sm font-medium text-[#003057]"
+                  className="block text-sm font-medium text-[var(--uncw-text)]"
                 >
                   UNCW email
                 </label>
@@ -171,7 +171,7 @@ function Login() {
               <div>
                 <label
                   htmlFor="password"
-                  className="block text-sm font-medium text-[#003057]"
+                  className="block text-sm font-medium text-[var(--uncw-text)]"
                 >
                   Password
                 </label>
@@ -204,14 +204,14 @@ function Login() {
               Log in
             </button>
 
-            <div className="mt-4 text-center text-sm text-slate-600">
+            <div className="mt-4 text-center text-sm text-[var(--uncw-text-muted)]">
               <span>Don&apos;t have an account yet? </span>
               <Link to="/registration" className="uncw-link">
                 Create one here.
               </Link>
             </div>
 
-            <p className="mt-5 text-center text-xs text-slate-500">
+            <p className="mt-5 text-center text-xs text-[var(--uncw-text-muted)]">
               Password rules: 12+ characters, at least one number, and one
               special character.
             </p>

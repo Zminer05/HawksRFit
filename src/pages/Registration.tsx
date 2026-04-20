@@ -155,7 +155,7 @@ function Registration() {
   return (
     <main className="relative overflow-hidden app-shell">
       <div
-        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#E7F6F8] via-white to-white"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[color-mix(in_srgb,var(--uncw-teal)_12%,transparent)] via-transparent to-transparent"
         aria-hidden="true"
       />
 
@@ -164,10 +164,10 @@ function Registration() {
           <form onSubmit={handleSubmit} className="uncw-card p-6">
             {/* Registration heading and helper copy. */}
             <div className="text-center">
-              <h2 className="text-2xl font-bold tracking-tight text-[#003057]">
+              <h2 className="text-2xl font-bold tracking-tight text-[var(--uncw-text)]">
                 Create your account
               </h2>
-              <p className="mt-2 text-sm text-slate-700">
+              <p className="mt-2 text-sm text-[var(--uncw-text-muted)]">
                 Register with your UNCW email and create a secure password.
               </p>
             </div>
@@ -177,7 +177,7 @@ function Registration() {
               <div>
                 <label
                   htmlFor="firstName"
-                  className="block text-sm font-medium text-[#003057]"
+                  className="block text-sm font-medium text-[var(--uncw-text)]"
                 >
                   First name
                 </label>
@@ -196,7 +196,7 @@ function Registration() {
               <div>
                 <label
                   htmlFor="lastName"
-                  className="block text-sm font-medium text-[#003057]"
+                  className="block text-sm font-medium text-[var(--uncw-text)]"
                 >
                   Last name
                 </label>
@@ -215,7 +215,7 @@ function Registration() {
               <div>
                 <label
                   htmlFor="email"
-                  className="block text-sm font-medium text-[#003057]"
+                  className="block text-sm font-medium text-[var(--uncw-text)]"
                 >
                   UNCW email
                 </label>
@@ -235,7 +235,7 @@ function Registration() {
               <div>
                 <label
                   htmlFor="password"
-                  className="block text-sm font-medium text-[#003057]"
+                  className="block text-sm font-medium text-[var(--uncw-text)]"
                 >
                   Password
                 </label>
@@ -254,7 +254,7 @@ function Registration() {
               <div>
                 <label
                   htmlFor="confirmPassword"
-                  className="block text-sm font-medium text-[#003057]"
+                  className="block text-sm font-medium text-[var(--uncw-text)]"
                 >
                   Confirm password
                 </label>
@@ -287,12 +287,12 @@ function Registration() {
               Create account
             </button>
 
-            <p className="mt-5 rounded-xl border border-[#B9DDE0] bg-[#F4F9FB] px-4 py-3 text-sm text-[#0A4A6B]">
+            <p className="mt-5 rounded-xl border border-[var(--uncw-border)] bg-[var(--uncw-surface-soft)] px-4 py-3 text-sm text-[var(--uncw-text)]">
               Password rules: 12+ characters, at least one number, one special
               character, and both password fields must match.
             </p>
 
-            <div className="mt-4 text-center text-sm text-slate-600">
+            <div className="mt-4 text-center text-sm text-[var(--uncw-text-muted)]">
               <span>Already have an account? </span>
               <Link to="/login" className="uncw-link">
                 Back to login

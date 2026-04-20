@@ -43,16 +43,15 @@ export default function HomeLiveRecPreview({
     <section className="uncw-card p-6">
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-2xl font-bold text-[#003057]">Live Rec Data</h2>
-          <p className="mt-1 text-sm text-slate-600">
+          <h2 className="text-2xl font-bold text-[var(--uncw-text)]">
+            Live Rec Data
+          </h2>
+          <p className="mt-1 text-sm text-[var(--uncw-text-muted)]">
             A quick look at current facility busyness.
           </p>
         </div>
 
-        <Link
-          to="/live-rec-data"
-          className="rounded-xl bg-[#003057] px-4 py-2 text-sm font-semibold text-white hover:bg-[#0A4A6B] hover:scale-105 hover:shadow-xl"
-        >
+        <Link to="/live-rec-data" className="uncw-btn-primary">
           View More
         </Link>
       </div>
@@ -124,7 +123,7 @@ function FacilityCircle({ facility }: { facility: Facility }) {
   if (percent > 90) ringColor = "#ef4444";
 
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-4 text-center shadow-sm">
+    <div className="rounded-2xl border border-[var(--uncw-border)] bg-[var(--uncw-surface-soft)] p-4 text-center shadow-sm">
       <div className="mx-auto flex w-fit items-center justify-center">
         <svg width="82" height="82" viewBox="0 0 82 82">
           <circle
@@ -152,17 +151,17 @@ function FacilityCircle({ facility }: { facility: Facility }) {
             y="50%"
             textAnchor="middle"
             dominantBaseline="middle"
-            className="fill-slate-900 text-[12px] font-bold"
+            className="fill-[var(--uncw-text)] text-[12px] font-bold"
           >
             {percent}%
           </text>
         </svg>
       </div>
 
-      <h3 className="mt-3 text-xs font-bold text-[#003057]">
+      <h3 className="mt-3 text-xs font-bold text-[var(--uncw-text)]">
         {facility.LocationName}
       </h3>
-      <p className="mt-1 text-[11px] text-slate-500">
+      <p className="mt-1 text-[11px] text-[var(--uncw-text-muted)]">
         {facility.LastCount} / {facility.TotalCapacity}
       </p>
     </div>

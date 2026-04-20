@@ -3,24 +3,61 @@
 @tailwind utilities;
 
 /* UNCW-themed design tokens and reusable layout/classes (see Navbar + page components). */
-:root {
+:root,
+:root[data-theme="dark"] {
+  --uncw-navy: #003057;
+  --uncw-teal: #00a7b7;
+  --uncw-yellow: #ffd166;
+  --uncw-navy-ink: #d7e6f6;
+  --uncw-page-bg: #08111c;
+  --uncw-surface: #0f1b2a;
+  --uncw-surface-soft: #162537;
+  --uncw-text: #f3f8ff;
+  --uncw-text-muted: #cdd9e8;
+  --uncw-border: color-mix(in srgb, var(--uncw-teal) 32%, #223348);
+  --uncw-card-bg: color-mix(in srgb, #0e1a29 84%, transparent);
+  --uncw-card-border: color-mix(in srgb, var(--uncw-teal) 30%, #2b3f56);
+  --uncw-input-bg: color-mix(in srgb, #15263a 88%, black);
+  --uncw-input-text: #eaf3ff;
+}
+
+:root[data-theme="light"] {
   --uncw-navy: #003057;
   --uncw-teal: #008f9c;
   --uncw-yellow: #ffd166;
   --uncw-navy-ink: #0d2238;
   --uncw-page-bg: #f4f9fb;
+  --uncw-surface: #ffffff;
+  --uncw-surface-soft: #eef5fa;
+  --uncw-text: #0f1f33;
+  --uncw-text-muted: #4f6277;
+  --uncw-border: color-mix(in srgb, var(--uncw-teal) 28%, white);
+  --uncw-card-bg: rgb(255 255 255 / 0.92);
+  --uncw-card-border: color-mix(in srgb, var(--uncw-teal) 28%, white);
+  --uncw-input-bg: #ffffff;
+  --uncw-input-text: #0f1f33;
 }
 
 @layer base {
   body {
-    @apply text-slate-900;
-    /* Soft teal wash at the top; pairs with navy navbar (003057) used in React. */
-    background: linear-gradient(
-      180deg,
-      color-mix(in srgb, var(--uncw-teal) 14%, white) 0%,
-      var(--uncw-page-bg) 32%,
-      #ffffff 100%
-    );
+    color: var(--uncw-text);
+    /* Global gradient backdrop (no photo image) for readability. */
+    background:
+      linear-gradient(
+        180deg,
+        color-mix(in srgb, var(--uncw-navy) 52%, transparent) 0%,
+        color-mix(in srgb, var(--uncw-page-bg) 72%, transparent) 34%,
+        color-mix(in srgb, var(--uncw-page-bg) 90%, white) 100%
+      ),
+      linear-gradient(
+        120deg,
+        color-mix(in srgb, var(--uncw-teal) 18%, transparent) 0%,
+        transparent 48%
+      );
+    background-color: var(--uncw-page-bg);
+    background-size: auto;
+    background-position: center top;
+    background-attachment: scroll;
   }
 }
 
@@ -36,22 +73,25 @@
 
   .app-title {
     @apply text-3xl font-bold tracking-tight;
-    color: var(--uncw-navy);
+    color: var(--uncw-text);
   }
 
   .app-subtitle {
     @apply mt-2 text-sm;
-    color: var(--uncw-navy-ink);
+    color: var(--uncw-text-muted);
   }
 
   .uncw-card {
-    @apply rounded-2xl border bg-white/90 shadow-sm backdrop-blur;
-    border-color: color-mix(in srgb, var(--uncw-teal) 28%, white);
+    @apply rounded-2xl border shadow-sm backdrop-blur;
+    background: var(--uncw-card-bg);
+    border-color: var(--uncw-card-border);
   }
 
   .uncw-input {
-    @apply mt-1 w-full rounded-xl border bg-white px-3 py-2 text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 focus:ring-4;
-    border-color: color-mix(in srgb, var(--uncw-teal) 32%, white);
+    @apply mt-1 w-full rounded-xl border px-3 py-2 shadow-sm outline-none transition placeholder:text-slate-400 focus:ring-4;
+    border-color: var(--uncw-border);
+    background: var(--uncw-input-bg);
+    color: var(--uncw-input-text);
   }
 
   .uncw-input:focus {
@@ -101,21 +141,47 @@
 
   .uncw-footer {
     @apply border-t px-4 py-6;
-    border-color: color-mix(in srgb, var(--uncw-teal) 28%, white);
+    border-color: var(--uncw-border);
     background: linear-gradient(
       180deg,
-      color-mix(in srgb, var(--uncw-navy) 92%, white) 0%,
-      color-mix(in srgb, var(--uncw-navy) 84%, black) 100%
+      color-mix(in srgb, var(--uncw-navy) 80%, black) 0%,
+      color-mix(in srgb, var(--uncw-navy) 88%, black) 100%
     );
   }
 
   .uncw-footer-inner {
-    @apply flex flex-col gap-4 md:flex-row md:items-center;
+    @apply grid gap-6 md:grid-cols-2 xl:grid-cols-4;
+  }
+
+  .uncw-footer-column {
+    @apply min-w-0;
   }
 
   /* Footer text stays grouped while the GitHub link is pushed to the outer edge. */
   .uncw-footer-copy-block {
     @apply flex flex-col gap-1;
+  }
+
+  .uncw-footer-contact {
+    @apply flex flex-1 min-w-[260px] flex-col gap-1;
+  }
+
+  .uncw-footer-contact-title {
+    @apply text-sm font-semibold uppercase tracking-wide;
+    color: var(--uncw-yellow);
+  }
+
+  .uncw-footer-contact-line {
+    @apply text-sm;
+    color: rgb(226 232 240 / 0.9);
+  }
+
+  .uncw-footer-contact-line a {
+    color: var(--uncw-yellow);
+  }
+
+  .uncw-footer-actions {
+    @apply flex flex-col gap-3;
   }
 
   .uncw-footer-brand {
@@ -130,7 +196,7 @@
   }
 
   .uncw-footer-icon-link {
-    @apply inline-flex h-11 w-11 items-center justify-center rounded-full border transition md:ml-auto;
+    @apply inline-flex h-11 w-11 items-center justify-center rounded-full border transition;
     color: rgb(226 232 240 / 0.92);
     border-color: color-mix(in srgb, var(--uncw-teal) 32%, white);
     background-color: color-mix(in srgb, var(--uncw-navy) 68%, white);
@@ -143,9 +209,9 @@
   }
 
   .uncw-skew-nav-link {
-    @apply relative inline-flex h-full min-h-full min-w-[9.5rem] items-center justify-center overflow-hidden px-6 py-3 text-sm font-semibold transition-all duration-200 ease-out;
+    @apply relative inline-flex h-full min-h-full min-w-[8.25rem] items-center justify-center overflow-hidden px-[1.125rem] py-3 text-sm font-semibold transition-all duration-200 ease-out;
     margin-left: -0.7rem;
-    color: color-mix(in srgb, white 90%, var(--uncw-navy));
+    color: color-mix(in srgb, white 86%, var(--uncw-navy));
     background: linear-gradient(
       135deg,
       color-mix(in srgb, var(--uncw-teal) 88%, white) 0%,
@@ -161,9 +227,9 @@
   }
 
   .uncw-skew-nav-link-brand {
-    min-width: 12rem;
+    min-width: 10.5rem;
     color: var(--uncw-yellow);
-    margin-left: -1.5rem;
+    margin-left: 0;
   }
 
   .uncw-skew-nav-link-home {
@@ -171,26 +237,26 @@
   }
 
   .uncw-skew-nav-link-login {
-    min-width: 8rem;
+    min-width: 7rem;
     color: color-mix(in srgb, white 92%, var(--uncw-navy));
   }
 
   .uncw-nav-endcap-left {
     margin-left: 0;
     transform: skewX(-24deg);
-    clip-path: none;
+    clip-path: polygon(0 0, 100% 0, calc(100% - 1.1rem) 100%, 0 100%);
   }
 
   .uncw-nav-endcap-right {
     margin-right: 0;
     transform: skewX(-24deg);
-    clip-path: none;
+    clip-path: polygon(1.1rem 0, 100% 0, 100% 100%, 0 100%);
   }
 
   .uncw-nav-endcap-left:hover,
   .uncw-nav-endcap-right:hover {
     z-index: 2;
-    transform: none;
+    transform: skewX(-24deg);
 
     color: var(--uncw-navy);
     background: linear-gradient(
@@ -206,6 +272,17 @@
   .uncw-nav-endcap-label {
     display: inline-block;
     transform: none;
+  }
+
+  .uncw-nav-banner-brand {
+    min-width: 12rem;
+    padding-right: 1.6rem;
+  }
+
+  .uncw-nav-banner-profile {
+    min-width: 10.75rem;
+    padding-left: 1.6rem;
+    padding-right: 1.05rem;
   }
 
   .uncw-skew-nav-link:not(.uncw-nav-endcap-left):not(
@@ -237,5 +314,132 @@
   .uncw-skew-nav-link-label {
     display: inline-block;
     transform: skewX(24deg);
+  }
+
+  @media (max-width: 1280px) {
+    .uncw-skew-nav-link {
+      min-width: 7.25rem;
+      padding-left: 0.85rem;
+      padding-right: 0.85rem;
+      font-size: 0.8rem;
+    }
+
+    .uncw-skew-nav-link-brand {
+      min-width: 9.5rem;
+      margin-left: 0;
+    }
+
+    .uncw-skew-nav-link-login {
+      min-width: 6.5rem;
+    }
+
+    .uncw-nav-banner-brand {
+      min-width: 10.5rem;
+      padding-right: 1.25rem;
+    }
+
+    .uncw-nav-banner-profile {
+      min-width: 9.5rem;
+      padding-left: 1.25rem;
+    }
+  }
+
+  .theme-switch {
+    @apply inline-flex items-center gap-2 rounded-full border px-2 py-1 text-xs font-semibold transition;
+    border-color: rgb(255 255 255 / 0.28);
+    color: rgb(241 245 249 / 0.95);
+    background-color: rgb(255 255 255 / 0.08);
+  }
+
+  .theme-switch:hover {
+    background-color: rgb(255 255 255 / 0.16);
+  }
+
+  .theme-switch-track {
+    @apply relative inline-flex h-5 w-9 items-center rounded-full;
+    background-color: rgb(148 163 184 / 0.55);
+  }
+
+  .theme-switch-thumb {
+    @apply absolute left-[2px] h-4 w-4 rounded-full bg-white shadow-sm transition;
+  }
+
+  .theme-switch-on .theme-switch-track {
+    background-color: color-mix(in srgb, var(--uncw-teal) 70%, #dbeafe);
+  }
+
+  .theme-switch-on .theme-switch-thumb {
+    transform: translateX(1rem);
+  }
+
+  .theme-switch-label {
+    @apply min-w-8 text-center;
+  }
+
+  :root[data-theme="dark"] .uncw-footer-copy,
+  :root[data-theme="dark"] .uncw-footer-meta,
+  :root[data-theme="dark"] .uncw-footer-contact-line {
+    color: rgb(226 232 240 / 0.88);
+  }
+
+  :root[data-theme="dark"] .uncw-skew-nav-link {
+    background: linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--uncw-teal) 74%, var(--uncw-surface-soft)) 0%,
+      color-mix(in srgb, var(--uncw-navy) 72%, black) 100%
+    );
+    box-shadow:
+      inset 0 0 0 1px color-mix(in srgb, var(--uncw-teal) 30%, #2f455e),
+      0 14px 24px -20px color-mix(in srgb, black 70%, var(--uncw-navy));
+  }
+
+  :root[data-theme="dark"] .uncw-skew-nav-link:hover {
+    color: var(--uncw-navy);
+    background: linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--uncw-yellow) 95%, white) 0%,
+      color-mix(in srgb, var(--uncw-yellow) 82%, var(--uncw-teal)) 100%
+    );
+  }
+
+  :root[data-theme="dark"] .uncw-skew-nav-link-active {
+    color: color-mix(in srgb, var(--uncw-yellow) 95%, white);
+  }
+
+  :root[data-theme="dark"]
+    .uncw-skew-nav-link-login:not(.uncw-skew-nav-link-active),
+  :root[data-theme="dark"]
+    .uncw-skew-nav-link-home:not(.uncw-skew-nav-link-active) {
+    color: color-mix(in srgb, white 92%, var(--uncw-navy));
+  }
+
+  :root[data-theme="dark"] .uncw-card {
+    box-shadow:
+      0 16px 34px -30px rgb(0 0 0 / 0.9),
+      0 0 0 1px rgb(18 33 49 / 0.55);
+  }
+
+  :root[data-theme="dark"] .text-gray-500,
+  :root[data-theme="dark"] .text-gray-600,
+  :root[data-theme="dark"] .text-slate-500,
+  :root[data-theme="dark"] .text-slate-600,
+  :root[data-theme="dark"] .text-slate-700 {
+    color: var(--uncw-text-muted);
+  }
+
+  :root[data-theme="dark"] .text-gray-800,
+  :root[data-theme="dark"] .text-slate-800,
+  :root[data-theme="dark"] .text-slate-900 {
+    color: var(--uncw-text);
+  }
+
+  :root[data-theme="light"] body {
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--uncw-teal) 14%, white) 0%,
+      var(--uncw-page-bg) 32%,
+      #ffffff 100%
+    );
+    background-attachment: scroll;
   }
 }

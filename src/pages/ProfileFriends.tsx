@@ -179,28 +179,32 @@ export default function ProfileFriendsPage() {
           <button
             type="button"
             onClick={handleRefreshFriends}
-            className="rounded-md border border-[#003057] px-4 py-2 text-sm font-semibold text-[#003057]"
+            className="rounded-md border border-[var(--uncw-border)] bg-[var(--uncw-surface-soft)] px-4 py-2 text-sm font-semibold text-[var(--uncw-text)]"
           >
             Refresh list
           </button>
         </div>
 
-        {/* Message display */}
-        {message && <p className="mt-3 text-sm text-[#0A4A6B]">{message}</p>}
+        {message && (
+          <p className="mt-3 text-sm text-[var(--uncw-text-muted)]">
+            {message}
+          </p>
+        )}
 
         {/* Friends list */}
         <div className="mt-6 space-y-3">
           {friends.length === 0 && (
-            <p className="text-sm text-slate-600">No friends added yet.</p>
+            <p className="text-sm text-[var(--uncw-text-muted)]">
+              No friends added yet.
+            </p>
           )}
-
           {friends.map((friend) => {
             const friendImage = buildProfileImageUrl(friend.profileImage);
 
             return (
               <div
                 key={friend.id}
-                className="rounded-xl border border-[#B9DDE0] bg-white px-4 py-3"
+                className="rounded-xl border border-[var(--uncw-card-border)] bg-[var(--uncw-card-bg)] px-4 py-3"
               >
                 <div className="flex items-center gap-4">
                   {/* Profile image */}
@@ -214,17 +218,19 @@ export default function ProfileFriendsPage() {
                       }}
                     />
                   ) : (
-                    <div className="flex h-14 w-14 items-center justify-center rounded-full bg-gray-300 text-xs text-gray-600">
+                    <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[var(--uncw-surface-soft)] text-xs text-[var(--uncw-text-muted)]">
                       No Photo
                     </div>
                   )}
 
                   {/* Friend info */}
                   <div>
-                    <p className="font-medium text-[#003057]">
+                    <p className="font-medium text-[var(--uncw-text)]">
                       {friend.firstName} {friend.lastName}
                     </p>
-                    <p className="text-sm text-slate-600">{friend.email}</p>
+                    <p className="text-sm text-[var(--uncw-text-muted)]">
+                      {friend.email}
+                    </p>
                   </div>
                 </div>
               </div>

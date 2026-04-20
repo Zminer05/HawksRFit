@@ -94,12 +94,18 @@ function Workouts() {
         <h2 className="app-title">Workouts</h2>
         <p className="app-subtitle">View all saved workouts.</p>
 
-        {loading && <p className="mt-6 text-gray-600">Loading workouts...</p>}
+        {loading && (
+          <p className="mt-6 text-[var(--uncw-text-muted)]">
+            Loading workouts...
+          </p>
+        )}
 
         {!loading && error && <p className="mt-6 text-red-600">{error}</p>}
 
         {!loading && !error && workouts.length === 0 && (
-          <p className="mt-6 text-gray-600">No workouts saved yet.</p>
+          <p className="mt-6 text-[var(--uncw-text-muted)]">
+            No workouts saved yet.
+          </p>
         )}
 
         {!loading && !error && workouts.length > 0 && (
@@ -107,13 +113,13 @@ function Workouts() {
             {workouts.map((workout) => (
               <div
                 key={workout.id}
-                className="rounded-xl border border-gray-300 bg-white p-6 shadow"
+                className="rounded-xl border border-[var(--uncw-card-border)] bg-[var(--uncw-card-bg)] p-6 shadow"
               >
                 <h3 className="text-2xl font-bold text-[var(--uncw-teal)]">
                   {workout.name}
                 </h3>
 
-                <p className="mb-4 text-sm text-gray-500">
+                <p className="mb-4 text-sm text-[var(--uncw-text-muted)]">
                   Created: {new Date(workout.createdAt).toLocaleString()}
                 </p>
 
@@ -121,18 +127,18 @@ function Workouts() {
                   {workout.exercises.map((exercise) => (
                     <div
                       key={exercise.id}
-                      className="rounded-lg border border-gray-200 bg-gray-50 p-4"
+                      className="rounded-lg border border-[var(--uncw-border)] bg-[var(--uncw-surface-soft)] p-4"
                     >
-                      <p className="font-semibold text-[#003057]">
+                      <p className="font-semibold text-[var(--uncw-text)]">
                         {exercise.exerciseName}
                       </p>
-                      <p className="text-sm text-gray-600">
+                      <p className="text-sm text-[var(--uncw-text-muted)]">
                         Muscle Group: {exercise.muscleGroup}
                       </p>
-                      <p className="text-sm text-gray-600">
+                      <p className="text-sm text-[var(--uncw-text-muted)]">
                         Equipment: {exercise.equipment}
                       </p>
-                      <p className="text-sm text-gray-700">
+                      <p className="text-sm text-[var(--uncw-text)]">
                         {exercise.sets} sets x {exercise.reps} reps
                       </p>
                     </div>

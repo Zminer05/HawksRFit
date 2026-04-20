@@ -14,9 +14,9 @@ import RecUpdates from "./pages/RecUpdates";
 import WorkoutSplit from "./pages/WorkoutSplit";
 import Home from "./pages/Home";
 import ProfilePage from "./pages/Profile";
-import ProfileInfoPage from "./pages/ProfileInfo";
 import ProfileFriendsPage from "./pages/ProfileFriends";
 import ProfilePRPage from "./pages/ProfilePR";
+import ProfileSettingsPage from "./pages/ProfileSettings";
 import ReportMachine from "./pages/ReportMachine";
 import Registration from "./pages/Registration";
 
@@ -54,7 +54,8 @@ function App() {
             <Route path="/rec-updates" element={<RecUpdates />} />
             <Route path="/workout-split" element={<WorkoutSplit />} />
             <Route path="/profile" element={<ProfilePage />} />
-            <Route path="/profile/info" element={<ProfileInfoPage />} />
+            <Route path="/profile/settings" element={<ProfileSettingsPage />} />
+            <Route path="/profile/info" element={<ProfileSettingsPage />} />
             <Route path="/profile/friends" element={<ProfileFriendsPage />} />
             <Route path="/profile/pr" element={<ProfilePRPage />} />
             <Route path="/report-machine" element={<ReportMachine />} />
