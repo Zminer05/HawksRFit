@@ -56,13 +56,12 @@ type FilenameCallback = (error: Error | null, filename: string) => void;
 /**
  * Middleware
  */
-app.use(cors({
-  origin: [
-    "http://localhost:5173",
-    "http://67.202.12.100:5173",
-  ],
-  credentials: true,
-}));
+app.use(
+  cors({
+    origin: ["http://localhost:5173", "http://67.202.12.100:5173"],
+    credentials: true,
+  }),
+);
 app.use(express.json());
 
 const SALT_ROUNDS = 12;
