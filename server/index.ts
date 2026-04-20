@@ -197,7 +197,7 @@ const REC_EVENTS_HEADERS = {
   "Sec-Fetch-Site": "cross-site",
 };
 
-let recEventsCache = new Map<
+const recEventsCache = new Map<
   number,
   {
     fetchedAtMs: number;
@@ -1612,7 +1612,7 @@ app.post("/api/workouts", async (req, res) => {
     }
 
     const workout = await prisma.workout.create({
-      data: {
+    data: {
         name,
         muscleGroup: "Mixed",
         userId: normalizedUserId,
@@ -1635,8 +1635,8 @@ app.post("/api/workouts", async (req, res) => {
       },
       include: {
         exercises: true,
-      },
-    });
+    },
+  });
 
     res.status(201).json(workout);
   } catch (error) {
