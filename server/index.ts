@@ -205,13 +205,11 @@ const recEventsCache = new Map<
   }
 >();
 
-let recEventsSourceConfigCache:
-  | {
-      fetchedAtMs: number;
-      customBrowseData: Record<string, unknown>;
-      refererUrl: string;
-    }
-  | null = null;
+let recEventsSourceConfigCache: {
+  fetchedAtMs: number;
+  customBrowseData: Record<string, unknown>;
+  refererUrl: string;
+} | null = null;
 
 const getWeekBounds = (weekOffset: number) => {
   const start = new Date();
@@ -318,7 +316,9 @@ const fetchRecEventsFromSource = async (weekOffset: number) => {
 
   const outer = (await response.json()) as { d?: string };
   if (!outer.d) {
-    throw new Error("Events API response did not include expected data payload.");
+    throw new Error(
+      "Events API response did not include expected data payload.",
+    );
   }
 
   const inner = JSON.parse(outer.d) as {
@@ -330,7 +330,8 @@ const fetchRecEventsFromSource = async (weekOffset: number) => {
       const startDate =
         parseEmsDate(booking.EventStart) ?? parseEmsDate(booking.GmtStart);
       if (!startDate) return null;
-      const endDate = parseEmsDate(booking.EventEnd) ?? parseEmsDate(booking.GmtEnd);
+      const endDate =
+        parseEmsDate(booking.EventEnd) ?? parseEmsDate(booking.GmtEnd);
 
       return {
         id: `${String(booking.Id ?? booking.InternalId ?? booking.EventName ?? "event")}-${startDate.toISOString()}`,
@@ -1612,7 +1613,7 @@ app.post("/api/workouts", async (req, res) => {
     }
 
     const workout = await prisma.workout.create({
-    data: {
+      data: {
         name,
         muscleGroup: "Mixed",
         userId: normalizedUserId,
@@ -1635,8 +1636,8 @@ app.post("/api/workouts", async (req, res) => {
       },
       include: {
         exercises: true,
-    },
-  });
+      },
+    });
 
     res.status(201).json(workout);
   } catch (error) {

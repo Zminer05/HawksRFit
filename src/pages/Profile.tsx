@@ -9,7 +9,9 @@ import { useNavigate } from "react-router-dom";
  */
 export default function ProfilePage() {
   const navigate = useNavigate();
-  const [email, setEmail] = useState(localStorage.getItem("loggedInEmail") ?? "");
+  const [email, setEmail] = useState(
+    localStorage.getItem("loggedInEmail") ?? "",
+  );
   const [fullName, setFullName] = useState(() => {
     const firstName = localStorage.getItem("firstName") ?? "";
     const lastName = localStorage.getItem("lastName") ?? "";
