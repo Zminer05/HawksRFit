@@ -4,57 +4,84 @@ Created by the HawksRFit Development Team at the University of North Carolina Wi
 
 - **Lead Developer:** Patrick Hachicho
 
-## Project Setup
+## Tech Stack
 
-**- Install frontend dependencies:**
+- **Frontend:** React 19, Vite, TypeScript, Tailwind CSS
+- **Backend:** Express.js, TypeScript, Prisma ORM
+- **Database:** PostgreSQL (RDS on AWS in production)
+- **Deployment:** AWS EC2 + RDS, GitHub Actions CI/CD
+- **Container:** Docker, Docker Compose
 
-  npm install
+## Local Development
 
-**- Install backend dependencies in `/server`:**
+### Prerequisites
+- Node.js 22+
+- Docker Desktop
 
-  npm install
+### Setup
 
-**- Create `.env` in `/server` and paste this:**
-
-  FACILITY_API_KEY=the api key
-  PORT=3000
-  DATABASE_URL="file:./dev.db"
-
-**- Start the backend server in `/server`:**
-
-  npx tsx index.ts  
-
-**- Confirm the backend prints:**
-
-  Server running on http://localhost:3000
-
-**- Open a second terminal in the project root and run the frontend:**
-
-  npm run dev
-
-## Docker Setup
-
-From the project root, start both services with:
-
+**1. Install dependencies:**
 ```bash
-docker compose up --build
+npm install
+cd server && npm install
 ```
 
-To stop the containers:
-
-```bash
-docker compose down
+**2. Create `server/.env`:**
+```
+FACILITY_API_KEY=your_api_key_here
+PORT=3000
+DATABASE_URL="postgresql://hawksrfit:hawksrfit@localhost:5433/hawksrfit"
 ```
 
-If Docker keeps using stale dependencies or old container state, fully recreate volumes:
-
+**3. Start the app with Docker (recommended):**
 ```bash
-docker compose down -v
-docker compose up --build
+docker compose -f docker-compose.dev.yml up --build
 ```
+
+The app will be available at `http://localhost:5173`.
+
+### Without Docker
+
+**Start the backend:**
+```bash
+cd server
+npx prisma migrate dev
+npx tsx index.ts
+```
+
+**Start the frontend (in a separate terminal):**
+```bash
+npm run dev
+```
+
+## Deployment
+
+The app is deployed on AWS:
+- **Frontend + Backend:** EC2 instance (`http://67.202.12.100:5173`)
+- **Database:** RDS PostgreSQL
+
+Deployments are automatic — every merge to `main` triggers a GitHub Actions workflow that SSHes into EC2, pulls the latest code, and rebuilds the Docker containers.
+
+### Manual redeploy (if needed)
+```bash
+ssh -i ~/hawksrfit-key-new.pem ec2-user@67.202.12.100
+cd ~/hawksrfit
+sudo /usr/local/bin/docker-compose down
+sudo docker system prune -f
+sudo /usr/local/bin/docker-compose up -d --build
+```
+
+## Environment Variables
+
+| Variable | Description |
+|---|---|
+| `FACILITY_API_KEY` | API key for UNCW rec center occupancy data |
+| `PORT` | Backend server port (default: 3000) |
+| `DATABASE_URL` | PostgreSQL connection string |
 
 ## Notes
 
-- The backend Docker container now generates Prisma client code, applies migrations, builds the TypeScript server, and then runs the compiled server from `dist`.
-- PR requests in the frontend use `VITE_API_BASE_URL` when it is set, and fall back to same-origin `/api` routes otherwise.
-- Live facility count data loads when the home page opens and then refreshes every 5 minutes to avoid excessive API calls.
+- Only `@uncw.edu` email addresses are allowed to register
+- The backend runs Prisma migrations automatically on startup
+- Live facility count data refreshes every 5 minutes on the home page
+- Footer displays the current build version (auto-increments on each deploy)

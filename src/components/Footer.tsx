@@ -11,6 +11,9 @@ function Footer() {
             Fitness planning and rec center tools for UNCW students.
           </p>
           <p className="uncw-footer-meta">UNCW Recreation Center</p>
+          <p className="uncw-footer-meta">
+            v{import.meta.env.VITE_APP_VERSION ?? "dev"}
+          </p>
         </div>
 
         <div className="uncw-footer-column uncw-footer-contact">
