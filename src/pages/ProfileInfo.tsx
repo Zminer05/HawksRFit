@@ -60,13 +60,10 @@ export default function ProfileInfoPage() {
       const formData = new FormData();
       formData.append("profileImage", selectedImage);
 
-      const response = await fetch(
-        `http://localhost:3000/api/users/${userId}/profile-image`,
-        {
-          method: "POST",
-          body: formData,
-        },
-      );
+      const response = await fetch(`/api/users/${userId}/profile-image`, {
+        method: "POST",
+        body: formData,
+      });
 
       if (!response.ok) {
         setUploadMessage("Failed to upload image.");
