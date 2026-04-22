@@ -22,14 +22,12 @@ import cors from "cors";
 import "dotenv/config";
 import bcrypt from "bcrypt";
 import multer from "multer";
+import multerS3 from "multer-s3";
+import { S3Client } from "@aws-sdk/client-s3";
 import path from "path";
-import fs from "fs";
 import { fileURLToPath } from "url";
 import { PrismaClient } from "@prisma/client";
 
-/**
- * Fix for __dirname in ES modules
- */
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
@@ -48,10 +46,6 @@ const port = Number(process.env.PORT ?? 3000);
 type RequestWithFile = Request & {
   file?: Express.Multer.File;
 };
-
-// These aliases make Multer's callback signatures explicit so strict TS does not infer `any`.
-type DestinationCallback = (error: Error | null, destination: string) => void;
-type FilenameCallback = (error: Error | null, filename: string) => void;
 
 /**
  * Middleware
@@ -543,42 +537,32 @@ app.post("/api/auth/login", async (req, res) => {
   });
 });
 /**
- * Serve uploaded images publicly
+ * S3 client for profile image uploads
+ * - Region and bucket configured via environment variables
  */
-app.use("/uploads", express.static(path.join(__dirname, "uploads")));
+const s3 = new S3Client({ region: process.env.AWS_REGION ?? "us-east-1" });
 
 /**
- * Ensure uploads folder exists
+ * Multer storage configuration using S3
+ * - Uploads files directly to S3 bucket
+ * - Stores under profile-images/ prefix with timestamp to avoid conflicts
+ * - Content type detected automatically
  */
-const uploadDir = path.join(__dirname, "uploads");
-if (!fs.existsSync(uploadDir)) {
-  fs.mkdirSync(uploadDir, { recursive: true });
-}
-
-/**
- * Multer storage configuration
- * - Saves files in uploads folder
- * - Renames files to avoid conflicts
- */
-const storage = multer.diskStorage({
-  destination: (
-    _req: Request,
-    _file: Express.Multer.File,
-    cb: DestinationCallback,
-  ) => {
-    cb(null, uploadDir);
-  },
-  filename: (
-    _req: Request,
-    file: Express.Multer.File,
-    cb: FilenameCallback,
-  ) => {
-    const uniqueName = `${Date.now()}-${file.originalname.replace(/\s+/g, "-")}`;
-    cb(null, uniqueName);
-  },
+const upload = multer({
+  storage: multerS3({
+    s3,
+    bucket: process.env.S3_BUCKET ?? "hawksrfit-uploads",
+    contentType: multerS3.AUTO_CONTENT_TYPE,
+    key: (
+      _req: Express.Request,
+      file: Express.Multer.File,
+      cb: (error: Error | null, key: string) => void,
+    ) => {
+      const uniqueName = `${Date.now()}-${file.originalname.replace(/\s+/g, "-")}`;
+      cb(null, `profile-images/${uniqueName}`);
+    },
+  }),
 });
-
-const upload = multer({ storage });
 
 /**
  * Request logger (for debugging)
@@ -659,7 +643,10 @@ app.post(
     }
 
     try {
-      const imagePath = `/uploads/${requestWithFile.file.filename}`;
+      // S3 returns the full URL in file.location (multer-s3 extends the file object)
+      const imagePath = (
+        requestWithFile.file as Express.Multer.File & { location: string }
+      ).location;
 
       const updatedUser = await prisma.user.update({
         where: { id: userId },
