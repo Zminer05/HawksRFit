@@ -17,7 +17,6 @@ export default function ProfileInfoPage() {
   const [lastName, setLastName] = useState(
     localStorage.getItem("lastName") ?? "",
   );
-  const [message, setMessage] = useState("");
   const [selectedImage, setSelectedImage] = useState<File | null>(null);
   const [uploadMessage, setUploadMessage] = useState("");
 
@@ -39,7 +38,7 @@ export default function ProfileInfoPage() {
     // Persist profile edits locally until backend profile API is wired.
     localStorage.setItem("firstName", firstName.trim());
     localStorage.setItem("lastName", lastName.trim());
-    setMessage("Profile info updated.");
+    navigate("/profile/settings");
   };
 
   const handleProfileImageUpload = async () => {
@@ -70,7 +69,8 @@ export default function ProfileInfoPage() {
         return;
       }
 
-      setUploadMessage("Profile image updated.");
+      // Navigate back to settings on success; errors stay on page via uploadMessage.
+      navigate("/profile/settings");
     } catch {
       setUploadMessage("Failed to upload image.");
     }
@@ -171,12 +171,6 @@ export default function ProfileInfoPage() {
               Upload image
             </button>
           </div>
-
-          {message && (
-            <p className="rounded-lg border border-[var(--uncw-border)] bg-[var(--uncw-surface-soft)] px-3 py-2 text-sm text-[var(--uncw-text)]">
-              {message}
-            </p>
-          )}
 
           {uploadMessage && (
             <p className="rounded-lg border border-[#B9DDE0] bg-[#F4F9FB] px-3 py-2 text-sm text-[#0A4A6B]">
