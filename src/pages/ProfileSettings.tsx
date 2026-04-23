@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useTheme } from "../context/useTheme";
 import type {
   FriendUser,
@@ -490,6 +490,12 @@ export default function ProfileSettingsPage() {
                 }
               />
             </label>
+          </div>
+          {/* Link to the dedicated profile image upload page */}
+          <div className="mt-4">
+            <Link to="/profile/info" className="uncw-btn-primary">
+              Change profile picture
+            </Link>
           </div>
           {statusBySection.account && (
             <p
