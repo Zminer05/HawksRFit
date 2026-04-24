@@ -120,6 +120,11 @@ export default function ProfileInfoPage() {
         return;
       }
 
+      const data = await response.json();
+      if (data.profileImage) {
+        localStorage.setItem("profileImage", data.profileImage);
+      }
+
       navigate("/profile/settings");
     } catch {
       setUploadMessage("Failed to upload image.");
