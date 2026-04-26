@@ -19,7 +19,9 @@ export default function ProfilePage() {
   });
 
   // NEW: profile image state
-  const [profileImage, setProfileImage] = useState<string | null>(null);
+  const [profileImage, setProfileImage] = useState<string | null>(
+    localStorage.getItem("profileImage"),
+  );
 
   useEffect(() => {
     // Guard this page for logged-in users only.
