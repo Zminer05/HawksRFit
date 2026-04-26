@@ -87,7 +87,7 @@ function Navbar() {
 
       try {
         const response = await fetch(
-          `http://localhost:3000/api/users/${userId}/profile-image`,
+          `/api/users/${userId}/profile-image`,
         );
 
         if (!response.ok) {
