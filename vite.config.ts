@@ -13,6 +13,7 @@ export default defineConfig({
     },
   },
   preview: {
+    host: "0.0.0.0",
     proxy: {
       "/api": {
         target: process.env.VITE_PROXY_TARGET ?? "http://localhost:3000",
