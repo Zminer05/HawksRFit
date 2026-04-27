@@ -1278,7 +1278,9 @@ app.get("/api/leaderboards", async (req, res) => {
       : "streak";
 
   if (!Number.isFinite(userId)) {
-    res.status(400).json({ error: "Valid userId query parameter is required." });
+    res
+      .status(400)
+      .json({ error: "Valid userId query parameter is required." });
     return;
   }
 
@@ -1407,7 +1409,9 @@ app.get("/api/leaderboards", async (req, res) => {
           const exerciseName = exerciseMap[category];
 
           const bestPR = prs
-            .filter((pr) => pr.userId === user.id && pr.exercise === exerciseName)
+            .filter(
+              (pr) => pr.userId === user.id && pr.exercise === exerciseName,
+            )
             .sort((a, b) => b.value - a.value)[0];
 
           score = bestPR?.value ?? 0;

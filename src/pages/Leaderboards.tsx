@@ -133,7 +133,6 @@ function Leaderboards() {
                   <td className="px-3 py-2 font-semibold">
                     {entry.score ?? 0}
                   </td>
-
                 </tr>
               ))}
             </tbody>
