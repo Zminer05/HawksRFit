@@ -50,8 +50,8 @@ app.use(
     origin: [
       "http://localhost:5173",
       "http://67.202.12.100:5173",
-      "http://hawksrfit.tech:5173",
-      "http://www.hawksrfit.tech:5173",
+      "https://hawksrfit.tech",
+      "http://hawksrfit.tech",
     ],
     credentials: true,
   }),
