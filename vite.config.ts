@@ -14,6 +14,7 @@ export default defineConfig({
   },
   preview: {
     host: "0.0.0.0",
+    allowedHosts: ["hawksrfit.tech", "www.hawksrfit.tech"],
     proxy: {
       "/api": {
         target: process.env.VITE_PROXY_TARGET ?? "http://localhost:3000",
