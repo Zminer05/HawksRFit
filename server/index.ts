@@ -47,7 +47,12 @@ type RequestWithFile = Request & {
  */
 app.use(
   cors({
-    origin: ["http://localhost:5173", "http://67.202.12.100:5173"],
+    origin: [
+      "http://localhost:5173",
+      "http://67.202.12.100:5173",
+      "http://hawksrfit.tech:5173",
+      "http://www.hawksrfit.tech:5173",
+    ],
     credentials: true,
   }),
 );
