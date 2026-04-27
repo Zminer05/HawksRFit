@@ -1271,82 +1271,163 @@ app.delete("/api/friends/:friendId", async (req, res) => {
  */
 app.get("/api/leaderboards", async (req, res) => {
   const userId = Number(req.query.userId);
+
+  const category =
+    typeof req.query.category === "string" && req.query.category !== "undefined"
+      ? req.query.category
+      : "streak";
+
   if (!Number.isFinite(userId)) {
-    res
-      .status(400)
-      .json({ error: "Valid userId query parameter is required." });
+    res.status(400).json({ error: "Valid userId query parameter is required." });
     return;
   }
 
-  try {
-    let friendships: { userId: number; friendId: number }[] = [];
-    try {
-      friendships = await prisma.friendship.findMany({
-        where: {
-          OR: [{ userId }, { friendId: userId }],
-        },
-        select: { userId: true, friendId: true },
-      });
-    } catch (friendshipError) {
-      console.warn(
-        "Friendship table unavailable for leaderboard; falling back to user-only leaderboard.",
-        friendshipError,
-      );
-    }
+  const allowedCategories = [
+    "benchPress",
+    "squat",
+    "deadlift",
+    "overheadPress",
+    "streak",
+    "totalWorkouts",
+  ];
 
-    const participantIds = new Set<number>([userId]);
-    friendships.forEach((link) => {
-      participantIds.add(link.userId === userId ? link.friendId : link.userId);
+  if (!allowedCategories.includes(category)) {
+    res.status(400).json({ error: "Invalid leaderboard category." });
+    return;
+  }
+
+  const exerciseMap: Record<string, string> = {
+    benchPress: "Bench Press",
+    squat: "Squat",
+    deadlift: "Deadlift",
+    overheadPress: "Overhead Press",
+  };
+
+  try {
+    const friendships = await prisma.friendship.findMany({
+      where: {
+        OR: [{ userId }, { friendId: userId }],
+      },
+      select: {
+        userId: true,
+        friendId: true,
+      },
     });
 
+    const participantIds = new Set<number>([userId]);
+
+    friendships.forEach((friendship) => {
+      participantIds.add(
+        friendship.userId === userId ? friendship.friendId : friendship.userId,
+      );
+    });
+
+    const ids = Array.from(participantIds);
+
     const users = await prisma.user.findMany({
-      where: { id: { in: Array.from(participantIds) } },
-      select: { id: true, firstName: true, lastName: true, email: true },
+      where: {
+        id: { in: ids },
+      },
+      select: {
+        id: true,
+        firstName: true,
+        lastName: true,
+        displayName: true,
+        email: true,
+      },
     });
 
     let workouts: { userId: number; performedAt: Date }[] = [];
+
     try {
       workouts = await prisma.workout.findMany({
-        where: { userId: { in: Array.from(participantIds) } },
-        select: { userId: true, performedAt: true },
-        orderBy: { performedAt: "desc" },
+        where: {
+          userId: { in: ids },
+        },
+        select: {
+          userId: true,
+          performedAt: true,
+        },
+        orderBy: {
+          performedAt: "desc",
+        },
       });
-    } catch (performedAtError) {
-      console.warn(
-        "Workout.performedAt unavailable; falling back to createdAt for streak calculation.",
-        performedAtError,
-      );
+    } catch {
       const fallbackWorkouts = await prisma.workout.findMany({
-        where: { userId: { in: Array.from(participantIds) } },
-        select: { userId: true, createdAt: true },
-        orderBy: { createdAt: "desc" },
+        where: {
+          userId: { in: ids },
+        },
+        select: {
+          userId: true,
+          createdAt: true,
+        },
+        orderBy: {
+          createdAt: "desc",
+        },
       });
-      workouts = fallbackWorkouts.map((item) => ({
-        userId: item.userId,
-        performedAt: item.createdAt,
+
+      workouts = fallbackWorkouts.map((workout) => ({
+        userId: workout.userId,
+        performedAt: workout.createdAt,
       }));
     }
 
+    const prs = await prisma.pR.findMany({
+      where: {
+        userId: { in: ids },
+      },
+      select: {
+        userId: true,
+        exercise: true,
+        value: true,
+      },
+    });
+
     const workoutsByUser = new Map<number, Date[]>();
+
     for (const workout of workouts) {
-      const existing = workoutsByUser.get(workout.userId) ?? [];
-      existing.push(workout.performedAt);
-      workoutsByUser.set(workout.userId, existing);
+      const dates = workoutsByUser.get(workout.userId) ?? [];
+      dates.push(workout.performedAt);
+      workoutsByUser.set(workout.userId, dates);
     }
 
     const leaderboard = users
       .map((user) => {
         const dates = workoutsByUser.get(user.id) ?? [];
+        const streak = computeCurrentStreak(dates);
+        const totalWorkouts = dates.length;
+
+        let score = 0;
+
+        if (category === "streak") {
+          score = streak;
+        } else if (category === "totalWorkouts") {
+          score = totalWorkouts;
+        } else {
+          const exerciseName = exerciseMap[category];
+
+          const bestPR = prs
+            .filter((pr) => pr.userId === user.id && pr.exercise === exerciseName)
+            .sort((a, b) => b.value - a.value)[0];
+
+          score = bestPR?.value ?? 0;
+        }
+
         return {
           userId: user.id,
-          name: `${user.firstName} ${user.lastName}`.trim(),
+          name:
+            user.displayName ||
+            `${user.firstName} ${user.lastName}`.trim() ||
+            "Unknown User",
           email: user.email,
-          streak: computeCurrentStreak(dates),
-          totalWorkouts: dates.length,
+          streak,
+          totalWorkouts,
+          score,
         };
       })
       .sort(
         (a, b) =>
+          b.score - a.score ||
           b.streak - a.streak ||
           b.totalWorkouts - a.totalWorkouts ||
           a.name.localeCompare(b.name),
