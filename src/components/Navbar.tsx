@@ -136,7 +136,7 @@ function Navbar() {
       className="w-full border-b border-[#0A4A6B] bg-[#003057] shadow-sm"
       aria-label="Main navigation"
     >
-      <div className="flex h-20 w-full items-stretch gap-0 overflow-visible">
+      <div className="flex h-20 w-full items-stretch gap-0 overflow-hidden">
         <Link
           to="/"
           className={
@@ -151,7 +151,7 @@ function Navbar() {
         </Link>
 
         {/* Center navigation links for primary app areas. */}
-        <ul className="mx-auto flex h-full flex-wrap items-stretch justify-center text-sm">
+        <ul className="flex h-full flex-1 flex-wrap items-stretch justify-center text-sm">
           <li>
             <Link
               to="/"
