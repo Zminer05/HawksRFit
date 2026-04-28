@@ -64,10 +64,9 @@ const SALT_ROUNDS = 12;
 const EMAIL_VERIFICATION_TTL_MS = 24 * 60 * 60 * 1000;
 const PASSWORD_RESET_TTL_MS = 60 * 60 * 1000;
 const RESEND_COOLDOWN_MS = 60 * 1000;
-const appBaseUrl = (process.env.APP_BASE_URL ?? "http://localhost:5173").replace(
-  /\/$/,
-  "",
-);
+const appBaseUrl = (
+  process.env.APP_BASE_URL ?? "http://localhost:5173"
+).replace(/\/$/, "");
 const resendCooldownByEmail = new Map<string, number>();
 const forgotPasswordCooldownByEmail = new Map<string, number>();
 
@@ -126,7 +125,8 @@ const normalizeUncwEmail = (value: string) => {
   return `${trimmed}@uncw.edu`;
 };
 
-const generateEmailVerificationToken = () => crypto.randomBytes(32).toString("hex");
+const generateEmailVerificationToken = () =>
+  crypto.randomBytes(32).toString("hex");
 
 const hashVerificationToken = (token: string) =>
   crypto.createHash("sha256").update(token).digest("hex");
@@ -618,7 +618,8 @@ app.post("/api/auth/resend-verification", async (req, res) => {
   const lastSentAt = resendCooldownByEmail.get(normalizedEmail) ?? 0;
   if (Date.now() - lastSentAt < RESEND_COOLDOWN_MS) {
     res.status(429).json({
-      error: "Please wait a moment before requesting another verification email.",
+      error:
+        "Please wait a moment before requesting another verification email.",
     });
     return;
   }

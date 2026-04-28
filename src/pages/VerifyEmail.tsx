@@ -3,7 +3,9 @@ import { Link, useSearchParams } from "react-router-dom";
 
 function VerifyEmail() {
   const [searchParams] = useSearchParams();
-  const [status, setStatus] = useState<"pending" | "success" | "error">("pending");
+  const [status, setStatus] = useState<"pending" | "success" | "error">(
+    "pending",
+  );
   const [message, setMessage] = useState("Verifying your email...");
 
   const token = useMemo(() => searchParams.get("token") ?? "", [searchParams]);
@@ -20,7 +22,10 @@ function VerifyEmail() {
         const response = await fetch(
           `/api/auth/verify-email?token=${encodeURIComponent(token)}`,
         );
-        const result = (await response.json()) as { success?: true; error?: string };
+        const result = (await response.json()) as {
+          success?: true;
+          error?: string;
+        };
         if (!response.ok) {
           setStatus("error");
           setMessage(result.error ?? "Unable to verify email.");
@@ -47,11 +52,16 @@ function VerifyEmail() {
           <h1 className="text-2xl font-bold tracking-tight text-[var(--uncw-text)]">
             Email verification
           </h1>
-          <p className="mt-4 text-sm text-[var(--uncw-text-muted)]">{message}</p>
+          <p className="mt-4 text-sm text-[var(--uncw-text-muted)]">
+            {message}
+          </p>
 
           {status !== "pending" && (
             <div className="mt-6">
-              <Link to="/login" className="uncw-btn-primary inline-flex px-4 py-2">
+              <Link
+                to="/login"
+                className="uncw-btn-primary inline-flex px-4 py-2"
+              >
                 Go to login
               </Link>
             </div>

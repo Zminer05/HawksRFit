@@ -30,7 +30,9 @@ function ResetPassword() {
         nextErrors.push("Password must include at least one number.");
       }
       if (!/[!@#$%^&*(),.?":{}|<>]/.test(password)) {
-        nextErrors.push("Password must include at least one special character.");
+        nextErrors.push(
+          "Password must include at least one special character.",
+        );
       }
     }
     if (!confirmPassword.trim()) {
@@ -51,11 +53,15 @@ function ResetPassword() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ token, password, confirmPassword }),
       });
-      const result = (await response.json()) as { success?: true; error?: string };
+      const result = (await response.json()) as {
+        success?: true;
+        error?: string;
+      };
       if (!response.ok) {
         setSuccessMessage("");
         setErrors([
-          result.error ?? "Unable to reset password right now. Please try again.",
+          result.error ??
+            "Unable to reset password right now. Please try again.",
         ]);
         return;
       }

@@ -162,7 +162,10 @@ function Registration() {
       const response = await postAuth("resend-verification", {
         email: verificationEmail,
       });
-      const result = (await response.json()) as { success?: true; error?: string };
+      const result = (await response.json()) as {
+        success?: true;
+        error?: string;
+      };
       if (!response.ok) {
         setErrors([
           result.error ??

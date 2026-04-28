@@ -144,7 +144,10 @@ function Login() {
       const response = await postAuth("resend-verification", {
         email: normalizedEmail,
       });
-      const result = (await response.json()) as { success?: true; error?: string };
+      const result = (await response.json()) as {
+        success?: true;
+        error?: string;
+      };
       if (!response.ok) {
         setErrors([
           result.error ??
@@ -170,8 +173,13 @@ function Login() {
     }
 
     try {
-      const response = await postAuth("forgot-password", { email: normalizedEmail });
-      const result = (await response.json()) as { success?: true; error?: string };
+      const response = await postAuth("forgot-password", {
+        email: normalizedEmail,
+      });
+      const result = (await response.json()) as {
+        success?: true;
+        error?: string;
+      };
       if (!response.ok) {
         setErrors([
           result.error ??

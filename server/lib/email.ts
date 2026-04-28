@@ -7,11 +7,7 @@ const smtpPass = process.env.SMTP_PASS;
 const emailFrom = process.env.EMAIL_FROM ?? "no-reply@hawksrfit.local";
 
 const isEmailConfigured = Boolean(
-  smtpHost &&
-    Number.isFinite(smtpPort) &&
-    smtpUser &&
-    smtpPass &&
-    emailFrom,
+  smtpHost && Number.isFinite(smtpPort) && smtpUser && smtpPass && emailFrom,
 );
 
 const transporter = isEmailConfigured
