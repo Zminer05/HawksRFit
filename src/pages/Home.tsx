@@ -14,6 +14,24 @@ import type { RecEvent } from "../models/rec-events.model.ts";
  * @returns {JSX.Element} Main home dashboard.
  */
 function Home() {
+  // #region agent log
+  fetch("http://127.0.0.1:7823/ingest/a23f50f7-6b3d-43eb-bfb8-c9d6e78ab7e9", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "X-Debug-Session-Id": "027362",
+    },
+    body: JSON.stringify({
+      sessionId: "027362",
+      runId: "pre-fix",
+      hypothesisId: "H1",
+      location: "src/pages/Home.tsx:Home",
+      message: "Home component render",
+      data: { pathname: window.location.pathname },
+      timestamp: Date.now(),
+    }),
+  }).catch(() => {});
+  // #endregion
   /**
    * Stores facility data for preview section.
    * @type {Facility[]}
@@ -47,10 +65,74 @@ function Home() {
      * @returns {Promise<void>}
      */
     const loadHomeData = async () => {
+      // #region agent log
+      fetch("http://127.0.0.1:7823/ingest/a23f50f7-6b3d-43eb-bfb8-c9d6e78ab7e9", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "X-Debug-Session-Id": "027362",
+        },
+        body: JSON.stringify({
+          sessionId: "027362",
+          runId: "pre-fix",
+          hypothesisId: "H1",
+          location: "src/pages/Home.tsx:loadHomeData",
+          message: "Begin home data load",
+          data: { isLoggedIn: localStorage.getItem("isLoggedIn") === "true" },
+          timestamp: Date.now(),
+        }),
+      }).catch(() => {});
+      // #endregion
       try {
         const facilityData = await getFacilityCounts();
+        // #region agent log
+        fetch("http://127.0.0.1:7823/ingest/a23f50f7-6b3d-43eb-bfb8-c9d6e78ab7e9", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "X-Debug-Session-Id": "027362",
+          },
+          body: JSON.stringify({
+            sessionId: "027362",
+            runId: "pre-fix",
+            hypothesisId: "H2",
+            location: "src/pages/Home.tsx:getFacilityCounts",
+            message: "Facility data loaded",
+            data: {
+              isArray: Array.isArray(facilityData),
+              count: Array.isArray(facilityData) ? facilityData.length : -1,
+              firstKeys:
+                Array.isArray(facilityData) && facilityData.length > 0
+                  ? Object.keys(facilityData[0] as Record<string, unknown>)
+                  : [],
+            },
+            timestamp: Date.now(),
+          }),
+        }).catch(() => {});
+        // #endregion
         setFacilities(facilityData);
       } catch (error) {
+        // #region agent log
+        fetch("http://127.0.0.1:7823/ingest/a23f50f7-6b3d-43eb-bfb8-c9d6e78ab7e9", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "X-Debug-Session-Id": "027362",
+          },
+          body: JSON.stringify({
+            sessionId: "027362",
+            runId: "pre-fix",
+            hypothesisId: "H2",
+            location: "src/pages/Home.tsx:getFacilityCounts:catch",
+            message: "Facility load failed",
+            data: {
+              error:
+                error instanceof Error ? error.message : "unknown facility error",
+            },
+            timestamp: Date.now(),
+          }),
+        }).catch(() => {});
+        // #endregion
         console.error("Error loading facility preview:", error);
       } finally {
         setLoadingFacilities(false);
@@ -58,6 +140,24 @@ function Home() {
 
       try {
         const recEventData = await fetchRecEvents(0);
+        // #region agent log
+        fetch("http://127.0.0.1:7823/ingest/a23f50f7-6b3d-43eb-bfb8-c9d6e78ab7e9", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "X-Debug-Session-Id": "027362",
+          },
+          body: JSON.stringify({
+            sessionId: "027362",
+            runId: "pre-fix",
+            hypothesisId: "H3",
+            location: "src/pages/Home.tsx:fetchRecEvents",
+            message: "Rec events loaded",
+            data: { count: recEventData.events.length },
+            timestamp: Date.now(),
+          }),
+        }).catch(() => {});
+        // #endregion
         setRecEvents(recEventData.events);
       } catch {
         setUpdatesError("Unable to load weekly rec updates.");

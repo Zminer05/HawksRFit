@@ -19,6 +19,8 @@ import ProfilePRPage from "./pages/ProfilePR";
 import ProfileSettingsPage from "./pages/ProfileSettings";
 import ReportMachine from "./pages/ReportMachine";
 import Registration from "./pages/Registration";
+import VerifyEmail from "./pages/VerifyEmail";
+import ResetPassword from "./pages/ResetPassword";
 
 //Workout creation and muscle group pages
 import WorkoutCreatorSelectionScreen from "./pages/WorkoutCreatorSelectionScreen";
@@ -51,6 +53,7 @@ function App() {
             <Route path="/leaderboards" element={<Leaderboards />} />
             <Route path="/login" element={<Login />} />
             <Route path="/" element={<Home />} />
+            <Route path="/hawksrfit" element={<Home />} />
             <Route path="/rec-updates" element={<RecUpdates />} />
             <Route path="/workout-split" element={<WorkoutSplit />} />
             <Route path="/profile" element={<ProfilePage />} />
@@ -60,6 +63,9 @@ function App() {
             <Route path="/profile/pr" element={<ProfilePRPage />} />
             <Route path="/report-machine" element={<ReportMachine />} />
             <Route path="/registration" element={<Registration />} />
+            <Route path="/verify-email" element={<VerifyEmail />} />
+            <Route path="/reset-password" element={<ResetPassword />} />
+            <Route path="*" element={<Home />} />
 
             {/* Workout routes with sidebar + global state */}
             <Route

@@ -243,20 +243,20 @@
 
   .uncw-nav-endcap-left {
     margin-left: 0;
-    transform: skewX(-24deg);
+    transform: none;
     clip-path: polygon(0 0, 100% 0, calc(100% - 1.1rem) 100%, 0 100%);
   }
 
   .uncw-nav-endcap-right {
     margin-right: 0;
-    transform: skewX(-24deg);
+    transform: none;
     clip-path: polygon(1.1rem 0, 100% 0, 100% 100%, 0 100%);
   }
 
   .uncw-nav-endcap-left:hover,
   .uncw-nav-endcap-right:hover {
     z-index: 2;
-    transform: skewX(-24deg);
+    transform: none;
 
     color: var(--uncw-navy);
     background: linear-gradient(
@@ -271,6 +271,11 @@
 
   .uncw-nav-endcap-label {
     display: inline-block;
+    transform: none;
+  }
+
+  .uncw-nav-endcap-left .uncw-skew-nav-link-label,
+  .uncw-nav-endcap-right .uncw-skew-nav-link-label {
     transform: none;
   }
 
