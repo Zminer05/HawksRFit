@@ -19,7 +19,9 @@ export default function ProfilePage() {
   });
 
   // NEW: profile image state
-  const [profileImage, setProfileImage] = useState<string | null>(null);
+  const [profileImage, setProfileImage] = useState<string | null>(
+    localStorage.getItem("profileImage"),
+  );
 
   useEffect(() => {
     // Guard this page for logged-in users only.
@@ -51,7 +53,9 @@ export default function ProfilePage() {
         setEmail(payload.user.email);
         setProfileImage(
           payload.user.profileImage
-            ? `http://localhost:3000${payload.user.profileImage}`
+            ? payload.user.profileImage.startsWith("http")
+              ? payload.user.profileImage
+              : `http://localhost:3000${payload.user.profileImage}`
             : null,
         );
         localStorage.setItem("firstName", payload.user.firstName);

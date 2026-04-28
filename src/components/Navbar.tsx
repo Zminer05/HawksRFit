@@ -86,9 +86,7 @@ function Navbar() {
       }
 
       try {
-        const response = await fetch(
-          `http://localhost:3000/api/users/${userId}/profile-image`,
-        );
+        const response = await fetch(`/api/users/${userId}/profile-image`);
 
         if (!response.ok) {
           throw new Error("Failed to load profile image.");

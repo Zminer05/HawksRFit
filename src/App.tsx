@@ -17,6 +17,7 @@ import ProfilePage from "./pages/Profile";
 import ProfileFriendsPage from "./pages/ProfileFriends";
 import ProfilePRPage from "./pages/ProfilePR";
 import ProfileSettingsPage from "./pages/ProfileSettings";
+import ProfileInfoPage from "./pages/ProfileInfo";
 import ReportMachine from "./pages/ReportMachine";
 import Registration from "./pages/Registration";
 import VerifyEmail from "./pages/VerifyEmail";
@@ -58,7 +59,7 @@ function App() {
             <Route path="/workout-split" element={<WorkoutSplit />} />
             <Route path="/profile" element={<ProfilePage />} />
             <Route path="/profile/settings" element={<ProfileSettingsPage />} />
-            <Route path="/profile/info" element={<ProfileSettingsPage />} />
+            <Route path="/profile/info" element={<ProfileInfoPage />} />
             <Route path="/profile/friends" element={<ProfileFriendsPage />} />
             <Route path="/profile/pr" element={<ProfilePRPage />} />
             <Route path="/report-machine" element={<ReportMachine />} />

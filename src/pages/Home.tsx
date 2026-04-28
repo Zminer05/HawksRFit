@@ -103,7 +103,7 @@ function Home() {
               count: Array.isArray(facilityData) ? facilityData.length : -1,
               firstKeys:
                 Array.isArray(facilityData) && facilityData.length > 0
-                  ? Object.keys(facilityData[0] as Record<string, unknown>)
+                  ? Object.keys(facilityData[0] ?? {})
                   : [],
             },
             timestamp: Date.now(),
