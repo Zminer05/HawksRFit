@@ -14,29 +14,6 @@ interface HomeLiveRecPreviewProps {
 export default function HomeLiveRecPreview({
   facilities,
 }: HomeLiveRecPreviewProps) {
-  // #region agent log
-  fetch("http://127.0.0.1:7823/ingest/a23f50f7-6b3d-43eb-bfb8-c9d6e78ab7e9", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      "X-Debug-Session-Id": "027362",
-    },
-    body: JSON.stringify({
-      sessionId: "027362",
-      runId: "pre-fix",
-      hypothesisId: "H2",
-      location: "src/pages/LiveRecPreview.tsx:HomeLiveRecPreview",
-      message: "LiveRecPreview render",
-      data: {
-        facilitiesCount: facilities.length,
-        invalidLocationNameCount: facilities.filter(
-          (facility) => typeof facility.LocationName !== "string",
-        ).length,
-      },
-      timestamp: Date.now(),
-    }),
-  }).catch(() => {});
-  // #endregion
   /**
    * List of facility names we want to show in the preview.
    * @type{string[]}
