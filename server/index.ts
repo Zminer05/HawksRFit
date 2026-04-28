@@ -22,9 +22,11 @@ import cors from "cors";
 import "dotenv/config";
 import bcrypt from "bcrypt";
 import multer from "multer";
+import crypto from "crypto";
 import multerS3 from "multer-s3";
 import { S3Client } from "@aws-sdk/client-s3";
 import { PrismaClient } from "@prisma/client";
+import { sendPasswordResetEmail, sendVerificationEmail } from "./lib/email.js";
 
 /**
  * Prisma client for database operations
@@ -59,6 +61,14 @@ app.use(
 app.use(express.json());
 
 const SALT_ROUNDS = 12;
+const EMAIL_VERIFICATION_TTL_MS = 24 * 60 * 60 * 1000;
+const PASSWORD_RESET_TTL_MS = 60 * 60 * 1000;
+const RESEND_COOLDOWN_MS = 60 * 1000;
+const appBaseUrl = (
+  process.env.APP_BASE_URL ?? "http://localhost:5173"
+).replace(/\/$/, "");
+const resendCooldownByEmail = new Map<string, number>();
+const forgotPasswordCooldownByEmail = new Map<string, number>();
 
 /**
  * Checks whether a password includes at least one special character.
@@ -113,6 +123,64 @@ const normalizeUncwEmail = (value: string) => {
     return localPart ? trimmed : null;
   }
   return `${trimmed}@uncw.edu`;
+};
+
+const generateEmailVerificationToken = () =>
+  crypto.randomBytes(32).toString("hex");
+
+const hashVerificationToken = (token: string) =>
+  crypto.createHash("sha256").update(token).digest("hex");
+
+const createVerificationUrl = (token: string) =>
+  `${appBaseUrl}/verify-email?token=${encodeURIComponent(token)}`;
+
+const createPasswordResetUrl = (token: string) =>
+  `${appBaseUrl}/reset-password?token=${encodeURIComponent(token)}`;
+
+const issueEmailVerificationToken = async (userId: number) => {
+  const token = generateEmailVerificationToken();
+  const tokenHash = hashVerificationToken(token);
+  const expiresAt = new Date(Date.now() + EMAIL_VERIFICATION_TTL_MS);
+
+  await prisma.emailVerificationToken.deleteMany({
+    where: {
+      userId,
+      consumedAt: null,
+    },
+  });
+
+  await prisma.emailVerificationToken.create({
+    data: {
+      userId,
+      tokenHash,
+      expiresAt,
+    },
+  });
+
+  return token;
+};
+
+const issuePasswordResetToken = async (userId: number) => {
+  const token = generateEmailVerificationToken();
+  const tokenHash = hashVerificationToken(token);
+  const expiresAt = new Date(Date.now() + PASSWORD_RESET_TTL_MS);
+
+  await prisma.passwordResetToken.deleteMany({
+    where: {
+      userId,
+      consumedAt: null,
+    },
+  });
+
+  await prisma.passwordResetToken.create({
+    data: {
+      userId,
+      tokenHash,
+      expiresAt,
+    },
+  });
+
+  return token;
 };
 
 const toDateKey = (value: Date) => value.toISOString().slice(0, 10);
@@ -371,6 +439,7 @@ const userPublicSelect = {
   firstName: true,
   lastName: true,
   email: true,
+  emailVerifiedAt: true,
   role: true,
   profileImage: true,
   displayName: true,
@@ -473,7 +542,228 @@ app.post("/api/auth/register", async (req, res) => {
     select: userPublicSelect,
   });
 
-  res.status(201).json({ user });
+  const verificationToken = await issueEmailVerificationToken(user.id);
+  const verificationUrl = createVerificationUrl(verificationToken);
+  await sendVerificationEmail({
+    to: user.email,
+    verificationUrl,
+  });
+
+  res.status(201).json({
+    user,
+    verificationRequired: true,
+    message: "Account created. Check your email to verify your account.",
+  });
+});
+
+app.get("/api/auth/verify-email", async (req, res) => {
+  const rawToken = req.query.token;
+  if (typeof rawToken !== "string" || !rawToken.trim()) {
+    res.status(400).json({ error: "Verification token is required." });
+    return;
+  }
+
+  const tokenHash = hashVerificationToken(rawToken);
+  const verificationRecord = await prisma.emailVerificationToken.findUnique({
+    where: { tokenHash },
+    include: {
+      user: {
+        select: userPublicSelect,
+      },
+    },
+  });
+
+  if (!verificationRecord) {
+    res.status(400).json({ error: "Verification token is invalid." });
+    return;
+  }
+
+  if (verificationRecord.consumedAt) {
+    res.status(400).json({ error: "Verification token was already used." });
+    return;
+  }
+
+  if (verificationRecord.expiresAt.getTime() < Date.now()) {
+    res.status(400).json({ error: "Verification token has expired." });
+    return;
+  }
+
+  await prisma.$transaction([
+    prisma.user.update({
+      where: { id: verificationRecord.userId },
+      data: { emailVerifiedAt: new Date() },
+    }),
+    prisma.emailVerificationToken.update({
+      where: { id: verificationRecord.id },
+      data: { consumedAt: new Date() },
+    }),
+  ]);
+
+  res.json({ success: true, user: verificationRecord.user });
+});
+
+app.post("/api/auth/resend-verification", async (req, res) => {
+  const { email }: { email?: string } = req.body;
+  if (!email?.trim()) {
+    res.status(400).json({ error: "UNCW email is required." });
+    return;
+  }
+
+  const normalizedEmail = normalizeUncwEmail(email);
+  if (!normalizedEmail) {
+    res.status(400).json({ error: "Email must end in @uncw.edu." });
+    return;
+  }
+
+  const lastSentAt = resendCooldownByEmail.get(normalizedEmail) ?? 0;
+  if (Date.now() - lastSentAt < RESEND_COOLDOWN_MS) {
+    res.status(429).json({
+      error:
+        "Please wait a moment before requesting another verification email.",
+    });
+    return;
+  }
+
+  const user = await prisma.user.findUnique({
+    where: { email: normalizedEmail },
+    select: {
+      id: true,
+      email: true,
+      emailVerifiedAt: true,
+    },
+  });
+
+  if (!user) {
+    res.json({ success: true });
+    return;
+  }
+
+  if (user.emailVerifiedAt) {
+    res.status(400).json({ error: "This account is already verified." });
+    return;
+  }
+
+  const verificationToken = await issueEmailVerificationToken(user.id);
+  const verificationUrl = createVerificationUrl(verificationToken);
+  await sendVerificationEmail({
+    to: user.email,
+    verificationUrl,
+  });
+  resendCooldownByEmail.set(normalizedEmail, Date.now());
+
+  res.json({ success: true });
+});
+
+app.post("/api/auth/forgot-password", async (req, res) => {
+  const { email }: { email?: string } = req.body;
+  if (!email?.trim()) {
+    res.status(400).json({ error: "UNCW email is required." });
+    return;
+  }
+
+  const normalizedEmail = normalizeUncwEmail(email);
+  if (!normalizedEmail) {
+    res.status(400).json({ error: "Email must end in @uncw.edu." });
+    return;
+  }
+
+  const lastSentAt = forgotPasswordCooldownByEmail.get(normalizedEmail) ?? 0;
+  if (Date.now() - lastSentAt < RESEND_COOLDOWN_MS) {
+    res.status(429).json({
+      error: "Please wait a moment before requesting another reset email.",
+    });
+    return;
+  }
+
+  const user = await prisma.user.findUnique({
+    where: { email: normalizedEmail },
+    select: {
+      id: true,
+      email: true,
+    },
+  });
+
+  if (user) {
+    const resetToken = await issuePasswordResetToken(user.id);
+    const resetUrl = createPasswordResetUrl(resetToken);
+    await sendPasswordResetEmail({
+      to: user.email,
+      resetUrl,
+    });
+  }
+  forgotPasswordCooldownByEmail.set(normalizedEmail, Date.now());
+
+  // Return success even if the account doesn't exist to avoid account enumeration.
+  res.json({ success: true });
+});
+
+app.post("/api/auth/reset-password", async (req, res) => {
+  const {
+    token,
+    password,
+    confirmPassword,
+  }: {
+    token?: string;
+    password?: string;
+    confirmPassword?: string;
+  } = req.body;
+
+  if (!token?.trim()) {
+    res.status(400).json({ error: "Reset token is required." });
+    return;
+  }
+  if (!password) {
+    res.status(400).json({ error: "Password is required." });
+    return;
+  }
+  if (password !== confirmPassword) {
+    res.status(400).json({ error: "Passwords do not match." });
+    return;
+  }
+
+  const passwordError = validatePassword(password);
+  if (passwordError) {
+    res.status(400).json({ error: passwordError });
+    return;
+  }
+
+  const tokenHash = hashVerificationToken(token);
+  const resetRecord = await prisma.passwordResetToken.findUnique({
+    where: { tokenHash },
+  });
+
+  if (!resetRecord) {
+    res.status(400).json({ error: "Reset token is invalid." });
+    return;
+  }
+  if (resetRecord.consumedAt) {
+    res.status(400).json({ error: "Reset token was already used." });
+    return;
+  }
+  if (resetRecord.expiresAt.getTime() < Date.now()) {
+    res.status(400).json({ error: "Reset token has expired." });
+    return;
+  }
+
+  const passwordHash = await bcrypt.hash(password, SALT_ROUNDS);
+  await prisma.$transaction([
+    prisma.user.update({
+      where: { id: resetRecord.userId },
+      data: { passwordHash },
+    }),
+    prisma.passwordResetToken.update({
+      where: { id: resetRecord.id },
+      data: { consumedAt: new Date() },
+    }),
+    prisma.passwordResetToken.deleteMany({
+      where: {
+        userId: resetRecord.userId,
+        id: { not: resetRecord.id },
+      },
+    }),
+  ]);
+
+  res.json({ success: true });
 });
 
 /**
@@ -523,6 +813,15 @@ app.post("/api/auth/login", async (req, res) => {
   const isPasswordValid = await bcrypt.compare(password, user.passwordHash);
   if (!isPasswordValid) {
     res.status(401).json({ error: "Invalid email or password." });
+    return;
+  }
+
+  if (!user.emailVerifiedAt) {
+    res.status(403).json({
+      error:
+        "Please verify your email before logging in. Request a new verification email if needed.",
+      requiresEmailVerification: true,
+    });
     return;
   }
 

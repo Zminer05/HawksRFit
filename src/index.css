@@ -248,16 +248,15 @@
   }
 
   .uncw-nav-endcap-right {
-    margin-right: -1.1rem;
-    padding-right: 1.1rem;
-    transform: skewX(-24deg);
+    margin-right: 0;
+    transform: none;
     clip-path: polygon(1.1rem 0, 100% 0, 100% 100%, 0 100%);
   }
 
   .uncw-nav-endcap-left:hover,
   .uncw-nav-endcap-right:hover {
     z-index: 2;
-    transform: skewX(-24deg);
+    transform: none;
 
     color: var(--uncw-navy);
     background: linear-gradient(
@@ -275,6 +274,11 @@
   }
   .uncw-nav-endcap-right .uncw-skew-nav-link-label {
     transform: skewX(24deg);
+  }
+
+  .uncw-nav-endcap-left .uncw-skew-nav-link-label,
+  .uncw-nav-endcap-right .uncw-skew-nav-link-label {
+    transform: none;
   }
 
   .uncw-nav-banner-brand {
