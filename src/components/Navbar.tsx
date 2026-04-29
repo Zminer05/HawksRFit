@@ -138,17 +138,19 @@ function Navbar() {
         </Link>
 
         <ul className="flex h-full flex-1 items-stretch justify-center text-sm">
-          {NAV_LINKS.filter((link) => !link.authRequired || isLoggedIn).map(({ to, label }) => (
-            <li key={to}>
-              <Link
-                to={to}
-                className={`uncw-skew-nav-link ${to === "/" ? "uncw-skew-nav-link-home" : ""} ${isActive(to) ? "uncw-skew-nav-link-active" : ""}`}
-                title={label}
-              >
-                <span className="uncw-skew-nav-link-label">{label}</span>
-              </Link>
-            </li>
-          ))}
+          {NAV_LINKS.filter((link) => !link.authRequired || isLoggedIn).map(
+            ({ to, label }) => (
+              <li key={to}>
+                <Link
+                  to={to}
+                  className={`uncw-skew-nav-link ${to === "/" ? "uncw-skew-nav-link-home" : ""} ${isActive(to) ? "uncw-skew-nav-link-active" : ""}`}
+                  title={label}
+                >
+                  <span className="uncw-skew-nav-link-label">{label}</span>
+                </Link>
+              </li>
+            ),
+          )}
         </ul>
 
         {isLoggedIn && (
@@ -284,17 +286,19 @@ function Navbar() {
       {/* ── Mobile dropdown menu ── */}
       {isMobileOpen && (
         <div className="border-t border-[#0A4A6B] bg-[#003057] pb-4 md:hidden">
-          {NAV_LINKS.filter((link) => !link.authRequired || isLoggedIn).map(({ to, label }) => (
-            <Link
-              key={to}
-              to={to}
-              className={`block px-4 py-3 text-sm font-semibold transition hover:bg-white/10 ${
-                isActive(to) ? "text-[var(--uncw-yellow)]" : "text-white"
-              }`}
-            >
-              {label}
-            </Link>
-          ))}
+          {NAV_LINKS.filter((link) => !link.authRequired || isLoggedIn).map(
+            ({ to, label }) => (
+              <Link
+                key={to}
+                to={to}
+                className={`block px-4 py-3 text-sm font-semibold transition hover:bg-white/10 ${
+                  isActive(to) ? "text-[var(--uncw-yellow)]" : "text-white"
+                }`}
+              >
+                {label}
+              </Link>
+            ),
+          )}
 
           <div className="my-2 h-px bg-white/15 mx-4" />
 
