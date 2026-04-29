@@ -68,7 +68,7 @@ function Workouts() {
         const userId = rawUserId ? Number.parseInt(rawUserId, 10) : Number.NaN;
         const query = Number.isFinite(userId) ? `?userId=${userId}` : "";
         const response = await fetch(
-          `http://localhost:3000/api/workouts${query}`,
+          `/api/workouts${query}`,
         );
 
         if (!response.ok) {

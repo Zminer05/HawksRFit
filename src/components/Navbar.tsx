@@ -15,7 +15,7 @@ const buildProfileImageUrl = (profileImage: string | null) => {
   ) {
     return profileImage;
   }
-  return `http://localhost:3000${profileImage}`;
+  return profileImage;
 };
 
 /**
