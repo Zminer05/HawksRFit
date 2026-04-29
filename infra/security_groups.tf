@@ -48,7 +48,7 @@ resource "aws_security_group" "hawksrfit" {
     from_port        = 5432
     to_port          = 5432
     protocol         = "tcp"
-    cidr_blocks      = var.db_allowed_cidr_blocks
+    cidr_blocks      = concat(["172.31.0.0/16"], var.db_allowed_cidr_blocks)
     ipv6_cidr_blocks = var.db_allowed_ipv6_cidr_blocks
   }
 
