@@ -67,9 +67,7 @@ function Workouts() {
         const rawUserId = localStorage.getItem("userId");
         const userId = rawUserId ? Number.parseInt(rawUserId, 10) : Number.NaN;
         const query = Number.isFinite(userId) ? `?userId=${userId}` : "";
-        const response = await fetch(
-          `/api/workouts${query}`,
-        );
+        const response = await fetch(`/api/workouts${query}`);
 
         if (!response.ok) {
           throw new Error("Failed to fetch workouts.");

@@ -55,9 +55,7 @@ export default function ProfileFriendsPage() {
    * Fetches friends for the current user from the backend.
    */
   const loadFriends = async (currentUserId: number) => {
-    const response = await fetch(
-      `/api/friends?userId=${currentUserId}`,
-    );
+    const response = await fetch(`/api/friends?userId=${currentUserId}`);
 
     if (!response.ok) {
       throw new Error("Unable to load friends.");
