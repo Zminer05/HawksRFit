@@ -880,6 +880,14 @@ app.get("/", (_req, res) => {
   res.send("Server is running!");
 });
 
+app.get("/api/health", (_req, res) => {
+  res.json({
+    status: "ok",
+    version: process.env.VITE_APP_VERSION ?? "dev",
+    uptime: Math.floor(process.uptime()),
+  });
+});
+
 /**
  * GET /api/pr
  * -----------
