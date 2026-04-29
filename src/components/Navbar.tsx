@@ -133,7 +133,7 @@ function Navbar() {
 
   return (
     <nav
-      className="w-full border-b border-[#0A4A6B] bg-[#003057] shadow-sm"
+      className="w-full border-b border-[#0A4A6B] bg-[#003057]"
       aria-label="Main navigation"
     >
       <div className="flex h-20 w-full items-stretch gap-0 overflow-visible">
@@ -151,7 +151,7 @@ function Navbar() {
         </Link>
 
         {/* Center navigation links for primary app areas. */}
-        <ul className="flex h-full flex-1 flex-wrap items-stretch justify-center text-sm">
+        <ul className="flex h-full flex-1 items-stretch justify-center text-sm">
           <li>
             <Link
               to="/"
@@ -197,6 +197,15 @@ function Navbar() {
               <span className="uncw-skew-nav-link-label">Rec Updates</span>
             </Link>
           </li>
+          <li>
+            <Link
+              to="/workouts"
+              className={`uncw-skew-nav-link ${isActive("/workouts") ? "uncw-skew-nav-link-active" : ""}`}
+              title="View saved workouts"
+            >
+              <span className="uncw-skew-nav-link-label">Workouts</span>
+            </Link>
+          </li>
         </ul>
 
         {/* Right-side authenticated menu (profile icon + dropdown actions). */}
@@ -230,7 +239,7 @@ function Navbar() {
                 )}
 
                 <span className="max-w-56 truncate">
-                  {welcomeName ? `Welcome ${welcomeName}` : "Welcome"}
+                  {welcomeName ? `Welcome! ${welcomeName}` : "Welcome"}
                 </span>
               </span>
             </button>
