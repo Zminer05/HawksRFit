@@ -37,7 +37,7 @@ function VerifyEmail() {
       } catch {
         setStatus("error");
         setMessage(
-          "Unable to reach the server. Start backend on port 3000 and try again.",
+          "Unable to reach the server. Please try again later.",
         );
       }
     };

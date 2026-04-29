@@ -128,7 +128,7 @@ function Login() {
       navigate("/");
     } catch {
       setErrors([
-        "Unable to reach the server. Start backend on port 3000 and try again.",
+        "Unable to reach the server. Please try again later.",
       ]);
     }
   };
@@ -160,7 +160,7 @@ function Login() {
       ]);
     } catch {
       setErrors([
-        "Unable to reach the server. Start backend on port 3000 and try again.",
+        "Unable to reach the server. Please try again later.",
       ]);
     }
   };
@@ -192,7 +192,7 @@ function Login() {
       ]);
     } catch {
       setErrors([
-        "Unable to reach the server. Start backend on port 3000 and try again.",
+        "Unable to reach the server. Please try again later.",
       ]);
     }
   };

@@ -150,7 +150,7 @@ function Registration() {
       setConfirmPassword("");
     } catch {
       setErrors([
-        "Unable to reach the server. Start backend on port 3000 and try again.",
+        "Unable to reach the server. Please try again later.",
       ]);
     }
   };
@@ -179,7 +179,7 @@ function Registration() {
       ]);
     } catch {
       setErrors([
-        "Unable to reach the server. Start backend on port 3000 and try again.",
+        "Unable to reach the server. Please try again later.",
       ]);
     }
   };
