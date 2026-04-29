@@ -236,7 +236,9 @@ function Navbar() {
       <div className="flex h-16 items-center justify-between px-4 md:hidden">
         <Link to="/" className="flex items-center gap-2">
           <img src={UNCWlogo} alt="UNCW Logo" className="h-9 w-auto" />
-          <span className="font-bold text-lg text-[var(--uncw-yellow)]">HawksRFit</span>
+          <span className="font-bold text-lg text-[var(--uncw-yellow)]">
+            HawksRFit
+          </span>
         </Link>
 
         <button
@@ -246,12 +248,34 @@ function Navbar() {
           className="flex h-10 w-10 items-center justify-center rounded-lg text-white transition hover:bg-white/10"
         >
           {isMobileOpen ? (
-            <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              className="h-6 w-6"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M6 18L18 6M6 6l12 12"
+              />
             </svg>
           ) : (
-            <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              className="h-6 w-6"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M4 6h16M4 12h16M4 18h16"
+              />
             </svg>
           )}
         </button>
@@ -265,9 +289,7 @@ function Navbar() {
               key={to}
               to={to}
               className={`block px-4 py-3 text-sm font-semibold transition hover:bg-white/10 ${
-                isActive(to)
-                  ? "text-[var(--uncw-yellow)]"
-                  : "text-white"
+                isActive(to) ? "text-[var(--uncw-yellow)]" : "text-white"
               }`}
             >
               {label}
@@ -291,11 +313,28 @@ function Navbar() {
                     {fullName ? fullName.charAt(0).toUpperCase() : "U"}
                   </div>
                 )}
-                <span className="text-sm font-semibold text-white">{fullName || "Profile"}</span>
+                <span className="text-sm font-semibold text-white">
+                  {fullName || "Profile"}
+                </span>
               </div>
-              <Link to="/profile/info" className="block px-4 py-3 text-sm text-white transition hover:bg-white/10">Edit profile</Link>
-              <Link to="/profile/friends" className="block px-4 py-3 text-sm text-white transition hover:bg-white/10">Friends list</Link>
-              <Link to="/profile/pr" className="block px-4 py-3 text-sm text-white transition hover:bg-white/10">Personal records</Link>
+              <Link
+                to="/profile/info"
+                className="block px-4 py-3 text-sm text-white transition hover:bg-white/10"
+              >
+                Edit profile
+              </Link>
+              <Link
+                to="/profile/friends"
+                className="block px-4 py-3 text-sm text-white transition hover:bg-white/10"
+              >
+                Friends list
+              </Link>
+              <Link
+                to="/profile/pr"
+                className="block px-4 py-3 text-sm text-white transition hover:bg-white/10"
+              >
+                Personal records
+              </Link>
               <button
                 type="button"
                 onClick={handleLogout}
@@ -305,7 +344,10 @@ function Navbar() {
               </button>
             </>
           ) : (
-            <Link to="/login" className="block px-4 py-3 text-sm font-semibold text-white transition hover:bg-white/10">
+            <Link
+              to="/login"
+              className="block px-4 py-3 text-sm font-semibold text-white transition hover:bg-white/10"
+            >
               Login
             </Link>
           )}

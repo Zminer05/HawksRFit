@@ -87,6 +87,27 @@ Certificates expire every 90 days and are automatically renewed via a cron job o
 | `PORT` | Backend server port (default: 3000) |
 | `DATABASE_URL` | PostgreSQL connection string |
 
+## API Endpoints
+
+### `GET /api/health`
+
+Returns the current server status. Useful for uptime checks and confirming a deployment succeeded.
+
+**Response:**
+```json
+{
+  "status": "ok",
+  "version": "42",
+  "uptime": 3600
+}
+```
+
+| Field | Description |
+|---|---|
+| `status` | Always `"ok"` if the server is running |
+| `version` | Build number set by `VITE_APP_VERSION` at deploy time |
+| `uptime` | Seconds the server process has been running |
+
 ## Notes
 
 - Only `@uncw.edu` email addresses are allowed to register
