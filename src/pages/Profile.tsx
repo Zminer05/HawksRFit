@@ -55,7 +55,7 @@ export default function ProfilePage() {
           payload.user.profileImage
             ? payload.user.profileImage.startsWith("http")
               ? payload.user.profileImage
-              : `http://localhost:3000${payload.user.profileImage}`
+              : payload.user.profileImage
             : null,
         );
         localStorage.setItem("firstName", payload.user.firstName);

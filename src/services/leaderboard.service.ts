@@ -13,7 +13,7 @@ export async function fetchLeaderboard(
   category: LeaderboardCategory,
 ): Promise<LeaderboardEntry[]> {
   const response = await fetch(
-    `http://localhost:3000/api/leaderboards?userId=${userId}&category=${category}`,
+    `/api/leaderboards?userId=${userId}&category=${category}`,
   );
 
   if (!response.ok) {

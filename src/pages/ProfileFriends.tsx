@@ -25,7 +25,7 @@ const buildProfileImageUrl = (profileImage: string | null) => {
   ) {
     return profileImage;
   }
-  return `http://localhost:3000${profileImage}`;
+  return profileImage;
 };
 
 /**
@@ -55,9 +55,7 @@ export default function ProfileFriendsPage() {
    * Fetches friends for the current user from the backend.
    */
   const loadFriends = async (currentUserId: number) => {
-    const response = await fetch(
-      `http://localhost:3000/api/friends?userId=${currentUserId}`,
-    );
+    const response = await fetch(`/api/friends?userId=${currentUserId}`);
 
     if (!response.ok) {
       throw new Error("Unable to load friends.");
@@ -105,7 +103,7 @@ export default function ProfileFriendsPage() {
     }
 
     try {
-      const response = await fetch("http://localhost:3000/api/friends", {
+      const response = await fetch("/api/friends", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

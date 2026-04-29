@@ -57,8 +57,10 @@ npm run dev
 ## Deployment
 
 The app is deployed on AWS:
-- **Frontend + Backend:** EC2 instance (`http://67.202.12.100:5173`)
+- **Live URL:** https://hawksrfit.tech
+- **Frontend + Backend:** EC2 instance (`67.202.12.100`) behind Nginx
 - **Database:** RDS PostgreSQL
+- **SSL:** Let's Encrypt certificate (auto-renews via cron)
 
 Deployments are automatic — every merge to `main` triggers a GitHub Actions workflow that SSHes into EC2, pulls the latest code, and rebuilds the Docker containers.
 
@@ -69,6 +71,12 @@ cd ~/hawksrfit
 sudo /usr/local/bin/docker-compose down
 sudo docker system prune -f
 sudo /usr/local/bin/docker-compose up -d --build
+```
+
+### SSL certificate renewal
+Certificates expire every 90 days and are automatically renewed via a cron job on EC2:
+```bash
+0 3 * * * cd ~/hawksrfit && sudo /usr/local/bin/docker-compose run --rm certbot renew --quiet && sudo /usr/local/bin/docker-compose exec nginx nginx -s reload
 ```
 
 ## Environment Variables
