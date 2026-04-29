@@ -19,7 +19,7 @@ const NAV_LINKS = [
   { to: "/leaderboards", label: "Leaderboards" },
   { to: "/workout-split", label: "Workout Split" },
   { to: "/rec-updates", label: "Rec Updates" },
-  { to: "/workouts", label: "Workouts" },
+  { to: "/workouts", label: "Workouts", authRequired: true },
 ];
 
 function Navbar() {
@@ -138,7 +138,7 @@ function Navbar() {
         </Link>
 
         <ul className="flex h-full flex-1 items-stretch justify-center text-sm">
-          {NAV_LINKS.map(({ to, label }) => (
+          {NAV_LINKS.filter((link) => !link.authRequired || isLoggedIn).map(({ to, label }) => (
             <li key={to}>
               <Link
                 to={to}
@@ -284,7 +284,7 @@ function Navbar() {
       {/* ── Mobile dropdown menu ── */}
       {isMobileOpen && (
         <div className="border-t border-[#0A4A6B] bg-[#003057] pb-4 md:hidden">
-          {NAV_LINKS.map(({ to, label }) => (
+          {NAV_LINKS.filter((link) => !link.authRequired || isLoggedIn).map(({ to, label }) => (
             <Link
               key={to}
               to={to}
