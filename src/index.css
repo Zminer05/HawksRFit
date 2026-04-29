@@ -282,12 +282,12 @@
   }
 
   .uncw-nav-banner-brand {
-    min-width: 12rem;
+    min-width: 13.5rem;
     padding-right: 1.6rem;
   }
 
   .uncw-nav-banner-profile {
-    min-width: 10.75rem;
+    min-width: 12.25rem;
     padding-left: 1.6rem;
     padding-right: 1.05rem;
   }
@@ -341,12 +341,12 @@
     }
 
     .uncw-nav-banner-brand {
-      min-width: 10.5rem;
+      min-width: 12rem;
       padding-right: 1.25rem;
     }
 
     .uncw-nav-banner-profile {
-      min-width: 9.5rem;
+      min-width: 11rem;
       padding-left: 1.25rem;
     }
   }
