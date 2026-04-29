@@ -16,7 +16,7 @@ function Footer() {
           </p>
         </div>
 
-        <div className="uncw-footer-column uncw-footer-contact">
+        <div className="uncw-footer-column uncw-footer-contact hidden md:flex">
           <p className="uncw-footer-contact-title">Contact</p>
           <p className="uncw-footer-contact-line">
             Office: <a href="tel:19109627443">910.962.7443</a>
@@ -25,7 +25,7 @@ function Footer() {
           <p className="uncw-footer-contact-line">Email: campusrec@uncw.edu</p>
         </div>
 
-        <div className="uncw-footer-column uncw-footer-contact">
+        <div className="uncw-footer-column uncw-footer-contact hidden md:flex">
           <p className="uncw-footer-contact-title">Facilities</p>
           <p className="uncw-footer-contact-line">
             Rec Center: <a href="tel:19109623261">910.962.3261</a>

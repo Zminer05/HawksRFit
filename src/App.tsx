@@ -22,6 +22,7 @@ import ReportMachine from "./pages/ReportMachine";
 import Registration from "./pages/Registration";
 import VerifyEmail from "./pages/VerifyEmail";
 import ResetPassword from "./pages/ResetPassword";
+import Workouts from "./pages/Workouts";
 
 //Workout creation and muscle group pages
 import WorkoutCreatorSelectionScreen from "./pages/WorkoutCreatorSelectionScreen";
@@ -62,6 +63,7 @@ function App() {
             <Route path="/profile/info" element={<ProfileInfoPage />} />
             <Route path="/profile/friends" element={<ProfileFriendsPage />} />
             <Route path="/profile/pr" element={<ProfilePRPage />} />
+            <Route path="/workouts" element={<Workouts />} />
             <Route path="/report-machine" element={<ReportMachine />} />
             <Route path="/registration" element={<Registration />} />
             <Route path="/verify-email" element={<VerifyEmail />} />
