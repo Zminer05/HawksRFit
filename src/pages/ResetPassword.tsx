@@ -72,9 +72,7 @@ function ResetPassword() {
       setConfirmPassword("");
     } catch {
       setSuccessMessage("");
-      setErrors([
-        "Unable to reach the server. Please try again later.",
-      ]);
+      setErrors(["Unable to reach the server. Please try again later."]);
     }
   };
 

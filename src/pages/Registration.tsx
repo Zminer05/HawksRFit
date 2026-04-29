@@ -149,9 +149,7 @@ function Registration() {
       setPassword("");
       setConfirmPassword("");
     } catch {
-      setErrors([
-        "Unable to reach the server. Please try again later.",
-      ]);
+      setErrors(["Unable to reach the server. Please try again later."]);
     }
   };
 
@@ -178,9 +176,7 @@ function Registration() {
         "Verification email sent. Please check your inbox for a fresh link.",
       ]);
     } catch {
-      setErrors([
-        "Unable to reach the server. Please try again later.",
-      ]);
+      setErrors(["Unable to reach the server. Please try again later."]);
     }
   };
 
