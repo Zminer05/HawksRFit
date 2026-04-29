@@ -151,7 +151,7 @@ function Navbar() {
         </Link>
 
         {/* Center navigation links for primary app areas. */}
-        <ul className="mx-auto flex h-full flex-wrap items-stretch justify-center text-sm">
+        <ul className="flex h-full flex-1 flex-wrap items-stretch justify-center text-sm">
           <li>
             <Link
               to="/"
@@ -209,7 +209,7 @@ function Navbar() {
               type="button"
               title="Open profile menu"
               aria-label="Open profile menu"
-              aria-expanded={isMenuOpen}
+              aria-expanded={Boolean(isMenuOpen)}
               onClick={() => setIsMenuOpen((prev) => !prev)}
               className={`uncw-skew-nav-link uncw-skew-nav-link-login uncw-nav-endcap-right uncw-nav-banner-profile h-full min-h-full ${
                 isOnProfileRoute ? "uncw-skew-nav-link-active" : ""
@@ -239,7 +239,7 @@ function Navbar() {
             {isMenuOpen && (
               <div className="absolute right-0 z-50 mt-2 w-56 rounded-xl border border-[var(--uncw-card-border)] bg-[var(--uncw-card-bg)] p-2 text-sm shadow-xl backdrop-blur">
                 <Link
-                  to="/profile/settings"
+                  to="/profile/info"
                   onClick={() => setIsMenuOpen(false)}
                   className="block rounded-lg px-3 py-2 text-[var(--uncw-text)] transition hover:bg-[var(--uncw-surface-soft)] hover:text-[var(--uncw-teal)]"
                 >

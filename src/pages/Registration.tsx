@@ -28,7 +28,10 @@ function Registration() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [errors, setErrors] = useState<string[]>([]);
+  const [verificationEmail, setVerificationEmail] = useState("");
 
   /**
    * Posts to backend auth API.
@@ -40,13 +43,13 @@ function Registration() {
    * @throws {TypeError} When both fetch attempts fail due to network/runtime issues.
    */
   const postAuth = async (
-    path: "register",
+    path: "register" | "resend-verification",
     payload: {
-      firstName: string;
-      lastName: string;
+      firstName?: string;
+      lastName?: string;
       email: string;
-      password: string;
-      confirmPassword: string;
+      password?: string;
+      confirmPassword?: string;
     },
   ) => {
     try {
@@ -127,7 +130,7 @@ function Registration() {
       });
 
       const result = (await response.json()) as
-        | { user: AuthUser }
+        | { user: AuthUser; verificationRequired?: boolean; message?: string }
         | { error: string };
 
       if (!response.ok || !("user" in result)) {
@@ -139,12 +142,41 @@ function Registration() {
         return;
       }
 
-      localStorage.setItem("isLoggedIn", "true");
-      localStorage.setItem("userId", String(result.user.id));
-      localStorage.setItem("loggedInEmail", result.user.email);
-      localStorage.setItem("firstName", result.user.firstName);
-      localStorage.setItem("lastName", result.user.lastName);
-      navigate("/");
+      setVerificationEmail(result.user.email);
+      setFirstName("");
+      setLastName("");
+      setEmail("");
+      setPassword("");
+      setConfirmPassword("");
+    } catch {
+      setErrors([
+        "Unable to reach the server. Start backend on port 3000 and try again.",
+      ]);
+    }
+  };
+
+  const handleResendVerification = async () => {
+    if (!verificationEmail) return;
+    setErrors([]);
+    try {
+      const response = await postAuth("resend-verification", {
+        email: verificationEmail,
+      });
+      const result = (await response.json()) as {
+        success?: true;
+        error?: string;
+      };
+      if (!response.ok) {
+        setErrors([
+          result.error ??
+            "Unable to resend verification email right now. Please try again.",
+        ]);
+        return;
+      }
+
+      setErrors([
+        "Verification email sent. Please check your inbox for a fresh link.",
+      ]);
     } catch {
       setErrors([
         "Unable to reach the server. Start backend on port 3000 and try again.",
@@ -171,6 +203,33 @@ function Registration() {
                 Register with your UNCW email and create a secure password.
               </p>
             </div>
+
+            {verificationEmail && (
+              <div className="mt-6 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-800">
+                <p className="font-semibold">Account created successfully.</p>
+                <p className="mt-2">
+                  We sent a verification link to{" "}
+                  <span className="font-semibold">{verificationEmail}</span>.
+                  Confirm your email before logging in.
+                </p>
+                <div className="mt-3 flex items-center gap-3">
+                  <button
+                    type="button"
+                    className="uncw-btn-primary px-4 py-2"
+                    onClick={handleResendVerification}
+                  >
+                    Resend email
+                  </button>
+                  <button
+                    type="button"
+                    className="uncw-btn-secondary px-4 py-2"
+                    onClick={() => navigate("/login")}
+                  >
+                    Go to login
+                  </button>
+                </div>
+              </div>
+            )}
 
             {/* Profile + account credential inputs. */}
             <div className="mt-6 space-y-4">
@@ -241,7 +300,7 @@ function Registration() {
                 </label>
                 <input
                   id="password"
-                  type="password"
+                  type={showPassword ? "text" : "password"}
                   name="password"
                   value={password}
                   onChange={(event) => setPassword(event.target.value)}
@@ -249,6 +308,13 @@ function Registration() {
                   className="uncw-input"
                   autoComplete="new-password"
                 />
+                <button
+                  type="button"
+                  className="uncw-link mt-2 text-xs"
+                  onClick={() => setShowPassword((prev) => !prev)}
+                >
+                  {showPassword ? "Hide password" : "Show password"}
+                </button>
               </div>
 
               <div>
@@ -260,7 +326,7 @@ function Registration() {
                 </label>
                 <input
                   id="confirmPassword"
-                  type="password"
+                  type={showConfirmPassword ? "text" : "password"}
                   name="confirmPassword"
                   value={confirmPassword}
                   onChange={(event) => setConfirmPassword(event.target.value)}
@@ -268,6 +334,15 @@ function Registration() {
                   className="uncw-input"
                   autoComplete="new-password"
                 />
+                <button
+                  type="button"
+                  className="uncw-link mt-2 text-xs"
+                  onClick={() => setShowConfirmPassword((prev) => !prev)}
+                >
+                  {showConfirmPassword
+                    ? "Hide confirm password"
+                    : "Show confirm password"}
+                </button>
               </div>
             </div>
 
