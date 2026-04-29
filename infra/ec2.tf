@@ -9,3 +9,12 @@ resource "aws_instance" "hawksrfit" {
   }
 }
 
+resource "aws_eip" "hawksrfit" {
+  instance = aws_instance.hawksrfit.id
+  domain   = "vpc"
+
+  tags = {
+    Name = "hawksrfit"
+  }
+}
+

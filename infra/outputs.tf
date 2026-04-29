@@ -1,6 +1,6 @@
 output "ec2_public_ip" {
-  description = "Public IP of the EC2 instance"
-  value       = aws_instance.hawksrfit.public_ip
+  description = "Elastic IP of the EC2 instance"
+  value       = aws_eip.hawksrfit.public_ip
 }
 
 output "rds_endpoint" {
