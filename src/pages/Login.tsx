@@ -127,9 +127,7 @@ function Login() {
       localStorage.setItem("lastName", result.user.lastName);
       navigate("/");
     } catch {
-      setErrors([
-        "Unable to reach the server. Start backend on port 3000 and try again.",
-      ]);
+      setErrors(["Unable to reach the server. Please try again later."]);
     }
   };
 
@@ -159,9 +157,7 @@ function Login() {
         "Verification email sent. Please check your inbox and then log in.",
       ]);
     } catch {
-      setErrors([
-        "Unable to reach the server. Start backend on port 3000 and try again.",
-      ]);
+      setErrors(["Unable to reach the server. Please try again later."]);
     }
   };
 
@@ -191,9 +187,7 @@ function Login() {
         "If an account exists for that email, a password reset link has been sent.",
       ]);
     } catch {
-      setErrors([
-        "Unable to reach the server. Start backend on port 3000 and try again.",
-      ]);
+      setErrors(["Unable to reach the server. Please try again later."]);
     }
   };
 

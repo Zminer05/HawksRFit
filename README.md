@@ -58,7 +58,7 @@ npm run dev
 
 The app is deployed on AWS:
 - **Live URL:** https://hawksrfit.tech
-- **Frontend + Backend:** EC2 instance (`67.202.12.100`) behind Nginx
+- **Frontend + Backend:** EC2 instance (`3.209.58.122`) behind Nginx
 - **Database:** RDS PostgreSQL
 - **SSL:** Let's Encrypt certificate (auto-renews via cron)
 
@@ -66,7 +66,7 @@ Deployments are automatic — every merge to `main` triggers a GitHub Actions wo
 
 ### Manual redeploy (if needed)
 ```bash
-ssh -i ~/hawksrfit-key-new.pem ec2-user@67.202.12.100
+ssh -i ~/hawksrfit-key-new.pem ec2-user@3.209.58.122
 cd ~/hawksrfit
 sudo /usr/local/bin/docker-compose down
 sudo docker system prune -f
@@ -86,6 +86,27 @@ Certificates expire every 90 days and are automatically renewed via a cron job o
 | `FACILITY_API_KEY` | API key for UNCW rec center occupancy data |
 | `PORT` | Backend server port (default: 3000) |
 | `DATABASE_URL` | PostgreSQL connection string |
+
+## API Endpoints
+
+### `GET /api/health`
+
+Returns the current server status. Useful for uptime checks and confirming a deployment succeeded.
+
+**Response:**
+```json
+{
+  "status": "ok",
+  "version": "42",
+  "uptime": 3600
+}
+```
+
+| Field | Description |
+|---|---|
+| `status` | Always `"ok"` if the server is running |
+| `version` | Build number set by `VITE_APP_VERSION` at deploy time |
+| `uptime` | Seconds the server process has been running |
 
 ## Notes
 

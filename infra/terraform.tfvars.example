@@ -1,0 +1,5 @@
+aws_region        = "us-east-1"
+ec2_key_pair_name = "hawksrfit-key-new"
+vpc_id            = "your-vpc-id-here"
+db_username       = "hawksrfit"
+db_password       = "your-db-password-here"
