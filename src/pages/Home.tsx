@@ -12,7 +12,7 @@ import type { Facility } from "../models/facility.model.ts";
 import type { LeaderboardEntry } from "../models/leaderboard.model.ts";
 import type { RecEvent } from "../models/rec-events.model.ts";
 
-interface Exercise{
+interface Exercise {
   exerciseName: string;
   sets: number;
   reps: number;
