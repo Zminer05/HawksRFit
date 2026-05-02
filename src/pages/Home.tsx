@@ -110,9 +110,8 @@ function Home() {
 
       try {
         const workoutRes = await fetch(
-          `http://localhost:3000/api/workouts?userId=${userId}`,
+          `${import.meta.env.VITE_API_URL}/api/workouts?userId=${userId}`,
         );
-
         if (!workoutRes.ok) {
           throw new Error("Unable to load saved wokrouts.");
         }
