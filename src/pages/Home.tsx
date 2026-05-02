@@ -97,7 +97,7 @@ function Home() {
 
       try {
         const workoutRes = await fetch(
-          'http://localhost:3000/workouts/${userId}'
+          `http://localhost:3000/api/workouts?userId=${userId}`,
         );
 
         if (!workoutRes.ok) {
@@ -256,7 +256,7 @@ function Home() {
                     key={workout.id}
                     className="rounded-xl border border-[var(--uncw-border)] bg-[var(--uncw-surface-soft)] p-4 shadow-sm"
                   >
-                    <p className="text-sm font-semibold text-[var(--uncw-teal)]">
+                    <p className="text-sm font-semibold text-[var(--uncw-text)]">
                       {workout.name || workout.title}
                     </p>
 
@@ -274,8 +274,7 @@ function Home() {
                   </div>
                 ))
               )}
-              </div>
-            
+            </div>
           </section>
 
           <section className="uncw-card p-6">
