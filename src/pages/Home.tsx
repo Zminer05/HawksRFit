@@ -109,9 +109,7 @@ function Home() {
       }
 
       try {
-        const workoutRes = await fetch(
-          `/api/workouts?userId=${userId}`,
-        );
+        const workoutRes = await fetch(`/api/workouts?userId=${userId}`);
         if (!workoutRes.ok) {
           throw new Error("Unable to load saved wokrouts.");
         }
