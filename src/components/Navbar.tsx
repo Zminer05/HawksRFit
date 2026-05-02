@@ -190,7 +190,7 @@ function Navbar() {
             {isMenuOpen && (
               <div className="absolute right-0 z-50 mt-2 w-56 rounded-xl border border-[var(--uncw-card-border)] bg-[var(--uncw-card-bg)] p-2 text-sm shadow-xl backdrop-blur">
                 <Link
-                  to="/profile/info"
+                  to="/profile/settings"
                   onClick={() => setIsMenuOpen(false)}
                   className="block rounded-lg px-3 py-2 text-[var(--uncw-text)] transition hover:bg-[var(--uncw-surface-soft)] hover:text-[var(--uncw-teal)]"
                 >
@@ -322,7 +322,7 @@ function Navbar() {
                 </span>
               </div>
               <Link
-                to="/profile/info"
+                to="/profile/settings"
                 className="block px-4 py-3 text-sm text-white transition hover:bg-white/10"
               >
                 Edit profile
