@@ -12,6 +12,19 @@ import type { Facility } from "../models/facility.model.ts";
 import type { LeaderboardEntry } from "../models/leaderboard.model.ts";
 import type { RecEvent } from "../models/rec-events.model.ts";
 
+interface Exercise{
+  exerciseName: string;
+  sets: number;
+  reps: number;
+}
+
+interface Workout {
+  id: string | number;
+  name?: string;
+  title?: string;
+  exercises?: Exercise[];
+  workoutExercises?: Exercise[];
+}
 /**
  * Home page dashboard showing feature previews in a 2x2 layout.
  * @returns {JSX.Element} Main home dashboard.
@@ -50,7 +63,7 @@ function Home() {
    * Stores saved workout for the workout split preview.
    * @type {any[]}
    */
-  const [savedWorkouts, setSavedWorkouts] = useState<any[]>([]);
+  const [savedWorkouts, setSavedWorkouts] = useState<Workout[]>([]);
 
   useEffect(() => {
     const loadHomeData = async () => {
@@ -262,7 +275,7 @@ function Home() {
 
                     {(workout.exercises || workout.workoutExercises || [])
                       .slice(0, 2)
-                      .map((exercise: any, index: number) => (
+                      .map((exercise: Exercise, index: number) => (
                         <p
                           key={index}
                           className="mt-1 text-xs text-[var(--uncw-text-muted)]"
