@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 /**
  * WorkoutExercise
@@ -29,14 +30,17 @@ type Workout = {
 /**
  * Workouts Component
  * -------------------
- * Fetches all saved workouts from the backend and displays them.
+ * Fetches the logged-in user's saved workouts from the backend and displays them.
  *
  * Responsibilities:
- * - Requests saved workouts from the backend API
+ * - Redirects to /login if the user is not authenticated
+ * - Requests saved workouts from the backend API filtered by userId
  * - Displays loading and empty states
  * - Renders each workout with its exercises
  */
 function Workouts() {
+  const navigate = useNavigate();
+
   /**
    * State: workouts
    * ----------------
@@ -59,17 +63,21 @@ function Workouts() {
   const [error, setError] = useState("");
 
   /**
-   * Fetch saved workouts when the page loads.
+   * Redirect to login if not authenticated, then fetch the user's saved workouts.
    */
   useEffect(() => {
+    const isLoggedIn = localStorage.getItem("isLoggedIn") === "true";
+    const rawUserId = localStorage.getItem("userId");
+    const userId = rawUserId ? Number.parseInt(rawUserId, 10) : Number.NaN;
+
+    if (!isLoggedIn || !Number.isFinite(userId)) {
+      navigate("/login");
+      return;
+    }
+
     const fetchWorkouts = async () => {
       try {
-        const rawUserId = localStorage.getItem("userId");
-        const userId = rawUserId ? Number.parseInt(rawUserId, 10) : Number.NaN;
-        const query = Number.isFinite(userId) ? `?userId=${userId}` : "";
-        const response = await fetch(
-          `http://localhost:3000/api/workouts${query}`,
-        );
+        const response = await fetch(`/api/workouts?userId=${userId}`);
 
         if (!response.ok) {
           throw new Error("Failed to fetch workouts.");
@@ -86,7 +94,7 @@ function Workouts() {
     };
 
     fetchWorkouts();
-  }, []);
+  }, [navigate]);
 
   return (
     <main className="app-shell">

@@ -64,7 +64,7 @@
 @layer components {
   /* Reserve vertical space below the fixed-height navbar row (~64px). */
   .app-shell {
-    @apply min-h-[calc(100vh-64px)] px-4 py-10;
+    @apply min-h-[calc(100vh-64px)] px-0 py-10;
   }
 
   .app-container {
@@ -210,7 +210,7 @@
 
   .uncw-skew-nav-link {
     @apply relative inline-flex h-full min-h-full min-w-[8.25rem] items-center justify-center overflow-hidden px-[1.125rem] py-3 text-sm font-semibold transition-all duration-200 ease-out;
-    margin-left: -0.7rem;
+    margin-left: 0;
     color: color-mix(in srgb, white 86%, var(--uncw-navy));
     background: linear-gradient(
       135deg,
@@ -243,20 +243,20 @@
 
   .uncw-nav-endcap-left {
     margin-left: 0;
-    transform: skewX(-24deg);
-    clip-path: polygon(0 0, 100% 0, calc(100% - 1.1rem) 100%, 0 100%);
+    transform: none;
+    clip-path: polygon(0 0, 100% 0, calc(100% - 2.23rem) 100%, 0 100%);
   }
 
   .uncw-nav-endcap-right {
     margin-right: 0;
-    transform: skewX(-24deg);
-    clip-path: polygon(1.1rem 0, 100% 0, 100% 100%, 0 100%);
+    transform: none;
+    clip-path: polygon(2.23rem 0, 100% 0, 100% 100%, 0 100%);
   }
 
   .uncw-nav-endcap-left:hover,
   .uncw-nav-endcap-right:hover {
     z-index: 2;
-    transform: skewX(-24deg);
+    transform: none;
 
     color: var(--uncw-navy);
     background: linear-gradient(
@@ -269,18 +269,25 @@
       0 14px 24px -18px color-mix(in srgb, var(--uncw-navy) 72%, black);
   }
 
-  .uncw-nav-endcap-label {
-    display: inline-block;
+  .uncw-nav-endcap-left .uncw-skew-nav-link-label {
+    transform: none;
+  }
+  .uncw-nav-endcap-right .uncw-skew-nav-link-label {
+    transform: skewX(24deg);
+  }
+
+  .uncw-nav-endcap-left .uncw-skew-nav-link-label,
+  .uncw-nav-endcap-right .uncw-skew-nav-link-label {
     transform: none;
   }
 
   .uncw-nav-banner-brand {
-    min-width: 12rem;
+    min-width: 13.5rem;
     padding-right: 1.6rem;
   }
 
   .uncw-nav-banner-profile {
-    min-width: 10.75rem;
+    min-width: 12.25rem;
     padding-left: 1.6rem;
     padding-right: 1.05rem;
   }
@@ -334,12 +341,12 @@
     }
 
     .uncw-nav-banner-brand {
-      min-width: 10.5rem;
+      min-width: 12rem;
       padding-right: 1.25rem;
     }
 
     .uncw-nav-banner-profile {
-      min-width: 9.5rem;
+      min-width: 11rem;
       padding-left: 1.25rem;
     }
   }

@@ -5,4 +5,5 @@ export interface LeaderboardEntry {
   streak: number;
   totalWorkouts: number;
   position: number;
+  score: number;
 }
