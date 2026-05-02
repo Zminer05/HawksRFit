@@ -47,16 +47,11 @@ function Home() {
   const [updatesError, setUpdatesError] = useState("");
 
   /**
-<<<<<<< HEAD
    * Stores saved workout for the workout split preview.
    * @type {any[]}
    */
   const [savedWorkouts, setSavedWorkouts] = useState<any[]>([]);
 
-=======
-   * Loads facility and rec update data once when the page opens.
-   */
->>>>>>> bbd835dadc9dddeb9fbfe36a1c250e5d4bd6e76b
   useEffect(() => {
     const loadHomeData = async () => {
       try {
@@ -250,7 +245,6 @@ function Home() {
               </Link>
             </div>
 
-<<<<<<< HEAD
             <div className="mt-6 space-y-3">
               {savedWorkouts.length === 0 ? (
                 <p className="text-[var(--uncw-text-muted)]">
@@ -280,45 +274,8 @@ function Home() {
                   </div>
                 ))
               )}
-=======
-            <div className="mt-6 grid grid-cols-2 gap-3">
-              <div className="rounded-xl border border-[var(--uncw-border)] bg-[var(--uncw-surface-soft)] p-4 text-center">
-                <p className="text-sm font-semibold text-[var(--uncw-teal)]">
-                  Day 1
-                </p>
-                <p className="mt-1 text-lg font-bold text-[var(--uncw-text)]">
-                  Push
-                </p>
               </div>
-
-              <div className="rounded-xl border border-[var(--uncw-border)] bg-[var(--uncw-surface-soft)] p-4 text-center">
-                <p className="text-sm font-semibold text-[var(--uncw-teal)]">
-                  Day 2
-                </p>
-                <p className="mt-1 text-lg font-bold text-[var(--uncw-text)]">
-                  Pull
-                </p>
-              </div>
-
-              <div className="rounded-xl border border-[var(--uncw-border)] bg-[var(--uncw-surface-soft)] p-4 text-center">
-                <p className="text-sm font-semibold text-[var(--uncw-teal)]">
-                  Day 3
-                </p>
-                <p className="mt-1 text-lg font-bold text-[var(--uncw-text)]">
-                  Legs
-                </p>
-              </div>
-
-              <div className="rounded-xl border border-[var(--uncw-border)] bg-[var(--uncw-surface-soft)] p-4 text-center">
-                <p className="text-sm font-semibold text-[var(--uncw-teal)]">
-                  Day 4
-                </p>
-                <p className="mt-1 text-lg font-bold text-[var(--uncw-text)]">
-                  Core
-                </p>
-              </div>
->>>>>>> bbd835dadc9dddeb9fbfe36a1c250e5d4bd6e76b
-            </div>
+            
           </section>
 
           <section className="uncw-card p-6">
