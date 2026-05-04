@@ -12,6 +12,19 @@ import type { Facility } from "../models/facility.model.ts";
 import type { LeaderboardEntry } from "../models/leaderboard.model.ts";
 import type { RecEvent } from "../models/rec-events.model.ts";
 
+interface Exercise {
+  exerciseName: string;
+  sets: number;
+  reps: number;
+}
+
+interface Workout {
+  id: string | number;
+  name?: string;
+  title?: string;
+  exercises?: Exercise[];
+  workoutExercises?: Exercise[];
+}
 /**
  * Home page dashboard showing feature previews in a 2x2 layout.
  * @returns {JSX.Element} Main home dashboard.
@@ -47,8 +60,11 @@ function Home() {
   const [updatesError, setUpdatesError] = useState("");
 
   /**
-   * Loads facility and rec update data once when the page opens.
+   * Stores saved workout for the workout split preview.
+   * @type {any[]}
    */
+  const [savedWorkouts, setSavedWorkouts] = useState<Workout[]>([]);
+
   useEffect(() => {
     const loadHomeData = async () => {
       try {
@@ -90,6 +106,18 @@ function Home() {
         setRankedEntries(rows);
       } catch {
         setLeaderboardError("Unable to load leaderboard preview.");
+      }
+
+      try {
+        const workoutRes = await fetch(`/api/workouts?userId=${userId}`);
+        if (!workoutRes.ok) {
+          throw new Error("Unable to load saved wokrouts.");
+        }
+
+        const workoutData = await workoutRes.json();
+        setSavedWorkouts(workoutData);
+      } catch {
+        console.error("Unable to load saved workouts.");
       }
     };
 
@@ -227,42 +255,35 @@ function Home() {
               </Link>
             </div>
 
-            <div className="mt-6 grid grid-cols-2 gap-3">
-              <div className="rounded-xl border border-[var(--uncw-border)] bg-[var(--uncw-surface-soft)] p-4 text-center">
-                <p className="text-sm font-semibold text-[var(--uncw-teal)]">
-                  Day 1
+            <div className="mt-6 space-y-3">
+              {savedWorkouts.length === 0 ? (
+                <p className="text-[var(--uncw-text-muted)]">
+                  No saved workouts yet.
                 </p>
-                <p className="mt-1 text-lg font-bold text-[var(--uncw-text)]">
-                  Push
-                </p>
-              </div>
+              ) : (
+                savedWorkouts.slice(0, 4).map((workout) => (
+                  <div
+                    key={workout.id}
+                    className="rounded-xl border border-[var(--uncw-border)] bg-[var(--uncw-surface-soft)] p-4 shadow-sm"
+                  >
+                    <p className="text-sm font-semibold text-[var(--uncw-text)]">
+                      {workout.name || workout.title}
+                    </p>
 
-              <div className="rounded-xl border border-[var(--uncw-border)] bg-[var(--uncw-surface-soft)] p-4 text-center">
-                <p className="text-sm font-semibold text-[var(--uncw-teal)]">
-                  Day 2
-                </p>
-                <p className="mt-1 text-lg font-bold text-[var(--uncw-text)]">
-                  Pull
-                </p>
-              </div>
-
-              <div className="rounded-xl border border-[var(--uncw-border)] bg-[var(--uncw-surface-soft)] p-4 text-center">
-                <p className="text-sm font-semibold text-[var(--uncw-teal)]">
-                  Day 3
-                </p>
-                <p className="mt-1 text-lg font-bold text-[var(--uncw-text)]">
-                  Legs
-                </p>
-              </div>
-
-              <div className="rounded-xl border border-[var(--uncw-border)] bg-[var(--uncw-surface-soft)] p-4 text-center">
-                <p className="text-sm font-semibold text-[var(--uncw-teal)]">
-                  Day 4
-                </p>
-                <p className="mt-1 text-lg font-bold text-[var(--uncw-text)]">
-                  Core
-                </p>
-              </div>
+                    {(workout.exercises || workout.workoutExercises || [])
+                      .slice(0, 2)
+                      .map((exercise: Exercise, index: number) => (
+                        <p
+                          key={index}
+                          className="mt-1 text-xs text-[var(--uncw-text-muted)]"
+                        >
+                          {exercise.exerciseName} — {exercise.sets} x{" "}
+                          {exercise.reps}
+                        </p>
+                      ))}
+                  </div>
+                ))
+              )}
             </div>
           </section>
 
