@@ -131,10 +131,10 @@ const ChestWorkoutPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-white px-10 py-10">
+    <div className="min-h-screen px-10 py-10">
       <button
         onClick={() => navigate("/workout-creation")}
-        className="mb-6 bg-gray-200 text-gray-800 px-4 py-2 rounded-lg hover:bg-gray-300 transition"
+        className="uncw-btn-accent mb-6"
       >
         Back to Workout Selection
       </button>
@@ -143,7 +143,7 @@ const ChestWorkoutPage: React.FC = () => {
         Chest Workout
       </h1>
 
-      <p className="text-gray-600 text-center mb-10">
+      <p className="text-[var(--uncw-text-muted)] text-center mb-10">
         Enter sets and reps, then add exercises
       </p>
 
@@ -162,7 +162,7 @@ const ChestWorkoutPage: React.FC = () => {
                 <img
                   src={exercise.image}
                   alt={exercise.name}
-                  className="w-full h-52 object-cover rounded-lg border-2 border-gray-300"
+                  className="w-full h-52 object-cover rounded-lg border-2 border-[var(--uncw-border)]"
                 />
               </div>
 
@@ -182,7 +182,7 @@ const ChestWorkoutPage: React.FC = () => {
                 onChange={(e) =>
                   handleChange(exercise.id, "sets", e.target.value)
                 }
-                className="w-full mb-3 p-2 rounded bg-white text-black"
+                className="uncw-input w-full mb-3 p-2"
               />
 
               <input
@@ -192,7 +192,7 @@ const ChestWorkoutPage: React.FC = () => {
                 onChange={(e) =>
                   handleChange(exercise.id, "reps", e.target.value)
                 }
-                className="w-full mb-4 p-2 rounded bg-white text-black"
+                className="uncw-input w-full mb-4 p-2"
               />
             </div>
 
