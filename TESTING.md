@@ -4,68 +4,67 @@
 
 ### User Story Easy-to-use login and registration interface
 
-**Issue #40** — _As a HawkFit user, I want the login and registration pages to be simple, clearly labeled, and easy to navigate so that I can quickly access or create an account without confusion or assistance._
+**Issue #40** — *As a HawkFit user, I want the login and registration pages to be simple, clearly labeled, and easy to navigate so that I can quickly access or create an account without confusion or assistance.*
 
 **Acceptance Criteria:**
-
 - If a first-time user visits the login or registration page, all fields/buttons/instructions are clearly labeled and allow successful completion without external help.
 - If users cannot determine how to complete login/registration, usability testing identifies confusion or failed task completion.
 
 ### Test Cases
 
-| Field                      | Details                                                                                                  |
-| -------------------------- | -------------------------------------------------------------------------------------------------------- |
-| **TC-01**                  | Register with a non-UNCW email and verify validation error                                               |
-| Preconditions              | Deployed API is reachable                                                                                |
+| Field | Details |
+|---|---|
+| **TC-01** | Register with a non-UNCW email and verify validation error |
+| Preconditions | Deployed API is reachable |
 | Steps to reproduce / input | 1. `POST https://hawksrfit.tech/api/auth/register`<br>2. Use payload with email `qa-invalid@example.com` |
-| Expected result            | API rejects registration and returns a clear error that email must end in `@uncw.edu`                    |
-| Actual result              | `400` with `{"error":"Email must end in @uncw.edu."}`                                                    |
-| **Pass / Fail**            | **Pass**                                                                                                 |
+| Expected result | API rejects registration and returns a clear error that email must end in `@uncw.edu` |
+| Actual result | `400` with `{"error":"Email must end in @uncw.edu."}` |
+| **Pass / Fail** | **Pass** |
 
-| Field                      | Details                                                                                                   |
-| -------------------------- | --------------------------------------------------------------------------------------------------------- |
-| **TC-02**                  | Register with empty required fields and verify validation error                                           |
-| Preconditions              | Deployed API is reachable                                                                                 |
+| Field | Details |
+|---|---|
+| **TC-02** | Register with empty required fields and verify validation error |
+| Preconditions | Deployed API is reachable |
 | Steps to reproduce / input | 1. `POST /api/auth/register`<br>2. Payload with empty `firstName/lastName/email/password/confirmPassword` |
-| Expected result            | API rejects registration and returns a clear error for missing required fields                            |
-| Actual result              | `400` with `{"error":"First name is required."}`                                                          |
-| **Pass / Fail**            | **Pass**                                                                                                  |
+| Expected result | API rejects registration and returns a clear error for missing required fields |
+| Actual result | `400` with `{"error":"First name is required."}` |
+| **Pass / Fail** | **Pass** |
 
-| Field                      | Details                                                                                     |
-| -------------------------- | ------------------------------------------------------------------------------------------- |
-| **TC-03** _(Negative)_     | Register with a valid `@uncw.edu` email but observe production email delivery behavior      |
-| Preconditions              | Deployed API is reachable                                                                   |
+| Field | Details |
+|---|---|
+| **TC-03** *(Negative)* | Register with a valid `@uncw.edu` email but observe production email delivery behavior |
+| Preconditions | Deployed API is reachable |
 | Steps to reproduce / input | 1. `POST /api/auth/register`<br>2. Payload with valid `@uncw.edu` email and strong password |
-| Expected result            | Registration succeeds or returns a safe JSON error                                          |
-| Actual result              | `500 Internal Server Error` with exposed SMTP/nodemailer stack trace                        |
-| **Pass / Fail**            | **Fail** — [Issue #200](https://github.com/UNCW-CSC-450/450project-team-3/issues/200)       |
+| Expected result | Registration succeeds or returns a safe JSON error |
+| Actual result | `500 Internal Server Error` with exposed SMTP/nodemailer stack trace |
+| **Pass / Fail** | **Fail** — [Issue #200](https://github.com/UNCW-CSC-450/450project-team-3/issues/200) |
 
-| Field                      | Details                                                                                             |
-| -------------------------- | --------------------------------------------------------------------------------------------------- |
-| **TC-04** _(Negative)_     | Reset password with invalid token should not mis-validate password fields                           |
-| Preconditions              | Deployed API is reachable                                                                           |
+| Field | Details |
+|---|---|
+| **TC-04** *(Negative)* | Reset password with invalid token should not mis-validate password fields |
+| Preconditions | Deployed API is reachable |
 | Steps to reproduce / input | 1. `POST /api/auth/reset-password`<br>2. Payload includes `token`, `newPassword`, `confirmPassword` |
-| Expected result            | Token-related error (invalid/expired token)                                                         |
-| Actual result              | `400` with `{"error":"Password is required."}` despite password being provided                      |
-| **Pass / Fail**            | **Fail** — [Issue #199](https://github.com/UNCW-CSC-450/450project-team-3/issues/199)               |
+| Expected result | Token-related error (invalid/expired token) |
+| Actual result | `400` with `{"error":"Password is required."}` despite password being provided |
+| **Pass / Fail** | **Fail** — [Issue #199](https://github.com/UNCW-CSC-450/450project-team-3/issues/199) |
 
-| Field                      | Details                                                                          |
-| -------------------------- | -------------------------------------------------------------------------------- |
-| **TC-05** _(Edge Case)_    | Forgot password for unknown UNCW user returns generic success                    |
-| Preconditions              | Deployed API is reachable                                                        |
+| Field | Details |
+|---|---|
+| **TC-05** *(Edge Case)* | Forgot password for unknown UNCW user returns generic success |
+| Preconditions | Deployed API is reachable |
 | Steps to reproduce / input | 1. `POST /api/auth/forgot-password`<br>2. Payload: `{"email":"nouser@uncw.edu"}` |
-| Expected result            | Generic success response to avoid user enumeration                               |
-| Actual result              | `200` with `{"success":true}`                                                    |
-| **Pass / Fail**            | **Pass**                                                                         |
+| Expected result | Generic success response to avoid user enumeration |
+| Actual result | `200` with `{"success":true}` |
+| **Pass / Fail** | **Pass** |
 
-| Field                      | Details                                                               |
-| -------------------------- | --------------------------------------------------------------------- |
-| **TC-06** _(Negative)_     | Login with missing email/password should return validation error      |
-| Preconditions              | Deployed API is reachable                                             |
+| Field | Details |
+|---|---|
+| **TC-06** *(Negative)* | Login with missing email/password should return validation error |
+| Preconditions | Deployed API is reachable |
 | Steps to reproduce / input | 1. `POST /api/auth/login`<br>2. Payload: `{"email":"","password":""}` |
-| Expected result            | Clear validation error for required fields                            |
-| Actual result              | `400` with `{"error":"UNCW email is required."}`                      |
-| **Pass / Fail**            | **Pass**                                                              |
+| Expected result | Clear validation error for required fields |
+| Actual result | `400` with `{"error":"UNCW email is required."}` |
+| **Pass / Fail** | **Pass** |
 
 ---
 
@@ -73,68 +72,67 @@
 
 ### User Story Enter PR From Profile Page
 
-**Issue #40** — _As a registered user, I want to enter my new PRs from the Profile Page._
+**Issue #40** — *As a registered user, I want to enter my new PRs from the Profile Page.*
 
 **Acceptance Criteria:**
-
 - If the user is on the Profile page, they can enter a PR using a drop-down menu and an input menu then the system sends their PR to the database and displays it
 - If the Enter PR screen fails to load, when the user clicks the PR button, then the system displays an error message and remains on the Profile page.
 
 ### Test Cases
 
-| Field                      | Details                                                                           |
-| -------------------------- | --------------------------------------------------------------------------------- |
-| **TC-01**                  | Entering Negative number should return Invalid Number error                       |
-| Preconditions              | User is Signed In                                                                 |
+| Field | Details |
+|---|---|
+| **TC-01** | Entering Negative number should return Invalid Number error |
+| Preconditions | User is Signed In |
 | Steps to reproduce / input | 1.`Select any category`<br>2.`Insert Negative number`<br>3.`Press Save PR Button` |
-| Expected result            | Error: Invalid Number                                                             |
-| Actual result              | `PR Successfully Saved`                                                           |
-| **Pass / Fail**            | **Fail**                                                                          |
+| Expected result | Error: Invalid Number |
+| Actual result | `PR Successfully Saved` |
+| **Pass / Fail** | **Fail** |
 
-| Field                      | Details                                                                          |
-| -------------------------- | -------------------------------------------------------------------------------- |
-| **TC-02**                  | Entering Large Numbers Should Return Invalid Number error                        |
-| Preconditions              | User is Signed in                                                                |
+| Field | Details |
+|---|---|
+| **TC-02** | Entering Large Numbers Should Return Invalid Number error |
+| Preconditions | User is Signed in |
 | Steps to reproduce / input | 1. `Select PR Box`<br>2.`Insert large number suck as 10000`<br>3.`Press Save PR` |
-| Expected result            | Invalid Number Error                                                             |
-| Actual result              | `Saved PR`                                                                       |
-| **Pass / Fail**            | **Fail**                                                                         |
+| Expected result | Invalid Number Error |
+| Actual result | `Saved PR` |
+| **Pass / Fail** | **Fail** |
 
-| Field                      | Details                                                                          |
-| -------------------------- | -------------------------------------------------------------------------------- |
-| **TC-03**                  | Insert New Squat PR                                                              |
-| Preconditions              | User Logged In                                                                   |
+| Field | Details |
+|---|---|
+| **TC-03** | Insert New Squat PR |
+| Preconditions | User Logged In |
 | Steps to reproduce / input | 1. `Select Squat Category`<br>2. `Enter Number 215`<br>3. `Press Save PR button` |
-| Expected result            | System Saves PR                                                                  |
-| Actual result              | `PR Saved Successfully`                                                          |
-| **Pass / Fail**            | **Pass**                                                                         |
+| Expected result | System Saves PR |
+| Actual result | `PR Saved Successfully` |
+| **Pass / Fail** | **Pass** |
 
-| Field                      | Details                                                                             |
-| -------------------------- | ----------------------------------------------------------------------------------- |
-| **TC-04**                  | Insert New Deadlift PR                                                              |
-| Preconditions              | User Logged In                                                                      |
+| Field | Details |
+|---|---|
+| **TC-04** | Insert New Deadlift PR |
+| Preconditions | User Logged In |
 | Steps to reproduce / input | 1. `Select Deadlift Category`<br>2. `Enter Number 300`<br>3. `Press Save PR button` |
-| Expected result            | System Saves PR                                                                     |
-| Actual result              | `PR Saved Successfully`                                                             |
-| **Pass / Fail**            | **Pass**                                                                            |
+| Expected result | System Saves PR |
+| Actual result | `PR Saved Successfully` |
+| **Pass / Fail** | **Pass** |
 
-| Field                      | Details                                                          |
-| -------------------------- | ---------------------------------------------------------------- |
-| **TC-05**                  | User Attempts To Use Special Character                           |
-| Preconditions              | User Logged In                                                   |
-| Steps to reproduce / input | 1. `Select PR Box`<br>2. `Attempt to type any Special Character` |
-| Expected result            | No Character Typed                                               |
-| Actual result              | No Character Typed                                               |
-| **Pass / Fail**            | **Pass**                                                         |
+| Field | Details |
+|---|---|
+| **TC-05** | User Attempts To Use Special Character |
+| Preconditions | User Logged In |
+| Steps to reproduce / input | 1. `Select PR Box`<br>2. `Attempt to type any Special Character`|
+| Expected result | No Character Typed |
+| Actual result | No Character Typed |
+| **Pass / Fail** | **Pass** |
 
-| Field                      | Details                                              |
-| -------------------------- | ---------------------------------------------------- |
-| **TC-06**                  | User Attempts to Enter Empty PR                      |
-| Preconditions              | User Logged in                                       |
+| Field | Details |
+|---|---|
+| **TC-06** | User Attempts to Enter Empty PR |
+| Preconditions | User Logged in |
 | Steps to reproduce / input | 1. `Select Any Category`<br>2.`Press Save PR Button` |
-| Expected result            | Error Message Saying Please Enter A Valid Number     |
-| Actual result              | `Error Message Saying Please Enter A Valid Number`   |
-| **Pass / Fail**            | **Pass**                                             |
+| Expected result | Error Message Saying Please Enter A Valid Number |
+| Actual result | `Error Message Saying Please Enter A Valid Number` |
+| **Pass / Fail** | **Pass** |
 
 ---
 
@@ -142,24 +140,23 @@
 
 ### User Story Under Test
 
-**Issue #<id>** — _<user story title>_
+**Issue #<id>** — *<user story title>*
 
 **Acceptance Criteria:**
-
 - <criterion 1>
 - <criterion 2>
 - <criterion 3>
 
 ### Test Cases
 
-| Field                      | Details                                   |
-| -------------------------- | ----------------------------------------- |
-| **TC-XX**                  | <test case name>                          |
-| Preconditions              | <what must be true first>                 |
+| Field | Details |
+|---|---|
+| **TC-XX** | <test case name> |
+| Preconditions | <what must be true first> |
 | Steps to reproduce / input | 1. <step 1><br>2. <step 2><br>3. <step 3> |
-| Expected result            | <expected behavior>                       |
-| Actual result              | <actual behavior>                         |
-| **Pass / Fail**            | **Pass/Fail**                             |
+| Expected result | <expected behavior> |
+| Actual result | <actual behavior> |
+| **Pass / Fail** | **Pass/Fail** |
 
 ---
 
@@ -167,24 +164,23 @@
 
 ### User Story Under Test
 
-**Issue #<id>** — _<user story title>_
+**Issue #<id>** — *<user story title>*
 
 **Acceptance Criteria:**
-
 - <criterion 1>
 - <criterion 2>
 - <criterion 3>
 
 ### Test Cases
 
-| Field                      | Details                                   |
-| -------------------------- | ----------------------------------------- |
-| **TC-XX**                  | <test case name>                          |
-| Preconditions              | <what must be true first>                 |
+| Field | Details |
+|---|---|
+| **TC-XX** | <test case name> |
+| Preconditions | <what must be true first> |
 | Steps to reproduce / input | 1. <step 1><br>2. <step 2><br>3. <step 3> |
-| Expected result            | <expected behavior>                       |
-| Actual result              | <actual behavior>                         |
-| **Pass / Fail**            | **Pass/Fail**                             |
+| Expected result | <expected behavior> |
+| Actual result | <actual behavior> |
+| **Pass / Fail** | **Pass/Fail** |
 
 ---
 
@@ -192,21 +188,20 @@
 
 ### User Story Under Test
 
-**Issue #<id>** — _<user story title>_
+**Issue #<id>** — *<user story title>*
 
 **Acceptance Criteria:**
-
 - <criterion 1>
 - <criterion 2>
 - <criterion 3>
 
 ### Test Cases
 
-| Field                      | Details                                   |
-| -------------------------- | ----------------------------------------- |
-| **TC-XX**                  | <test case name>                          |
-| Preconditions              | <what must be true first>                 |
+| Field | Details |
+|---|---|
+| **TC-XX** | <test case name> |
+| Preconditions | <what must be true first> |
 | Steps to reproduce / input | 1. <step 1><br>2. <step 2><br>3. <step 3> |
-| Expected result            | <expected behavior>                       |
-| Actual result              | <actual behavior>                         |
-| **Pass / Fail**            | **Pass/Fail**                             |
+| Expected result | <expected behavior> |
+| Actual result | <actual behavior> |
+| **Pass / Fail** | **Pass/Fail** |
